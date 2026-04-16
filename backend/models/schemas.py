@@ -1,56 +1,58 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import List, Optional
-
+from typing import Literal, Optional
 from pydantic import BaseModel
 
 
-@dataclass
-class SAEFeature:
+class QueryRequest(BaseModel):
+    prompt: str
+    model: Literal["gemma-2-2b", "mock"] = "mock"
+    threshold: float = 0.45
+    top_k: int = 10
+
+
+class SAEFeature(BaseModel):
+    feature_id: str
     model: str
     layer: int
     index: int
     label: str
-    activation_score: float
-    top_activating_examples: List[str]
-
-    @property
-    def feature_id(self) -> str:
-        return f"{self.model}:L{self.layer}:#{self.index}"
-
-
-class Alignment(BaseModel):
-    feature_id: str
-    kg_node_id: str
-    similarity_score: float
-    aligned: bool
+    activation: float
+    top_examples: Optional[list[str]] = None
 
 
 class KGNode(BaseModel):
     id: str
     label: str
     type: str
-    ontology_code: Optional[str] = None
-    description: Optional[str] = None
+    ontology_code: Optional[str]
+    description: str
 
 
-class KGEdge(BaseModel):
-    source: str
-    target: str
-    relation: str
+class Alignment(BaseModel):
+    feature_id: str
+    kg_node_id: Optional[str]
+    similarity: float
+    aligned: bool
 
 
-class DomainSubgraph(BaseModel):
-    nodes: List[KGNode]
-    edges: List[KGEdge]
+class Segment(BaseModel):
+    id: int
+    text: str
+    label: str
+    anchor_tokens: list[str]
+    features: list[SAEFeature]
+    alignments: list[Alignment]
+    grounding_score: float
+    grounding_entropy: float
+    kg_path: list[str]
+    interpretation: str
 
 
 class PipelineResult(BaseModel):
-    query: str
-    features: List[SAEFeature]
-    alignments: List[Alignment]
-    coherence_score: float
-    grounded_path: List[str]
-    noise_features: List[SAEFeature]
-    domain_subgraph: DomainSubgraph
+    prompt: str
+    response: str
+    segments: list[Segment]
+    aggregate_grounding: float
+    noise_features: list[SAEFeature]
+    methodology_version: str = "1.0"

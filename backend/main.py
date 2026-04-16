@@ -1,130 +1,122 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
-import argparse
-import os
-from pathlib import Path
-from typing import Any, Dict, List
+import time
+from typing import Any, Dict
 
+import numpy as np
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from models.schemas import Alignment, DomainSubgraph, PipelineResult, SAEFeature
-from services.alignment import align_features_to_kg, compute_coherence
-from services.kg_service import KGService
-from services.neuronpedia import NeuronpediaClient
+import config
+from models.schemas import PipelineResult, QueryRequest, Segment
+from services.alignment import align_features
+from services.features import FeatureService
+from services.grounding import compute_grounding
+from services.kg import KGService
+from services.segmentation import segment_response
 
-BASE_DIR = Path(__file__).resolve().parent
-KG_PATH = BASE_DIR / "data" / "domain_kg.json"
+app = FastAPI(title="Dual-KG Grounding Demo")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=config.CORS_ORIGINS,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+kg_service = KGService(config.KG_PATH, config.EMBEDDING_MODEL)
+feature_service = FeatureService(config.MOCK_FEATURES_PATH)
+
+_start_time = time.time()
 
 
-def create_app(mock_mode: bool = False) -> FastAPI:
-    app = FastAPI(title="Dual-KG Mechanistic Explainability Demo")
+@app.on_event("startup")
+def startup() -> None:
+    kg_service.load()
+    kg_service.build_embeddings()
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=["*"],
-        allow_methods=["*"],
-        allow_headers=["*"],
-    )
 
-    kg_service = KGService(KG_PATH)
-    neuronpedia = NeuronpediaClient(mock_mode=mock_mode)
+@app.get("/api/health")
+def health() -> Dict[str, Any]:
+    return {
+        "status": "ok",
+        "kg_nodes": len(kg_service.nodes),
+        "embeddings_ready": len(kg_service.embeddings) > 0,
+        "embedding_backend": kg_service.backend,
+        "uptime": round(time.time() - _start_time, 2),
+    }
 
-    @app.on_event("startup")
-    def _startup() -> None:
-        kg_service.load()
-        kg_service.build_embeddings()
 
-    @app.get("/api/health")
-    def health() -> Dict[str, Any]:
-        return {
-            "status": "ok",
-            "kg_nodes": len(kg_service.nodes),
-            "embeddings_loaded": len(kg_service.node_embeddings) > 0,
-            "mock_mode": mock_mode,
-        }
+@app.get("/api/kg/subgraph")
+def subgraph(center: str, hops: int = 2) -> Dict[str, Any]:
+    nodes = kg_service.get_neighborhood(center, hops=hops)
+    node_ids = {n.id for n in nodes}
+    edges = []
+    for u, v, data in kg_service.graph.edges(data=True):
+        if u in node_ids and v in node_ids:
+            edges.append({"source": u, "target": v, "relation": data.get("relation", "")})
+    return {"nodes": [n.model_dump() for n in nodes], "edges": edges}
 
-    @app.get("/api/kg/subgraph")
-    def get_subgraph(center: str, hops: int = 2) -> Dict[str, Any]:
-        subgraph = kg_service.get_subgraph(center=center, hops=hops)
-        return subgraph.model_dump()
 
-    @app.post("/api/query")
-    def query(payload: Dict[str, Any]) -> Dict[str, Any]:
-        term = payload.get("query", "")
-        model = payload.get("model", "gemma-2-2b")
-        threshold = float(payload.get("threshold", 0.45))
-        top_k = int(payload.get("top_k", 15))
+@app.post("/api/analyze")
+def analyze(req: QueryRequest) -> PipelineResult:
+    prompt = req.prompt
+    response = config.DEMO_RESPONSE
+    segments = segment_response(response)
 
-        result = neuronpedia.search(term, model=model)
-        features = result.features[:top_k]
+    node_ids = list(kg_service.embeddings.keys())
+    node_matrix = np.vstack([kg_service.embeddings[n] for n in node_ids]) if node_ids else np.empty((0, 0))
 
-        node_ids, node_matrix = kg_service.get_node_embeddings_matrix()
-        alignments = align_features_to_kg(
+    aggregate_scores = []
+    noise_features = []
+
+    for segment in segments:
+        features = feature_service.get_features(prompt, req.model, req.top_k)
+        alignments, _ = align_features(
             features=features,
             node_ids=node_ids,
             node_matrix=node_matrix,
-            embed_fn=kg_service.embedding_model.encode,  # type: ignore[arg-type]
-            threshold=threshold,
+            embed_fn=kg_service.encode,
+            threshold=req.threshold,
         )
-        coherence = compute_coherence(alignments, kg_service.graph)
-        noise_features = [f for f, a in zip(features, alignments) if not a.aligned]
-        center = term if term in kg_service.graph else "sepsis"
-        domain_subgraph = kg_service.get_subgraph(center=center, hops=2)
 
-        response = PipelineResult(
-            query=term,
-            features=features,
-            alignments=alignments,
-            coherence_score=coherence.score,
-            grounded_path=coherence.grounded_path,
-            noise_features=noise_features,
-            domain_subgraph=domain_subgraph,
-        )
-        return _serialize_pipeline(response)
+        grounding_score, grounding_entropy = compute_grounding(alignments, kg_service.graph)
+        segment.features = features
+        segment.alignments = alignments
+        segment.grounding_score = grounding_score
+        segment.grounding_entropy = grounding_entropy
+        segment.kg_path = _build_path(alignments)
+        segment.interpretation = _interpret_segment(segment)
 
-    return app
+        aggregate_scores.append(grounding_score)
+        noise_features.extend([f for f, a in zip(features, alignments) if not a.aligned])
 
+    aggregate_grounding = sum(aggregate_scores) / len(aggregate_scores) if aggregate_scores else 0.0
 
-def _serialize_feature(feature: SAEFeature) -> Dict[str, Any]:
-    return {
-        "model": feature.model,
-        "layer": feature.layer,
-        "index": feature.index,
-        "label": feature.label,
-        "activation_score": feature.activation_score,
-        "top_activating_examples": feature.top_activating_examples,
-        "feature_id": feature.feature_id,
-    }
+    return PipelineResult(
+        prompt=prompt,
+        response=response,
+        segments=segments,
+        aggregate_grounding=aggregate_grounding,
+        noise_features=noise_features,
+    )
 
 
-def _serialize_pipeline(pipeline: PipelineResult) -> Dict[str, Any]:
-    return {
-        "query": pipeline.query,
-        "features": [_serialize_feature(f) for f in pipeline.features],
-        "alignments": [a.model_dump() for a in pipeline.alignments],
-        "coherence_score": pipeline.coherence_score,
-        "grounded_path": pipeline.grounded_path,
-        "noise_features": [_serialize_feature(f) for f in pipeline.noise_features],
-        "domain_subgraph": pipeline.domain_subgraph.model_dump(),
-    }
+def _build_path(alignments: list) -> list[str]:
+    aligned = [a for a in alignments if a.aligned and a.kg_node_id]
+    if len(aligned) < 2:
+        return []
+    a = aligned[0].kg_node_id
+    b = aligned[1].kg_node_id
+    if not a or not b:
+        return []
+    return kg_service.find_path(a, b)
 
 
-def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Dual-KG backend server")
-    parser.add_argument("--mock", action="store_true", help="Use mock Neuronpedia data")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
-    return parser.parse_args()
-
-
-if __name__ == "__main__":
-    import uvicorn
-
-    args = _parse_args()
-    os.environ["DUAL_KG_MOCK"] = "1" if args.mock else "0"
-    app = create_app(mock_mode=args.mock)
-    uvicorn.run(app, host=args.host, port=args.port)
-
-
-app = create_app(mock_mode=os.getenv("DUAL_KG_MOCK", "0") == "1")
+def _interpret_segment(segment: Segment) -> str:
+    score = segment.grounding_score
+    if score >= 0.75:
+        return "High grounding: features converge on a consistent clinical pathway."
+    if score >= 0.45:
+        return "Moderate grounding: some alignment with clinical concepts, but dispersed."
+    return "Low grounding: features are scattered or unaligned, suggesting weak grounding."

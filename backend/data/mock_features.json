@@ -1,0 +1,150 @@
+{
+  "sepsis_query": [
+    {
+      "feature_id": "gemma-2-2b:18:61170",
+      "model": "gemma-2-2b",
+      "layer": 18,
+      "index": 61170,
+      "label": "ICD-10 clinical coding features, particularly A41.9 and sepsis-related codes",
+      "activation": 2442.17,
+      "top_examples": [
+        "A41.9 Sepsis, unspecified organism",
+        "severe sepsis A41.9 with acute organ dysfunction",
+        "ICD-10 code A41 bacterial sepsis"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:22:45321",
+      "model": "gemma-2-2b",
+      "layer": 22,
+      "index": 45321,
+      "label": "hemodynamic instability and hypotension features in clinical contexts",
+      "activation": 1842.3,
+      "top_examples": [
+        "hypotension with MAP below 65",
+        "persistent hypotension requiring vasopressors",
+        "septic shock with refractory hypotension"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:24:5021",
+      "model": "gemma-2-2b",
+      "layer": 24,
+      "index": 5021,
+      "label": "endotoxic shock and gram-negative bacteremia",
+      "activation": 1421.6,
+      "top_examples": [
+        "endotoxic shock from gram-negative infection",
+        "E. coli bacteremia leading to sepsis"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:28:7422",
+      "model": "gemma-2-2b",
+      "layer": 28,
+      "index": 7422,
+      "label": "elevated lactate and ICU resuscitation bundle",
+      "activation": 1678.9,
+      "top_examples": [
+        "lactate > 2 mmol/L",
+        "ICU sepsis bundle resuscitation"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:31:13444",
+      "model": "gemma-2-2b",
+      "layer": 31,
+      "index": 13444,
+      "label": "sepsis-associated encephalopathy and altered mental status",
+      "activation": 1399.2,
+      "top_examples": [
+        "sepsis-associated encephalopathy",
+        "delirium during sepsis"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:26:9055",
+      "model": "gemma-2-2b",
+      "layer": 26,
+      "index": 9055,
+      "label": "bacterial infection plus inflammatory response overlap",
+      "activation": 1214.1,
+      "top_examples": [
+        "bacterial infection with systemic inflammation",
+        "SIRS in bacteremia"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:33:40211",
+      "model": "gemma-2-2b",
+      "layer": 33,
+      "index": 40211,
+      "label": "broad-spectrum antibiotic selection and carbapenem mentions",
+      "activation": 1288.4,
+      "top_examples": [
+        "start meropenem empirically",
+        "broad-spectrum coverage pending cultures"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:27:22104",
+      "model": "gemma-2-2b",
+      "layer": 27,
+      "index": 22104,
+      "label": "MRSA coverage and vancomycin dosing",
+      "activation": 1199.6,
+      "top_examples": [
+        "add vancomycin for MRSA",
+        "vancomycin 15-20 mg/kg IV"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:35:8821",
+      "model": "gemma-2-2b",
+      "layer": 35,
+      "index": 8821,
+      "label": "acute kidney injury and renal dosing considerations",
+      "activation": 1010.5,
+      "top_examples": [
+        "acute kidney injury with oliguria",
+        "adjust renal dosing"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:29:51009",
+      "model": "gemma-2-2b",
+      "layer": 29,
+      "index": 51009,
+      "label": "monitoring urine output and perfusion",
+      "activation": 944.7,
+      "top_examples": [
+        "monitor urine output",
+        "reassess perfusion"
+      ]
+    },
+    {
+      "feature_id": "qwen3-4b:8:96437",
+      "model": "qwen3-4b",
+      "layer": 8,
+      "index": 96437,
+      "label": "polysemantic collision: 'Real Thing' ad copy and septic context",
+      "activation": 622.7,
+      "top_examples": [
+        "the Real Thing",
+        "sepsis clinical note with unrelated ad snippet"
+      ]
+    },
+    {
+      "feature_id": "gemma-2-2b:14:30002",
+      "model": "gemma-2-2b",
+      "layer": 14,
+      "index": 30002,
+      "label": "vague administrative or template filler",
+      "activation": 410.2,
+      "top_examples": [
+        "please see chart",
+        "documented in record"
+      ]
+    }
+  ]
+}
