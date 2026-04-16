@@ -19,7 +19,7 @@ class FeatureService:
 
     def _load_mock(self) -> dict:
         if self._mock_cache is None:
-            self._mock_cache = json.loads(self.mock_path.read_text(encoding='utf-8'))
+            self._mock_cache = json.loads(self.mock_path.read_text(encoding='utf-8-sig'))
         return self._mock_cache
 
     def get_features(self, prompt: str, model: str, top_k: int) -> List[SAEFeature]:

@@ -23,6 +23,17 @@ export interface KGNode {
   description: string;
 }
 
+export interface KGEdge {
+  source: string;
+  target: string;
+  relation: string;
+}
+
+export interface KGSubgraph {
+  nodes: KGNode[];
+  edges: KGEdge[];
+}
+
 export interface Alignment {
   feature_id: string;
   kg_node_id?: string | null;

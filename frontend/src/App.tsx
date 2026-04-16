@@ -1,10 +1,13 @@
-﻿import { Box, Container, Divider, Paper, Typography } from "@mui/material";
-import { useMemo, useState } from "react";
+import { Box, Container, Divider, Paper, Typography } from "@mui/material";
+import { useEffect, useMemo, useState } from "react";
 import PromptInput from "./components/PromptInput";
 import SpectrumMeter from "./components/SpectrumMeter";
 import ResponseView from "./components/ResponseView";
 import ArchitectureGraph from "./components/ArchitectureGraph";
 import MethodologyPanel from "./components/MethodologyPanel";
+import KnowledgeGraphView from "./components/KnowledgeGraphView";
+import { fetchSubgraph } from "./api";
+import { KGSubgraph } from "./types";
 import { useGrounding } from "./hooks/useGrounding";
 
 const DEFAULT_PROMPT = "Assess sepsis with hypotension and elevated lactate.";
@@ -12,8 +15,16 @@ const DEFAULT_PROMPT = "Assess sepsis with hypotension and elevated lactate.";
 const App = () => {
   const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
   const { data, status, error, run } = useGrounding();
+  const [subgraph, setSubgraph] = useState<KGSubgraph | null>(null);
 
   const aggregate = useMemo(() => data?.aggregate_grounding ?? 0, [data]);
+
+  useEffect(() => {
+    if (!data) return;
+    fetchSubgraph("sepsis", 2)
+      .then((result) => setSubgraph(result))
+      .catch(() => setSubgraph(null));
+  }, [data]);
 
   return (
     <Container maxWidth="md" sx={{ py: 6 }}>
@@ -49,6 +60,12 @@ const App = () => {
             <Paper sx={{ p: 3 }}>
               <SpectrumMeter aggregate={aggregate} segments={data.segments} />
             </Paper>
+
+            {subgraph && (
+              <Paper sx={{ p: 3 }}>
+                <KnowledgeGraphView nodes={subgraph.nodes} segments={data.segments} />
+              </Paper>
+            )}
 
             <Paper sx={{ p: 3 }}>
               <ArchitectureGraph />

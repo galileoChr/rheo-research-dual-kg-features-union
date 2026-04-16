@@ -15,6 +15,10 @@ EMBEDDING_MODEL = os.getenv('EMBEDDING_MODEL', 'all-MiniLM-L6-v2')
 DEFAULT_MODEL = os.getenv('DEFAULT_MODEL', 'mock')
 CORS_ORIGINS = os.getenv('CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',')
 
+# Future GPU/Modal integration (not active yet)
+USE_MODAL = os.getenv('USE_MODAL', '0') == '1'
+MODAL_ENDPOINT = os.getenv('MODAL_ENDPOINT', '')
+
 DEMO_RESPONSE = (
     'Based on the presentation of fever (39.2C), hypotension (MAP 62 mmHg), '
     'tachycardia (HR 118), and elevated lactate (4.1 mmol/L), this is consistent '
