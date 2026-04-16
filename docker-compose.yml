@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  backend:
+    build: ./backend
+    command: ["python", "main.py", "--mock", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+  frontend:
+    build: ./frontend
+    command: ["yarn", "dev", "--host", "0.0.0.0", "--port", "5173"]
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

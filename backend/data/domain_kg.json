@@ -1,0 +1,298 @@
+{
+  "nodes": [
+    {
+      "id": "sepsis",
+      "label": "Sepsis",
+      "type": "condition",
+      "ontology_code": "SNOMED:91302008",
+      "description": "Life-threatening organ dysfunction caused by dysregulated host response to infection"
+    },
+    {
+      "id": "septic_shock",
+      "label": "Septic shock",
+      "type": "condition",
+      "ontology_code": "SNOMED:76571007",
+      "description": "Subset of sepsis with profound circulatory and metabolic abnormalities"
+    },
+    {
+      "id": "sirs",
+      "label": "Systemic inflammatory response syndrome",
+      "type": "condition",
+      "ontology_code": "SNOMED:238149007",
+      "description": "Systemic inflammatory response due to infection or other causes"
+    },
+    {
+      "id": "bacteremia",
+      "label": "Bacteremia",
+      "type": "condition",
+      "ontology_code": "SNOMED:5758002",
+      "description": "Presence of bacteria in the bloodstream"
+    },
+    {
+      "id": "endotoxic_shock",
+      "label": "Endotoxic shock",
+      "type": "condition",
+      "ontology_code": "SNOMED:371769008",
+      "description": "Shock associated with endotoxin release, typically gram-negative"
+    },
+    {
+      "id": "a41_9",
+      "label": "A41.9 Sepsis, unspecified organism",
+      "type": "icd_code",
+      "ontology_code": "ICD10:A41.9",
+      "description": "ICD-10-CM code for sepsis, unspecified organism"
+    },
+    {
+      "id": "gram_negative",
+      "label": "Gram-negative bacteria",
+      "type": "organism",
+      "ontology_code": null,
+      "description": "Bacteria with an outer membrane and lipopolysaccharide"
+    },
+    {
+      "id": "gram_positive",
+      "label": "Gram-positive bacteria",
+      "type": "organism",
+      "ontology_code": null,
+      "description": "Bacteria with a thick peptidoglycan cell wall"
+    },
+    {
+      "id": "staph_aureus",
+      "label": "Staphylococcus aureus",
+      "type": "organism",
+      "ontology_code": null,
+      "description": "Gram-positive cocci, common cause of sepsis"
+    },
+    {
+      "id": "e_coli",
+      "label": "Escherichia coli",
+      "type": "organism",
+      "ontology_code": null,
+      "description": "Gram-negative bacillus, common cause of sepsis"
+    },
+    {
+      "id": "klebsiella",
+      "label": "Klebsiella pneumoniae",
+      "type": "organism",
+      "ontology_code": null,
+      "description": "Gram-negative bacillus associated with severe infections"
+    },
+    {
+      "id": "broad_spectrum_abx",
+      "label": "Broad-spectrum antibiotics",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "Empiric antimicrobial coverage for suspected sepsis"
+    },
+    {
+      "id": "vancomycin",
+      "label": "Vancomycin",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "Glycopeptide antibiotic targeting gram-positive organisms"
+    },
+    {
+      "id": "meropenem",
+      "label": "Meropenem",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "Carbapenem antibiotic for severe gram-negative infections"
+    },
+    {
+      "id": "fluid_resuscitation",
+      "label": "Fluid resuscitation",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "IV fluids for sepsis-induced hypoperfusion"
+    },
+    {
+      "id": "vasopressors",
+      "label": "Vasopressors",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "Agents to maintain perfusion pressure in shock"
+    },
+    {
+      "id": "norepinephrine",
+      "label": "Norepinephrine",
+      "type": "treatment",
+      "ontology_code": null,
+      "description": "First-line vasopressor for septic shock"
+    },
+    {
+      "id": "blood_culture",
+      "label": "Blood culture",
+      "type": "diagnostic",
+      "ontology_code": null,
+      "description": "Diagnostic test to identify bloodstream pathogens"
+    },
+    {
+      "id": "lactate",
+      "label": "Serum lactate",
+      "type": "lab",
+      "ontology_code": "LOINC:2524-7",
+      "description": "Marker of tissue hypoperfusion"
+    },
+    {
+      "id": "procalcitonin",
+      "label": "Procalcitonin",
+      "type": "lab",
+      "ontology_code": "LOINC:33959-8",
+      "description": "Biomarker of bacterial infection"
+    },
+    {
+      "id": "crp",
+      "label": "C-reactive protein",
+      "type": "lab",
+      "ontology_code": "LOINC:1988-5",
+      "description": "Inflammatory marker"
+    },
+    {
+      "id": "wbc",
+      "label": "White blood cell count",
+      "type": "lab",
+      "ontology_code": "LOINC:6690-2",
+      "description": "Leukocytes [#/volume] in blood by automated count"
+    },
+    {
+      "id": "platelet_count",
+      "label": "Platelet count",
+      "type": "lab",
+      "ontology_code": "LOINC:777-3",
+      "description": "Platelets [#/volume] in blood by automated count"
+    },
+    {
+      "id": "creatinine",
+      "label": "Serum creatinine",
+      "type": "lab",
+      "ontology_code": "LOINC:2160-0",
+      "description": "Creatinine [Mass/volume] in serum or plasma"
+    },
+    {
+      "id": "sofa_score",
+      "label": "SOFA score",
+      "type": "score",
+      "ontology_code": "SNOMED:1003700002",
+      "description": "Sequential Organ Failure Assessment"
+    },
+    {
+      "id": "qsofa",
+      "label": "qSOFA",
+      "type": "score",
+      "ontology_code": null,
+      "description": "Quick SOFA bedside score"
+    },
+    {
+      "id": "apache_ii",
+      "label": "APACHE II score",
+      "type": "score",
+      "ontology_code": "SNOMED:781140005",
+      "description": "Acute Physiology and Chronic Health Evaluation II score"
+    },
+    {
+      "id": "aki",
+      "label": "Acute kidney injury",
+      "type": "organ_system",
+      "ontology_code": "SNOMED:14669001",
+      "description": "Renal dysfunction in sepsis"
+    },
+    {
+      "id": "ards",
+      "label": "Acute respiratory distress syndrome",
+      "type": "organ_system",
+      "ontology_code": "SNOMED:67782005",
+      "description": "Inflammatory lung injury"
+    },
+    {
+      "id": "dic",
+      "label": "Disseminated intravascular coagulation",
+      "type": "organ_system",
+      "ontology_code": "SNOMED:67406007",
+      "description": "Coagulopathy in severe infection"
+    },
+    {
+      "id": "hepatic_dysfunction",
+      "label": "Hepatic dysfunction",
+      "type": "organ_system",
+      "ontology_code": null,
+      "description": "Liver injury in sepsis"
+    },
+    {
+      "id": "mechanical_ventilation",
+      "label": "Mechanical ventilation",
+      "type": "procedure",
+      "ontology_code": null,
+      "description": "Respiratory support in critical illness"
+    },
+    {
+      "id": "rrt",
+      "label": "Renal replacement therapy",
+      "type": "procedure",
+      "ontology_code": null,
+      "description": "Dialysis for severe renal failure"
+    },
+    {
+      "id": "cytokine_storm",
+      "label": "Cytokine release syndrome (cytokine storm)",
+      "type": "pathophysiology",
+      "ontology_code": "SNOMED:710027002",
+      "description": "Hyperinflammatory response; commonly referred to as cytokine storm"
+    },
+    {
+      "id": "endothelial_dysfunction",
+      "label": "Endothelial dysfunction",
+      "type": "pathophysiology",
+      "ontology_code": "SNOMED:233845001",
+      "description": "Vascular barrier disruption in sepsis"
+    },
+    {
+      "id": "sepsis_encephalopathy",
+      "label": "Sepsis-associated encephalopathy",
+      "type": "condition",
+      "ontology_code": "SNOMED:1204463009",
+      "description": "Brain dysfunction associated with sepsis"
+    },
+    {
+      "id": "coagulopathy",
+      "label": "Coagulopathy",
+      "type": "pathophysiology",
+      "ontology_code": null,
+      "description": "Disordered coagulation in severe infection"
+    }
+  ],
+  "edges": [
+    { "source": "sepsis", "target": "septic_shock", "relation": "can_progress_to" },
+    { "source": "sepsis", "target": "a41_9", "relation": "coded_as" },
+    { "source": "sepsis", "target": "sirs", "relation": "associated_with" },
+    { "source": "sepsis", "target": "bacteremia", "relation": "associated_with" },
+    { "source": "sepsis", "target": "broad_spectrum_abx", "relation": "first_line_treatment" },
+    { "source": "septic_shock", "target": "vasopressors", "relation": "treated_with" },
+    { "source": "vasopressors", "target": "norepinephrine", "relation": "includes" },
+    { "source": "bacteremia", "target": "gram_negative", "relation": "caused_by" },
+    { "source": "bacteremia", "target": "gram_positive", "relation": "caused_by" },
+    { "source": "gram_positive", "target": "staph_aureus", "relation": "includes" },
+    { "source": "gram_negative", "target": "e_coli", "relation": "includes" },
+    { "source": "gram_negative", "target": "klebsiella", "relation": "includes" },
+    { "source": "sepsis", "target": "blood_culture", "relation": "diagnosed_by" },
+    { "source": "sepsis", "target": "lactate", "relation": "indicates" },
+    { "source": "sepsis", "target": "procalcitonin", "relation": "indicates" },
+    { "source": "sepsis", "target": "crp", "relation": "indicates" },
+    { "source": "sepsis", "target": "wbc", "relation": "indicates" },
+    { "source": "sepsis", "target": "platelet_count", "relation": "indicates" },
+    { "source": "sepsis", "target": "creatinine", "relation": "indicates" },
+    { "source": "sepsis", "target": "sofa_score", "relation": "severity_measured_by" },
+    { "source": "sepsis", "target": "qsofa", "relation": "severity_measured_by" },
+    { "source": "sepsis", "target": "apache_ii", "relation": "severity_measured_by" },
+    { "source": "sepsis", "target": "aki", "relation": "complication_of" },
+    { "source": "sepsis", "target": "ards", "relation": "complication_of" },
+    { "source": "sepsis", "target": "dic", "relation": "complication_of" },
+    { "source": "sepsis", "target": "hepatic_dysfunction", "relation": "complication_of" },
+    { "source": "sepsis", "target": "mechanical_ventilation", "relation": "treated_with" },
+    { "source": "sepsis", "target": "rrt", "relation": "treated_with" },
+    { "source": "sepsis", "target": "cytokine_storm", "relation": "causes" },
+    { "source": "sepsis", "target": "endothelial_dysfunction", "relation": "causes" },
+    { "source": "sepsis", "target": "coagulopathy", "relation": "causes" },
+    { "source": "sepsis", "target": "sepsis_encephalopathy", "relation": "complication_of" },
+    { "source": "endotoxic_shock", "target": "gram_negative", "relation": "caused_by" }
+  ]
+}

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, rgba(29, 158, 117, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(24, 95, 165, 0.18), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(186, 117, 23, 0.18), transparent 45%),
+    #0f0f0e;
+  min-height: 100vh;
+}
+
+.panel {
+  background: rgba(17, 17, 17, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.subtle-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
