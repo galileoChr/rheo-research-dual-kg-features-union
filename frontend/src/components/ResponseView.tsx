@@ -1,27 +1,15 @@
-﻿import { Box, Typography } from "@mui/material";
-import { PipelineResult } from "../types";
-import SegmentCard from "./SegmentCard";
+import { Box, Typography } from "@mui/material";
+import type { PipelineResult } from "../types";
+import { SegmentCard } from "./SegmentCard";
 
-interface ResponseViewProps {
-  data: PipelineResult;
-}
-
-const ResponseView = ({ data }: ResponseViewProps) => {
+export function ResponseView({ result }: { result: PipelineResult }) {
   return (
-    <Box display="flex" flexDirection="column" gap={2}>
-      <Typography variant="subtitle2" color="text.secondary">
-        Annotated response
-      </Typography>
-      <Typography variant="body1" color="text.primary" sx={{ mb: 1 }}>
-        {data.response}
-      </Typography>
-      <Box display="flex" flexDirection="column" gap={2}>
-        {data.segments.map((segment) => (
-          <SegmentCard key={segment.id} segment={segment} />
-        ))}
-      </Box>
+    <Box sx={{ mt: 3 }}>
+      <Typography variant="h6">Annotated Response</Typography>
+      {result.segments.map((seg) => (
+        <SegmentCard key={seg.id} segment={seg} />
+      ))}
     </Box>
   );
-};
+}
 
-export default ResponseView;

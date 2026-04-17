@@ -1,77 +1,67 @@
-﻿import { createTheme } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
+
+const palette = {
+  grounded: { main: "#0F6E56", light: "#E1F5EE" },
+  features: { main: "#185FA5", light: "#E6F1FB" },
+  translation: { main: "#854F0B", light: "#FAEEDA" },
+  partial: { main: "#993C1D", light: "#FAECE7" },
+  ungrounded: { main: "#A32D2D", light: "#FCEBEB" },
+  neutral: { main: "#5F5E5A", light: "#F1EFE8" },
+  background: "#FAFAF7",
+  card: "#FFFFFF",
+  text: { primary: "#2C2C2A", secondary: "#5F5E5A", tertiary: "#888780" },
+  border: "rgba(0,0,0,0.08)"
+};
 
 const theme = createTheme({
   palette: {
     mode: "light",
     background: {
-      default: "#FAFAF7",
-      paper: "#FFFFFF",
+      default: palette.background,
+      paper: palette.card
     },
     text: {
-      primary: "#2C2C2A",
-      secondary: "#5F5E5A",
-      disabled: "#888780",
+      primary: palette.text.primary,
+      secondary: palette.text.secondary
     },
     primary: {
-      main: "#0F6E56",
-      light: "#E1F5EE",
-      contrastText: "#FFFFFF",
+      main: palette.grounded.main
     },
     secondary: {
-      main: "#185FA5",
-      light: "#E6F1FB",
-      contrastText: "#FFFFFF",
-    },
-    warning: {
-      main: "#993C1D",
-      light: "#FAECE7",
-    },
-    error: {
-      main: "#A32D2D",
-      light: "#FCEBEB",
-    },
-    info: {
-      main: "#854F0B",
-      light: "#FAEEDA",
-    },
-    divider: "rgba(0,0,0,0.08)",
+      main: palette.features.main
+    }
   },
   typography: {
-    fontFamily: "Anthropic Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-    h1: { fontWeight: 600 },
-    h2: { fontWeight: 600 },
-    h3: { fontWeight: 600 },
-    button: { textTransform: "none", fontWeight: 600 },
+    fontFamily:
+      '"Anthropic Sans", "General Sans", "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif',
+    body2: {
+      color: palette.text.secondary
+    }
   },
   shape: {
-    borderRadius: 12,
+    borderRadius: 12
   },
   components: {
-    MuiPaper: {
+    MuiButton: {
       styleOverrides: {
         root: {
-          border: "1px solid rgba(0,0,0,0.08)",
+          textTransform: "none",
           boxShadow: "none",
-        },
-      },
+          border: `1px solid ${palette.border}`
+        }
+      }
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          border: "1px solid rgba(0,0,0,0.08)",
-          boxShadow: "none",
-        },
-      },
-    },
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          boxShadow: "none",
-          border: "1px solid rgba(0,0,0,0.12)",
-        },
-      },
-    },
-  },
+          border: `1px solid ${palette.border}`,
+          boxShadow: "none"
+        }
+      }
+    }
+  }
 });
 
 export default theme;
+export { palette };
+

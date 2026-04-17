@@ -1,0 +1,34 @@
+"""
+MODEL CONFIGURATION
+Change the model here. Everything else adapts automatically.
+Requirements for any model swap:
+  1. Model must be on HuggingFace with weights accessible via your HF token
+  2. GemmaScope / SAE transcoders must exist for the model
+  3. circuit-tracer must support the model (directly or via nnsight backend)
+
+Current supported combinations (as of April 2026):
+  - Gemma 3 4B  + GemmaScope 2 transcoders (nnsight backend) <- DEFAULT, recommended
+  - Gemma 3 1B  + GemmaScope 2 transcoders (nnsight backend) - smaller, faster, less clinical knowledge
+  - Gemma 3 12B + GemmaScope 2 transcoders (nnsight backend) - better knowledge, needs A10G/A100
+  - Gemma 3 27B + GemmaScope 2 transcoders (nnsight backend) - best knowledge, needs A100 80GB
+  - Gemma 2 2B  + GemmaScope 1 transcoders (TransformerLens backend) - most battle-tested, oldest
+  - Llama 3.2 1B + circuit-tracer built-in transcoders - non-Gemma option
+  
+NOT YET SUPPORTED (no transcoders trained as of April 2026):
+  - Gemma 4 (E2B, E4B, 26B, 31B) - model is too new, no SAEs/transcoders available yet
+"""
+
+# --- CHANGE THESE TO SWAP MODELS -------------------------------
+MODEL_ID = "google/gemma-3-4b-it"           # HuggingFace model ID
+TRANSCODER_SET = "google/gemma-scope-2-4b-it"  # GemmaScope 2 transcoder repo
+BACKEND = "nnsight"                          # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
+GPU_TYPE = "T4"                              # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
+MAX_NEW_TOKENS = 400                         # response length
+DTYPE = "bfloat16"                           # "bfloat16" for most, "float16" for older GPUs
+# ---------------------------------------------------------------
+
+# Derived settings (don't edit these directly)
+MODEL_SHORT_NAME = MODEL_ID.split("/")[-1]
+IS_GEMMA3 = "gemma-3" in MODEL_ID.lower()
+IS_GEMMA2 = "gemma-2" in MODEL_ID.lower()
+NEEDS_NNSIGHT = BACKEND == "nnsight"

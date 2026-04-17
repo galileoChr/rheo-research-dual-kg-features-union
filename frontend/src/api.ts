@@ -1,23 +1,33 @@
-﻿import { KGSubgraph, PipelineResult, QueryRequest } from "./types";
+import type { GenerateResult, PipelineResult } from "./types";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+const BASE_URL = import.meta.env.VITE_MODAL_URL;
 
-export async function analyzePrompt(payload: QueryRequest): Promise<PipelineResult> {
-  const resp = await fetch(`${API_URL}/api/analyze`, {
+if (!BASE_URL) {
+  // eslint-disable-next-line no-console
+  console.warn("VITE_MODAL_URL is not set. Set it in .env");
+}
+
+export async function generate(prompt: string, topK = 12): Promise<GenerateResult> {
+  const res = await fetch(`${BASE_URL}/generate`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ prompt, top_k: topK })
   });
-  if (!resp.ok) {
-    throw new Error(`Request failed: ${resp.status}`);
+  if (!res.ok) {
+    throw new Error(`Generate failed: ${res.status}`);
   }
-  return (await resp.json()) as PipelineResult;
+  return res.json();
 }
 
-export async function fetchSubgraph(center: string, hops = 2): Promise<KGSubgraph> {
-  const resp = await fetch(`${API_URL}/api/kg/subgraph?center=${center}&hops=${hops}`);
-  if (!resp.ok) {
-    throw new Error(`Subgraph request failed: ${resp.status}`);
+export async function ground(payload: GenerateResult): Promise<PipelineResult> {
+  const res = await fetch(`${BASE_URL}/ground`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  if (!res.ok) {
+    throw new Error(`Ground failed: ${res.status}`);
   }
-  return (await resp.json()) as KGSubgraph;
+  return res.json();
 }
+

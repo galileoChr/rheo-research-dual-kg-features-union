@@ -1,88 +1,59 @@
-import { Box, Container, Divider, Paper, Typography } from "@mui/material";
-import { useEffect, useMemo, useState } from "react";
-import PromptInput from "./components/PromptInput";
-import SpectrumMeter from "./components/SpectrumMeter";
-import ResponseView from "./components/ResponseView";
-import ArchitectureGraph from "./components/ArchitectureGraph";
-import MethodologyPanel from "./components/MethodologyPanel";
-import KnowledgeGraphView from "./components/KnowledgeGraphView";
-import { fetchSubgraph } from "./api";
-import { KGSubgraph } from "./types";
-import { useGrounding } from "./hooks/useGrounding";
+import { Box, Container, Typography } from "@mui/material";
+import { useState } from "react";
+import { generate, ground } from "./api";
+import type { PipelineResult } from "./types";
+import { PromptInput } from "./components/PromptInput";
+import { LoadingState } from "./components/LoadingState";
+import { SpectrumMeter } from "./components/SpectrumMeter";
+import { ResponseView } from "./components/ResponseView";
+import { MethodologyPanel } from "./components/MethodologyPanel";
 
-const DEFAULT_PROMPT = "Assess sepsis with hypotension and elevated lactate.";
+const DEFAULT_PROMPT =
+  "A 67-year-old male presents with fever, hypotension, tachycardia, and elevated lactate. " +
+  "Blood cultures are pending. What is the likely diagnosis and recommended management?";
 
-const App = () => {
+export default function App() {
   const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
-  const { data, status, error, run } = useGrounding();
-  const [subgraph, setSubgraph] = useState<KGSubgraph | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(0);
+  const [result, setResult] = useState<PipelineResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const aggregate = useMemo(() => data?.aggregate_grounding ?? 0, [data]);
-
-  useEffect(() => {
-    if (!data) return;
-    fetchSubgraph("sepsis", 2)
-      .then((result) => setSubgraph(result))
-      .catch(() => setSubgraph(null));
-  }, [data]);
+  const onAnalyze = async () => {
+    setLoading(true);
+    setError(null);
+    setResult(null);
+    try {
+      setStep(0);
+      const gen = await generate(prompt);
+      setStep(2);
+      const res = await ground(gen);
+      setStep(3);
+      setResult(res);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
-    <Container maxWidth="md" sx={{ py: 6 }}>
-      <Box display="flex" flexDirection="column" gap={4}>
-        <Box>
-          <Typography variant="overline" color="text.secondary">
-            Dual-KG Grounding Demo
-          </Typography>
-          <Typography variant="h4" fontWeight={600}>
-            Clinical Grounding Spectrum
-          </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
-            Evaluate how SAE features align with a verified sepsis knowledge graph.
-          </Typography>
+    <Container maxWidth="md" sx={{ py: 4 }}>
+      <PromptInput prompt={prompt} onChange={setPrompt} onAnalyze={onAnalyze} loading={loading} />
+      {loading && <LoadingState activeStep={step} />}
+      {error && (
+        <Typography color="error" sx={{ mt: 2 }}>
+          {error}
+        </Typography>
+      )}
+      {result && (
+        <Box sx={{ mt: 3 }}>
+          <SpectrumMeter segments={result.segments} aggregate={result.aggregate_grounding} />
+          <ResponseView result={result} />
+          <MethodologyPanel />
         </Box>
-
-        <Paper sx={{ p: 3 }}>
-          <PromptInput
-            prompt={prompt}
-            onPromptChange={setPrompt}
-            onAnalyze={() => run({ prompt, model: "mock", threshold: 0.45, top_k: 10 })}
-            loading={status === "loading"}
-          />
-          {error && (
-            <Typography color="error" sx={{ mt: 2 }}>
-              {error}
-            </Typography>
-          )}
-        </Paper>
-
-        {data && (
-          <Box display="flex" flexDirection="column" gap={3}>
-            <Paper sx={{ p: 3 }}>
-              <SpectrumMeter aggregate={aggregate} segments={data.segments} />
-            </Paper>
-
-            {subgraph && (
-              <Paper sx={{ p: 3 }}>
-                <KnowledgeGraphView nodes={subgraph.nodes} segments={data.segments} />
-              </Paper>
-            )}
-
-            <Paper sx={{ p: 3 }}>
-              <ArchitectureGraph />
-            </Paper>
-
-            <Paper sx={{ p: 3 }}>
-              <ResponseView data={data} />
-            </Paper>
-
-            <Divider />
-
-            <MethodologyPanel />
-          </Box>
-        )}
-      </Box>
+      )}
     </Container>
   );
-};
+}
 
-export default App;

@@ -1,52 +1,63 @@
-﻿import { Box, Card, CardContent, Collapse, IconButton, Typography } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Collapse,
+  IconButton,
+  Typography
+} from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useState } from "react";
-import { Segment } from "../types";
-import ReasoningTrace from "./ReasoningTrace";
+import type { Segment } from "../types";
+import { palette } from "../theme";
+import { ReasoningTrace } from "./ReasoningTrace";
 
-interface SegmentCardProps {
+type Props = {
   segment: Segment;
+};
+
+function borderColor(score: number) {
+  if (score >= 0.75) return palette.grounded.main;
+  if (score >= 0.45) return palette.translation.main;
+  return palette.ungrounded.main;
 }
 
-const SegmentCard = ({ segment }: SegmentCardProps) => {
+export function SegmentCard({ segment }: Props) {
   const [open, setOpen] = useState(false);
-
-  const color = segment.grounding_score >= 0.75 ? "#0F6E56" : segment.grounding_score >= 0.45 ? "#854F0B" : "#A32D2D";
-
   return (
-    <Card sx={{ borderLeft: `4px solid ${color}` }}>
+    <Card
+      sx={{
+        borderLeft: `4px solid ${borderColor(segment.grounding_score)}`,
+        mb: 2
+      }}
+    >
       <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="center">
+        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <Box>
-            <Typography variant="subtitle2" color="text.secondary">
-              {segment.label}
-            </Typography>
-            <Typography variant="body1" fontWeight={500}>
-              {segment.text}
-            </Typography>
-          </Box>
-          <Box display="flex" alignItems="center" gap={1}>
-            <Typography variant="subtitle1" fontWeight={600}>
-              {(segment.grounding_score * 100).toFixed(0)}%
-            </Typography>
-            <IconButton onClick={() => setOpen((prev) => !prev)} size="small">
-              <ExpandMoreIcon
-                sx={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", transition: "0.2s" }}
-              />
-            </IconButton>
-          </Box>
-        </Box>
-        <Collapse in={open} timeout="auto" unmountOnExit>
-          <Box mt={2} display="flex" flexDirection="column" gap={2}>
+            <Typography variant="subtitle1">{segment.label}</Typography>
             <Typography variant="body2" color="text.secondary">
-              {segment.interpretation}
+              {Math.round(segment.grounding_score * 100)}% grounded
             </Typography>
-            <ReasoningTrace segment={segment} />
           </Box>
+          <IconButton onClick={() => setOpen((v) => !v)}>
+            <ExpandMoreIcon />
+          </IconButton>
+        </Box>
+        <Typography variant="body1" sx={{ mt: 1 }}>
+          {segment.text}
+        </Typography>
+        <Collapse in={open} unmountOnExit>
+          <Typography variant="body2" sx={{ mt: 2 }}>
+            {segment.interpretation}
+          </Typography>
+          <ReasoningTrace
+            alignments={segment.alignments}
+            features={segment.features}
+            kgPath={segment.kg_path}
+          />
         </Collapse>
       </CardContent>
     </Card>
   );
-};
+}
 
-export default SegmentCard;

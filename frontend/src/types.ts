@@ -1,42 +1,17 @@
-﻿export interface QueryRequest {
-  prompt: string;
-  model: "gemma-2-2b" | "mock";
-  threshold: number;
-  top_k: number;
-}
-
 export interface SAEFeature {
   feature_id: string;
-  model: string;
+  model?: string;
   layer: number;
   index: number;
   label: string;
   activation: number;
-  top_examples?: string[] | null;
-}
-
-export interface KGNode {
-  id: string;
-  label: string;
-  type: string;
-  ontology_code?: string | null;
-  description: string;
-}
-
-export interface KGEdge {
-  source: string;
-  target: string;
-  relation: string;
-}
-
-export interface KGSubgraph {
-  nodes: KGNode[];
-  edges: KGEdge[];
+  position?: number | null;
+  top_examples?: string[];
 }
 
 export interface Alignment {
   feature_id: string;
-  kg_node_id?: string | null;
+  kg_node_id: string | null;
   similarity: number;
   aligned: boolean;
 }
@@ -56,9 +31,20 @@ export interface Segment {
 
 export interface PipelineResult {
   prompt: string;
-  response: string;
+  response_text: string;
   segments: Segment[];
   aggregate_grounding: number;
-  noise_features: SAEFeature[];
-  methodology_version: string;
+  model_used?: string;
 }
+
+export type GenerateResult = {
+  prompt: string;
+  response_text: string;
+  model_used: string;
+  traced_tokens: Array<{
+    token: string | null;
+    position: number | null;
+    features: SAEFeature[];
+  }>;
+};
+

@@ -1,50 +1,47 @@
-﻿import { Box, Typography } from "@mui/material";
-import { Segment } from "../types";
+import { Box, Typography } from "@mui/material";
+import { palette } from "../theme";
+import type { Segment } from "../types";
 
-interface SpectrumMeterProps {
-  aggregate: number;
+type Props = {
   segments: Segment[];
-}
+  aggregate: number;
+};
 
-const SpectrumMeter = ({ aggregate, segments }: SpectrumMeterProps) => {
+export function SpectrumMeter({ segments, aggregate }: Props) {
   return (
-    <Box>
-      <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
-        <Typography variant="subtitle2" color="text.secondary">
-          Grounding spectrum
-        </Typography>
-        <Typography variant="h5" fontWeight={600}>
-          {(aggregate * 100).toFixed(0)}%
-        </Typography>
-      </Box>
+    <Box sx={{ mt: 3 }}>
+      <Typography variant="h6">Grounding Spectrum</Typography>
       <Box
-        position="relative"
-        height={14}
-        borderRadius={8}
         sx={{
+          mt: 1.5,
+          height: 12,
+          borderRadius: 8,
           background:
             "linear-gradient(90deg, #A32D2D 0%, #854F0B 50%, #0F6E56 100%)",
+          position: "relative"
         }}
       >
-        {segments.map((segment) => (
+        {segments.map((seg) => (
           <Box
-            key={segment.id}
-            position="absolute"
-            top={-4}
+            key={seg.id}
             sx={{
-              left: `${segment.grounding_score * 100}%`,
-              transform: "translateX(-50%)",
+              position: "absolute",
+              top: -4,
+              left: `${Math.round(seg.grounding_score * 100)}%`,
               width: 10,
               height: 10,
               borderRadius: "50%",
-              backgroundColor: "#FFFFFF",
-              border: "2px solid #2C2C2A",
+              background: palette.card,
+              border: `2px solid ${palette.neutral.main}`,
+              transform: "translateX(-50%)"
             }}
           />
         ))}
       </Box>
+      <Typography variant="body2" sx={{ mt: 1 }}>
+        Aggregate grounding: {Math.round(aggregate * 100)}%
+      </Typography>
     </Box>
   );
-};
+}
 
-export default SpectrumMeter;

@@ -1,0 +1,133 @@
+{
+  "nodes": [
+    {
+      "id": "sepsis",
+      "label": "Sepsis",
+      "type": "condition",
+      "ontology_code": "SNOMED:91302008",
+      "description": "Life-threatening organ dysfunction caused by dysregulated host response to infection."
+    },
+    {
+      "id": "septic_shock",
+      "label": "Septic shock",
+      "type": "condition",
+      "ontology_code": "SNOMED:76571007",
+      "description": "Subset of sepsis with circulatory and cellular metabolism abnormalities and hypotension."
+    },
+    {
+      "id": "bacteremia",
+      "label": "Bacteremia",
+      "type": "condition",
+      "ontology_code": "SNOMED:5758002",
+      "description": "Presence of bacteria in the bloodstream."
+    },
+    {
+      "id": "aki",
+      "label": "Acute kidney injury",
+      "type": "condition",
+      "ontology_code": "SNOMED:14669001",
+      "description": "Acute reduction in kidney function."
+    },
+    {
+      "id": "ards",
+      "label": "Acute respiratory distress syndrome",
+      "type": "condition",
+      "ontology_code": "SNOMED:67782005",
+      "description": "Severe inflammatory lung injury with hypoxemia."
+    },
+    {
+      "id": "dic",
+      "label": "Disseminated intravascular coagulation",
+      "type": "condition",
+      "ontology_code": "SNOMED:67406007",
+      "description": "Systemic activation of coagulation with microvascular thrombosis."
+    },
+    {
+      "id": "sepsis_encephalopathy",
+      "label": "Sepsis-associated encephalopathy",
+      "type": "condition",
+      "ontology_code": "SNOMED:1204463009",
+      "description": "Acute brain dysfunction associated with sepsis."
+    },
+    {
+      "id": "a41_9",
+      "label": "A41.9 Sepsis, unspecified organism",
+      "type": "icd_code",
+      "ontology_code": "ICD10:A41.9",
+      "description": "ICD-10-CM code for sepsis, unspecified organism."
+    },
+    {
+      "id": "lactate",
+      "label": "Serum lactate",
+      "type": "lab",
+      "ontology_code": "LOINC:2524-7",
+      "description": "Lactate [Moles/volume] in Serum or Plasma."
+    },
+    {
+      "id": "procalcitonin",
+      "label": "Procalcitonin",
+      "type": "lab",
+      "ontology_code": "LOINC:33959-8",
+      "description": "Procalcitonin [Mass/volume] in Serum or Plasma."
+    },
+    {
+      "id": "crp",
+      "label": "C-reactive protein",
+      "type": "lab",
+      "ontology_code": "LOINC:1988-5",
+      "description": "C reactive protein [Mass/volume] in Serum or Plasma."
+    },
+    {
+      "id": "wbc",
+      "label": "White blood cell count",
+      "type": "lab",
+      "ontology_code": "LOINC:6690-2",
+      "description": "Leukocytes [#/volume] in Blood by Automated count."
+    },
+    {
+      "id": "platelet_count",
+      "label": "Platelet count",
+      "type": "lab",
+      "ontology_code": "LOINC:777-3",
+      "description": "Platelets [#/volume] in Blood by Automated count."
+    },
+    {
+      "id": "creatinine",
+      "label": "Serum creatinine",
+      "type": "lab",
+      "ontology_code": "LOINC:2160-0",
+      "description": "Creatinine [Mass/volume] in Serum or Plasma."
+    },
+    {
+      "id": "bilirubin",
+      "label": "Total bilirubin",
+      "type": "lab",
+      "ontology_code": "LOINC:1975-2",
+      "description": "Bilirubin.total [Mass/volume] in Serum or Plasma."
+    },
+    {
+      "id": "blood_culture",
+      "label": "Blood culture",
+      "type": "diagnostic",
+      "ontology_code": "LOINC:600-7",
+      "description": "Bacteria identified in Blood by Culture."
+    }
+  ],
+  "edges": [
+    { "source": "sepsis", "target": "a41_9", "relation": "coded_as" },
+    { "source": "sepsis", "target": "septic_shock", "relation": "progresses_to" },
+    { "source": "sepsis", "target": "bacteremia", "relation": "associated_with" },
+    { "source": "sepsis", "target": "blood_culture", "relation": "diagnosed_by" },
+    { "source": "sepsis", "target": "lactate", "relation": "measured_by" },
+    { "source": "sepsis", "target": "procalcitonin", "relation": "measured_by" },
+    { "source": "sepsis", "target": "crp", "relation": "measured_by" },
+    { "source": "sepsis", "target": "wbc", "relation": "measured_by" },
+    { "source": "sepsis", "target": "platelet_count", "relation": "measured_by" },
+    { "source": "sepsis", "target": "creatinine", "relation": "measured_by" },
+    { "source": "sepsis", "target": "bilirubin", "relation": "measured_by" },
+    { "source": "sepsis", "target": "aki", "relation": "complication_of" },
+    { "source": "sepsis", "target": "ards", "relation": "complication_of" },
+    { "source": "sepsis", "target": "dic", "relation": "complication_of" },
+    { "source": "sepsis", "target": "sepsis_encephalopathy", "relation": "complication_of" }
+  ]
+}

@@ -1,38 +1,32 @@
-﻿import { Box, Button, CircularProgress, TextField, Typography } from "@mui/material";
+import { Box, Button, TextField, Typography } from "@mui/material";
 
-interface PromptInputProps {
+type Props = {
   prompt: string;
-  onPromptChange: (value: string) => void;
+  onChange: (value: string) => void;
   onAnalyze: () => void;
   loading: boolean;
-}
-
-const PromptInput = ({ prompt, onPromptChange, onAnalyze, loading }: PromptInputProps) => {
-  return (
-    <Box display="flex" flexDirection={{ xs: "column", sm: "row" }} gap={2} alignItems={{ sm: "flex-end" }}>
-      <Box flex={1}>
-        <Typography variant="subtitle2" color="text.secondary" sx={{ mb: 1 }}>
-          Clinical prompt
-        </Typography>
-        <TextField
-          value={prompt}
-          onChange={(event) => onPromptChange(event.target.value)}
-          placeholder="Enter a clinical question"
-          fullWidth
-          size="small"
-        />
-      </Box>
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={onAnalyze}
-        disabled={loading}
-        sx={{ minWidth: 140, height: 40 }}
-      >
-        {loading ? <CircularProgress size={18} color="inherit" /> : "Analyze"}
-      </Button>
-    </Box>
-  );
 };
 
-export default PromptInput;
+export function PromptInput({ prompt, onChange, onAnalyze, loading }: Props) {
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+      <Typography variant="h5">Grounding Spectrum</Typography>
+      <Typography variant="body2">
+        Enter a clinical prompt to generate a response and score grounding per segment.
+      </Typography>
+      <TextField
+        multiline
+        minRows={4}
+        value={prompt}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="Enter clinical prompt..."
+      />
+      <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+        <Button variant="contained" onClick={onAnalyze} disabled={loading}>
+          {loading ? "Analyzing..." : "Analyze"}
+        </Button>
+      </Box>
+    </Box>
+  );
+}
+
