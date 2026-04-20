@@ -3,16 +3,14 @@
 from __future__ import annotations
 
 from pathlib import Path
+import json
 from typing import Dict, List
 
 import modal
 import torch
 from fastapi import FastAPI
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from fastapi.middleware.cors import CORSMiddleware
 
-from .alignment import align_features
-from .grounding import compute_grounding
-from .kg import DomainKG
 from .model_config import (
     BACKEND,
     DTYPE,
@@ -32,17 +30,18 @@ def _dtype_from_config() -> torch.dtype:
     return torch.bfloat16 if str(DTYPE).lower() == "bfloat16" else torch.float16
 
 
-def _gpu_from_config() -> modal.GPU:
+def _gpu_from_config() -> str:
+    # Modal's current API expects a string like "T4", "A10", "A100-80GB", etc.
+    # Keep the config values stable and map "A10G" -> "A10" where needed.
     gpu_type = str(GPU_TYPE).upper()
-    if gpu_type == "A100":
-        return modal.gpu.A100()
     if gpu_type == "A10G":
-        return modal.gpu.A10G()
-    return modal.gpu.T4()
+        return "A10"
+    return gpu_type
 
 
 gpu_image = (
     modal.Image.debian_slim(python_version="3.11")
+    .apt_install("git")
     .pip_install(
         "torch",
         "transformers",
@@ -50,6 +49,7 @@ gpu_image = (
         "nnsight",
         "einops",
         "numpy",
+        "fastapi[standard]",
     )
     .run_commands("pip install git+https://github.com/decoderesearch/circuit-tracer.git")
     .env({"HF_HOME": "/cache/huggingface"})
@@ -63,6 +63,7 @@ cpu_image = (
         "numpy",
         "scipy",
         "scikit-learn",
+        "fastapi[standard]",
     )
     .env({"HF_HOME": "/cache/huggingface"})
 )
@@ -74,19 +75,20 @@ vol = modal.Volume.from_name("model-cache", create_if_missing=True)
 @app.cls(
     gpu=_gpu_from_config(),
     timeout=60 * 60,
-    container_idle_timeout=10 * 60,
+    scaledown_window=10 * 60,
     volumes={"/cache": vol},
     image=gpu_image,
     secrets=[modal.Secret.from_name("huggingface-secret")],
 )
 class TracingService:
     def __init__(self) -> None:
-        self.kg = DomainKG(KG_PATH)
         self.dtype = _dtype_from_config()
         self.device = torch.device("cuda")
         self._tokenizer = None
         self._generator = None
         self._tracer = None
+        self._attribute = None
+        self._kg_labels: List[str] = []
 
     @modal.enter()
     def load(self) -> None:
@@ -94,12 +96,9 @@ class TracingService:
         # Import here so modal deploy doesn't require it locally.
         from circuit_tracer import ReplacementModel, attribute  # type: ignore
 
-        self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-        self._generator = AutoModelForCausalLM.from_pretrained(
-            MODEL_ID,
-            torch_dtype=self.dtype,
-            device_map="cuda",
-        )
+        kg_data = json.loads(Path(KG_PATH).read_text(encoding="utf-8"))
+        self._kg_labels = [n.get("label", "") for n in kg_data.get("nodes", []) if n.get("label")]
+
         self._tracer = ReplacementModel.from_pretrained(
             MODEL_ID,
             TRANSCODER_SET,
@@ -109,7 +108,29 @@ class TracingService:
         )
         self._attribute = attribute
 
+        if BACKEND != "transformerlens":
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
+            self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+            self._generator = AutoModelForCausalLM.from_pretrained(
+                MODEL_ID,
+                dtype=self.dtype,
+                device_map="cuda",
+            )
+
     def _generate(self, prompt: str) -> str:
+        if BACKEND == "transformerlens":
+            assert self._tracer is not None
+            generated = self._tracer.generate(
+                prompt,
+                max_new_tokens=MAX_NEW_TOKENS,
+                do_sample=False,
+                return_type="str",
+            )
+            if isinstance(generated, str) and generated.startswith(prompt):
+                return generated[len(prompt) :].strip()
+            return generated.strip() if isinstance(generated, str) else str(generated)
+
         assert self._tokenizer is not None
         assert self._generator is not None
         inputs = self._tokenizer(prompt, return_tensors="pt").to(self.device)
@@ -126,8 +147,7 @@ class TracingService:
 
     def _find_anchor_terms(self, text: str, limit: int = 20) -> List[str]:
         text_l = text.lower()
-        labels = [n.label for n in self.kg.all_nodes()]
-        hits = [label for label in labels if label.lower() in text_l]
+        hits = [label for label in self._kg_labels if label.lower() in text_l]
         return hits[:limit]
 
     def _extract_features(self, graph, top_k: int) -> List[Dict]:
@@ -196,17 +216,24 @@ class TracingService:
 @app.cls(
     gpu=None,
     timeout=60 * 20,
-    container_idle_timeout=10 * 60,
+    scaledown_window=10 * 60,
     volumes={"/cache": vol},
     image=cpu_image,
 )
 class AlignmentService:
     def __init__(self) -> None:
-        self.kg = DomainKG(KG_PATH)
-        self.kg.ensure_embeddings()
+        self.kg = None
 
     @modal.method()
     def align_and_score(self, payload: Dict) -> Dict:
+        from .alignment import align_features
+        from .grounding import compute_grounding
+        from .kg import DomainKG
+
+        if self.kg is None:
+            self.kg = DomainKG(KG_PATH)
+            self.kg.ensure_embeddings()
+
         prompt = payload.get("prompt", "")
         response_text = payload.get("response_text", "")
         traced_tokens = payload.get("traced_tokens", [])
@@ -272,6 +299,16 @@ def _interpret_segment(label: str, score: float, alignment_rate: float) -> str:
 
 
 web_app = FastAPI()
+web_app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @web_app.post("/generate")
@@ -291,7 +328,7 @@ def health() -> Dict:
     return {"status": "ok"}
 
 
-@app.function()
-@modal.fastapi_endpoint()
+@app.function(image=cpu_image)
+@modal.asgi_app()
 def api():
     return web_app

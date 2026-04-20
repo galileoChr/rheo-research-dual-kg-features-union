@@ -10,3 +10,9 @@ build/
 node_modules/ 
 .DS_Store 
 *.log
+.env
+.env.*
+!.env.example
+.python-version
+.vscode/
+modal_app/__pycache__/

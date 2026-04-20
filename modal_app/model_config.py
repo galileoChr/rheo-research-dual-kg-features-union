@@ -19,12 +19,12 @@ NOT YET SUPPORTED (no transcoders trained as of April 2026):
 """
 
 # --- CHANGE THESE TO SWAP MODELS -------------------------------
-MODEL_ID = "google/gemma-3-4b-it"           # HuggingFace model ID
-TRANSCODER_SET = "google/gemma-scope-2-4b-it"  # GemmaScope 2 transcoder repo
-BACKEND = "nnsight"                          # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
-GPU_TYPE = "T4"                              # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
+MODEL_ID = "google/gemma-2-2b"           # HuggingFace model ID
+TRANSCODER_SET = "gemma"                  # GemmaScope 1 transcoder repo
+BACKEND = "transformerlens"               # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
+GPU_TYPE = "T4"                            # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
 MAX_NEW_TOKENS = 400                         # response length
-DTYPE = "bfloat16"                           # "bfloat16" for most, "float16" for older GPUs
+DTYPE = "float16"                           # "bfloat16" for most, "float16" for older GPUs
 # ---------------------------------------------------------------
 
 # Derived settings (don't edit these directly)
