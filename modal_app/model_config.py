@@ -22,9 +22,13 @@ NOT YET SUPPORTED (no transcoders trained as of April 2026):
 MODEL_ID = "google/gemma-2-2b"           # HuggingFace model ID
 TRANSCODER_SET = "gemma"                  # GemmaScope 1 transcoder repo
 BACKEND = "transformerlens"               # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
-GPU_TYPE = "T4"                            # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
-MAX_NEW_TOKENS = 400                         # response length
-DTYPE = "float16"                           # "bfloat16" for most, "float16" for older GPUs
+GPU_TYPE = "A10G"                           # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
+MAX_NEW_TOKENS = 80                          # response length (lower to reduce memory)
+DTYPE = "float32"                           # "float32" avoids TL dtype mismatch; use "float16" for more speed
+# Attribution tuning to reduce GPU memory
+ATTR_BATCH_SIZE = 16
+MAX_FEATURE_NODES = 80
+ATTR_OFFLOAD = "disk"  # "cpu", "disk", or None
 # ---------------------------------------------------------------
 
 # Derived settings (don't edit these directly)

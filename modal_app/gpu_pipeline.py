@@ -19,6 +19,9 @@ from .model_config import (
     MODEL_ID,
     MODEL_SHORT_NAME,
     TRANSCODER_SET,
+    ATTR_BATCH_SIZE,
+    MAX_FEATURE_NODES,
+    ATTR_OFFLOAD,
 )
 from .segmentation import segment_response
 
@@ -27,7 +30,12 @@ KG_PATH = ROOT / "domain_kg.json"
 
 
 def _dtype_from_config() -> torch.dtype:
-    return torch.bfloat16 if str(DTYPE).lower() == "bfloat16" else torch.float16
+    dtype = str(DTYPE).lower()
+    if dtype == "bfloat16":
+        return torch.bfloat16
+    if dtype == "float32":
+        return torch.float32
+    return torch.float16
 
 
 def _gpu_from_config() -> str:
@@ -37,6 +45,23 @@ def _gpu_from_config() -> str:
     if gpu_type == "A10G":
         return "A10"
     return gpu_type
+
+
+def _cast_attention_buffers(model, dtype: torch.dtype, device: torch.device) -> None:
+    # TransformerLens may keep attention buffers (mask/rotary) in float32.
+    # Force them to the target dtype to avoid Half/Float matmul mismatches.
+    if dtype == torch.float32:
+        return
+    if not hasattr(model, "blocks"):
+        return
+    for block in model.blocks:
+        attn = getattr(block, "attn", None)
+        if attn is None:
+            continue
+        for name in ("mask", "rotary_sin", "rotary_cos"):
+            buf = getattr(attn, name, None)
+            if torch.is_tensor(buf):
+                setattr(attn, name, buf.to(device=device, dtype=dtype))
 
 
 gpu_image = (
@@ -52,7 +77,7 @@ gpu_image = (
         "fastapi[standard]",
     )
     .run_commands("pip install git+https://github.com/decoderesearch/circuit-tracer.git")
-    .env({"HF_HOME": "/cache/huggingface"})
+    .env({"HF_HOME": "/cache/huggingface", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
 )
 
 cpu_image = (
@@ -105,13 +130,27 @@ class TracingService:
             backend=BACKEND,
             device=self.device,
             dtype=self.dtype,
+            lazy_encoder=True,
+            lazy_decoder=True,
         )
+        # Ensure all model parameters and buffers are in the expected dtype.
+        self._tracer = self._tracer.to(self.device)
+        self._tracer = self._tracer.to(self.dtype)
+        # Keep TransformerLens config in sync to prevent dtype mismatches in attention.
+        if hasattr(self._tracer, "cfg"):
+            self._tracer.cfg.dtype = self.dtype
+            self._tracer.cfg.device = self.device
+        # Avoid extra buffer casts to reduce GPU memory spikes.
+        self._tracer.eval()
         self._attribute = attribute
 
-        if BACKEND != "transformerlens":
-            from transformers import AutoModelForCausalLM, AutoTokenizer
+        from transformers import AutoTokenizer
 
-            self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+        self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+
+        if BACKEND != "transformerlens":
+            from transformers import AutoModelForCausalLM
+
             self._generator = AutoModelForCausalLM.from_pretrained(
                 MODEL_ID,
                 dtype=self.dtype,
@@ -145,18 +184,38 @@ class TracingService:
             return decoded[len(prompt) :].strip()
         return decoded.strip()
 
-    def _find_anchor_terms(self, text: str, limit: int = 20) -> List[str]:
+    def _find_anchor_terms(self, text: str, limit: int = 4) -> List[str]:
         text_l = text.lower()
         hits = [label for label in self._kg_labels if label.lower() in text_l]
-        return hits[:limit]
+        if self._tokenizer is None:
+            return hits[:limit]
+        single_token_hits: List[str] = []
+        for label in hits:
+            token_ids = self._tokenizer.encode(label, add_special_tokens=False)
+            if len(token_ids) == 1:
+                single_token_hits.append(label)
+            if len(single_token_hits) >= limit:
+                break
+        return single_token_hits
+
+    def _log_cuda(self, stage: str) -> None:
+        if not torch.cuda.is_available():
+            return
+        allocated = torch.cuda.memory_allocated() / (1024 ** 2)
+        reserved = torch.cuda.memory_reserved() / (1024 ** 2)
+        max_alloc = torch.cuda.max_memory_allocated() / (1024 ** 2)
+        print(
+            f"[cuda:{stage}] allocated={allocated:.1f}MiB reserved={reserved:.1f}MiB max={max_alloc:.1f}MiB"
+        )
 
     def _extract_features(self, graph, top_k: int) -> List[Dict]:
         active = graph.active_features[graph.selected_features]
         activations = graph.activation_values
-        if activations.numel() == 0:
+        if activations.numel() == 0 or active.numel() == 0:
             return []
-        top_k = min(top_k, activations.numel())
-        vals, idxs = torch.topk(activations, k=top_k)
+        # Ensure we don't index beyond the available active features.
+        k = min(top_k, activations.numel(), active.shape[0])
+        vals, idxs = torch.topk(activations, k=k)
         features: List[Dict] = []
         for rank, idx in enumerate(idxs.tolist()):
             layer, pos, feat_idx = active[idx].tolist()
@@ -184,7 +243,19 @@ class TracingService:
         traced_tokens: List[Dict] = []
 
         if not anchors:
-            graph = self._attribute(prompt=full_text, model=self._tracer)
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+                torch.cuda.reset_peak_memory_stats()
+            self._log_cuda("before_attribute")
+            graph = self._attribute(
+                prompt=full_text,
+                model=self._tracer,
+                batch_size=ATTR_BATCH_SIZE,
+                max_n_logits=1,
+                max_feature_nodes=MAX_FEATURE_NODES,
+                offload=ATTR_OFFLOAD,
+            )
+            self._log_cuda("after_attribute")
             traced_tokens.append(
                 {
                     "token": None,
@@ -194,9 +265,20 @@ class TracingService:
             )
         else:
             for term in anchors:
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                    torch.cuda.reset_peak_memory_stats()
+                self._log_cuda("before_attribute")
                 graph = self._attribute(
-                    prompt=full_text, model=self._tracer, attribution_targets=[term]
+                    prompt=full_text,
+                    model=self._tracer,
+                    attribution_targets=[term],
+                    batch_size=ATTR_BATCH_SIZE,
+                    max_n_logits=1,
+                    max_feature_nodes=MAX_FEATURE_NODES,
+                    offload=ATTR_OFFLOAD,
                 )
+                self._log_cuda("after_attribute")
                 traced_tokens.append(
                     {
                         "token": term,
