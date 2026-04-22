@@ -19,11 +19,11 @@ NOT YET SUPPORTED (no transcoders trained as of April 2026):
 """
 
 # --- CHANGE THESE TO SWAP MODELS -------------------------------
-MODEL_ID = "google/gemma-2-2b"           # HuggingFace model ID
-TRANSCODER_SET = "gemma"                  # GemmaScope 1 transcoder repo
+MODEL_ID = "google/gemma-2-2b-it"        # HuggingFace model ID  (-it = instruction-tuned)
+TRANSCODER_SET = "gemma"                  # GemmaScope 1 transcoder repo (compatible with -it)
 BACKEND = "transformerlens"               # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
 GPU_TYPE = "A10G"                           # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
-MAX_NEW_TOKENS = 80                          # response length (lower to reduce memory)
+MAX_NEW_TOKENS = 200                         # enough for a real clinical response
 DTYPE = "float32"                           # "float32" avoids TL dtype mismatch; use "float16" for more speed
 # Attribution tuning to reduce GPU memory
 ATTR_BATCH_SIZE = 16
@@ -41,19 +41,17 @@ FEATURE_LABEL_FILES = (
     "feature_descriptions.json",
     "labels.json",
 )
-NEURONPEDIA_MODEL_ID = "gemma-2-2b"  # e.g. "gemma-2-2b"
-NEURONPEDIA_SOURCE_ID = "25-gemmascope-res-16k"  # e.g. "3-gemmascope-att-16k"
-# Optional per-layer mapping when sources are split by layer.
-# Example: {24: "24-gemmascope-transcoder-16k", 25: "25-gemmascope-transcoder-16k"}
+NEURONPEDIA_MODEL_ID = "gemma-2-2b"  # Neuronpedia uses the base model ID for both base and -it
+NEURONPEDIA_SOURCE_ID = "25-gemmascope-transcoder-16k"  # fallback if layer not in map below
+# GemmaScope transcoder layers for Gemma-2-2B (26 layers total, transcoders exist for most).
+# Pattern: {layer}-gemmascope-transcoder-16k
 NEURONPEDIA_SOURCE_BY_LAYER = {
-    20: "20-gemmascope-transcoder-16k",
-    21: "21-gemmascope-transcoder-16k",
-    23: "23-gemmascope-transcoder-16k",
-    25: "25-gemmascope-transcoder-16k",
+    layer: f"{layer}-gemmascope-transcoder-16k"
+    for layer in range(26)
 }
 
 # Bump this string when you redeploy to verify the running version via /health.
-DEPLOY_TAG = "2026-04-20-1"
+DEPLOY_TAG = "2026-04-21-gemma-it"
 # ---------------------------------------------------------------
 
 # Derived settings (don't edit these directly)

@@ -96,6 +96,7 @@ cpu_image = (
         "scipy",
         "scikit-learn",
         "huggingface_hub",
+        "httpx",          # concurrent Neuronpedia label fetching
         "fastapi[standard]",
     )
     .env({"HF_HOME": "/cache/huggingface"})
@@ -165,32 +166,75 @@ class TracingService:
                 device_map="cuda",
             )
 
-    def _generate(self, prompt: str) -> str:
+    def _format_prompt(self, prompt: str) -> str:
+        """Wrap prompt in the model's chat template if one exists (IT models).
+        Returns the raw prompt unchanged for base models without a template."""
+        if self._tokenizer is None:
+            return prompt
+        tmpl = getattr(self._tokenizer, "chat_template", None)
+        if not tmpl:
+            return prompt
+        try:
+            return self._tokenizer.apply_chat_template(
+                [{"role": "user", "content": prompt}],
+                tokenize=False,
+                add_generation_prompt=True,
+            )
+        except Exception:
+            return prompt
+
+    @staticmethod
+    def _strip_it_response(generated: str, formatted_prompt: str) -> str:
+        """Extract only the model's completion from a full IT-model output string."""
+        # Prefer stripping the exact formatted prefix (most reliable).
+        if generated.startswith(formatted_prompt):
+            tail = generated[len(formatted_prompt):]
+        # Fallback: Gemma IT always marks the model turn this way.
+        elif "<start_of_turn>model\n" in generated:
+            tail = generated.split("<start_of_turn>model\n")[-1]
+        else:
+            tail = generated
+        # Remove trailing end-of-turn token if the model included it.
+        tail = tail.split("<end_of_turn>")[0]
+        return tail.strip()
+
+    def _generate(self, prompt: str) -> tuple[str, str]:
+        """Generate a completion for *prompt*.
+
+        Returns (response_text, full_sequence) where:
+          - response_text  — only the model's completion (for the API response)
+          - full_sequence  — formatted_prompt + response (for circuit attribution)
+        """
+        formatted = self._format_prompt(prompt)
+
         if BACKEND == "transformerlens":
             assert self._tracer is not None
             generated = self._tracer.generate(
-                prompt,
+                formatted,
                 max_new_tokens=MAX_NEW_TOKENS,
                 do_sample=False,
                 return_type="str",
             )
-            if isinstance(generated, str) and generated.startswith(prompt):
-                return generated[len(prompt) :].strip()
-            return generated.strip() if isinstance(generated, str) else str(generated)
+            raw = generated if isinstance(generated, str) else str(generated)
+            response = self._strip_it_response(raw, formatted)
+            return response, (formatted + response)
 
         assert self._tokenizer is not None
         assert self._generator is not None
-        inputs = self._tokenizer(prompt, return_tensors="pt").to(self.device)
+        inputs = self._tokenizer(formatted, return_tensors="pt").to(self.device)
         with torch.no_grad():
             output = self._generator.generate(
                 **inputs,
                 max_new_tokens=MAX_NEW_TOKENS,
                 do_sample=False,
+                pad_token_id=self._tokenizer.eos_token_id,
             )
-        decoded = self._tokenizer.decode(output[0], skip_special_tokens=True)
-        if decoded.startswith(prompt):
-            return decoded[len(prompt) :].strip()
-        return decoded.strip()
+        # Decode only the newly generated tokens (never the prompt).
+        response = self._tokenizer.decode(
+            output[0][inputs.input_ids.shape[1]:],
+            skip_special_tokens=True,
+        ).strip()
+        return response, (formatted + response)
 
     def _single_token_variants(self, term: str) -> List[str]:
         if self._tokenizer is None:
@@ -236,9 +280,10 @@ class TracingService:
     def generate_and_trace(self, prompt: str, top_k: int = 12) -> Dict:
         assert self._tracer is not None
         assert self._attribute is not None
-        response = self._generate(prompt)
-        full_text = f"{prompt}\n{response}".strip()
-        anchors = self._find_anchor_terms(full_text)
+        response, full_text = self._generate(prompt)
+        # Anchor search runs over the completion only — we don't want prompt tokens
+        # as attribution targets since features there reflect context, not generation.
+        anchors = self._find_anchor_terms(response)
         if FORCE_ANCHORS:
             forced: List[str] = []
             for term in FORCE_ANCHORS:
@@ -384,7 +429,7 @@ class AlignmentService:
         from .feature_labels import (
             load_label_map_from_hf,
             get_label_from_map,
-            fetch_label_from_neuronpedia,
+            enrich_features_with_labels,
         )
 
         if self.kg is None:
@@ -414,24 +459,23 @@ class AlignmentService:
                 if token in seg.text.lower():
                     features.extend(traced.get("features", []))
 
-            # Enrich feature labels if possible (Neuronpedia/HF map) BEFORE alignment.
+            # Enrich feature labels: HF map first, then Neuronpedia batch (concurrent + disk-cached).
             label_map = load_label_map_from_hf(FEATURE_LABEL_REPO, FEATURE_LABEL_FILES)
             for f in features:
                 if f.get("label", "").startswith("Feature L"):
                     lbl = get_label_from_map(label_map, f.get("layer"), f.get("index"))
-                    if not lbl:
-                        source_id = NEURONPEDIA_SOURCE_ID
-                        if NEURONPEDIA_SOURCE_BY_LAYER and f.get("layer") in NEURONPEDIA_SOURCE_BY_LAYER:
-                            source_id = NEURONPEDIA_SOURCE_BY_LAYER[f.get("layer")]
-                        lbl = fetch_label_from_neuronpedia(
-                            NEURONPEDIA_MODEL_ID, source_id, f.get("index")
-                        )
-                        f["label_source"] = "neuronpedia" if lbl else "neuronpedia_none"
-                        f["neuronpedia_source_id"] = source_id
                     if lbl:
                         f["label"] = lbl
+                        f["label_source"] = "hf_map"
                 else:
-                    f["label_source"] = "embedded"
+                    f.setdefault("label_source", "embedded")
+
+            enrich_features_with_labels(
+                features,
+                model_id=NEURONPEDIA_MODEL_ID,
+                source_by_layer=NEURONPEDIA_SOURCE_BY_LAYER,
+                fallback_source_id=NEURONPEDIA_SOURCE_ID,
+            )
 
             # Build alignment text per feature. Do NOT include anchor tokens,
             # otherwise every feature collapses onto the anchor KG node.
