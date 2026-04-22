@@ -1,4 +1,4 @@
-import { Box, Button, TextField, Typography } from "@mui/material";
+import { Box, Button, TextField } from "@mui/material";
 
 type Props = {
   prompt: string;
@@ -10,10 +10,6 @@ type Props = {
 export function PromptInput({ prompt, onChange, onAnalyze, loading }: Props) {
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-      <Typography variant="h5">Grounding Spectrum</Typography>
-      <Typography variant="body2">
-        Enter a clinical prompt to generate a response and score grounding per segment.
-      </Typography>
       <TextField
         multiline
         minRows={4}

@@ -1,12 +1,13 @@
 import BoltIcon from "@mui/icons-material/Bolt";
 import HistoryIcon from "@mui/icons-material/History";
-import { Badge, Box, Chip, Container, Divider, Tab, Tabs, Typography } from "@mui/material";
+import { Badge, Box, Chip, Container, Divider, Tab, Tabs, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useState } from "react";
 import { generate, ground } from "./api";
 import { useAnalysisHistory } from "./hooks/useAnalysisHistory";
 import type { GenerateResult, PipelineResult } from "./types";
 import CircuitTracingGraph from "./components/CircuitTracingGraph";
 import HistoryPanel from "./components/HistoryPanel";
+import ThemeSwitcher from "./components/ThemeSwitcher";
 import { LoadingState } from "./components/LoadingState";
 import { MethodologyPanel } from "./components/MethodologyPanel";
 import { PromptInput } from "./components/PromptInput";
@@ -49,6 +50,8 @@ export default function App() {
   const [fromCache, setFromCache] = useState(false);
 
   const { history, addEntry, removeEntry, clearAll, findCached } = useAnalysisHistory();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
   const onAnalyze = async () => {
     setError(null);
@@ -96,46 +99,58 @@ export default function App() {
       {/* ── Page header ───────────────────────────────────────────── */}
       <Box
         sx={{
-          borderBottom: "1px solid rgba(0,0,0,0.07)",
-          bgcolor: "#FFFFFF",
-          px: { xs: 3, md: 5 },
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 3,
+          borderBottom: `1px solid ${theme.rheo.border}`,
+          bgcolor: "background.paper",
+          px: { xs: 2, sm: 3, md: 5 },
         }}
       >
-        {/* Brand */}
-        <Box sx={{ display: "flex", alignItems: "baseline", gap: 2, py: 2 }}>
-          <Typography variant="h6" fontWeight={700} sx={{ letterSpacing: "-0.02em", color: "text.primary" }}>
-            Rheo Research
-          </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: "0.04em" }}>
-            Mechanistic interpretability · SAE circuit tracing · KG grounding
-          </Typography>
+        {/* Top row: brand + theme switcher */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            pt: { xs: 1.5, sm: 2 },
+            pb: { xs: 0.5, sm: 0 },
+          }}
+        >
+          <Box>
+            <Typography
+              variant={isMobile ? "subtitle1" : "h6"}
+              fontWeight={700}
+              sx={{ letterSpacing: "-0.02em", lineHeight: 1.2 }}
+            >
+              Rheo Research
+            </Typography>
+            {!isMobile && (
+              <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: "0.04em" }}>
+                Mechanistic interpretability · SAE circuit tracing · KG grounding
+              </Typography>
+            )}
+          </Box>
+          <ThemeSwitcher />
         </Box>
 
-        {/* Tabs */}
+        {/* Bottom row: navigation tabs */}
         <Tabs
           value={activeTab}
           onChange={(_, v: TabId) => setActiveTab(v)}
           sx={{
             minHeight: 0,
             "& .MuiTab-root": {
-              minHeight: 52,
-              fontSize: 13,
+              minHeight: { xs: 44, sm: 52 },
+              fontSize: { xs: 12, sm: 13 },
               fontWeight: 500,
               textTransform: "none",
               letterSpacing: 0,
-              px: 2,
-              gap: 1,
+              px: { xs: 1.5, sm: 2 },
             },
           }}
         >
           <Tab
             value="analyze"
-            label="Analyze"
-            icon={<BoltIcon sx={{ fontSize: 16 }} />}
+            label={isMobile ? "Analyze" : "Analyze"}
+            icon={<BoltIcon sx={{ fontSize: 15 }} />}
             iconPosition="start"
           />
           <Tab
@@ -148,9 +163,9 @@ export default function App() {
                 sx={{
                   "& .MuiBadge-badge": {
                     fontSize: 10,
-                    height: 17,
-                    minWidth: 17,
-                    bgcolor: "rgba(0,0,0,0.1)",
+                    height: 16,
+                    minWidth: 16,
+                    bgcolor: theme.rheo.neutral.light,
                     color: "text.secondary",
                   },
                 }}
@@ -158,7 +173,7 @@ export default function App() {
                 History
               </Badge>
             }
-            icon={<HistoryIcon sx={{ fontSize: 16 }} />}
+            icon={<HistoryIcon sx={{ fontSize: 15 }} />}
             iconPosition="start"
           />
         </Tabs>
@@ -199,8 +214,8 @@ export default function App() {
             {loading && <LoadingState activeStep={step} />}
 
             {error && (
-              <Box sx={{ mt: 2, p: 2, borderRadius: 2, border: "1px solid rgba(163,45,45,0.3)", bgcolor: "#FCEBEB", maxWidth: 860 }}>
-                <Typography variant="body2" color="#A32D2D">{error}</Typography>
+              <Box sx={{ mt: 2, p: 2, borderRadius: 2, border: `1px solid ${theme.rheo.ungrounded.main}40`, bgcolor: theme.rheo.ungrounded.light, maxWidth: 860 }}>
+                <Typography variant="body2" sx={{ color: theme.rheo.ungrounded.main }}>{error}</Typography>
               </Box>
             )}
 
@@ -221,9 +236,9 @@ export default function App() {
                         sx={{
                           fontSize: 10,
                           height: 20,
-                          bgcolor: "#EDF3FB",
-                          color: "#185FA5",
-                          border: "1px solid #7AAAD4",
+                          bgcolor: theme.rheo.features.light,
+                          color: theme.rheo.features.main,
+                          border: `1px solid ${theme.rheo.features.main}60`,
                           mb: 2,
                         }}
                       />

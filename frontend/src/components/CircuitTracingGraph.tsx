@@ -1,31 +1,33 @@
 import { Box, Paper, Typography } from "@mui/material";
 import { useMemo, useRef, useState } from "react";
 import type { Alignment, GenerateResult, PipelineResult, SAEFeature } from "../types";
+import type { RheoPalette } from "../theme";
+import { useRheoTheme } from "../hooks/useRheoTheme";
 
 // ── Layout constants ────────────────────────────────────────────────────────
-const NODE_W = 148;      // feature node width
-const NODE_H = 48;       // feature node height (taller for 2-line label)
-const NODE_GAP = 8;      // vertical gap between nodes in a column
-const COL_GAP = 56;      // horizontal gap between columns
-const HEADER_H = 50;     // space for column header text
+const NODE_W = 148;
+const NODE_H = 48;
+const NODE_GAP = 8;
+const COL_GAP = 56;
+const HEADER_H = 50;
 const MARGIN_X = 20;
 const MARGIN_BOTTOM = 24;
 const TOKEN_W = 144;
 const SEG_W = 172;
 
-// ── Color helpers ───────────────────────────────────────────────────────────
-function alignColor(a: Alignment | undefined) {
-  if (!a) return { fill: "#F4F3EF", stroke: "#C4C2BA", accent: "#888780", dim: false };
-  if (!a.aligned) return { fill: "#FCEBEB", stroke: "#A32D2D", accent: "#A32D2D", dim: false };
-  if (a.similarity >= 0.75) return { fill: "#E1F5EE", stroke: "#0F6E56", accent: "#0F6E56", dim: false };
-  if (a.similarity >= 0.45) return { fill: "#FAEEDA", stroke: "#854F0B", accent: "#854F0B", dim: false };
-  return { fill: "#FCEBEB", stroke: "#A32D2D", accent: "#A32D2D", dim: false };
+// ── Color helpers (palette-aware) ───────────────────────────────────────────
+function alignColor(a: Alignment | undefined, p: RheoPalette) {
+  if (!a) return { fill: p.neutral.light, stroke: p.neutral.main, accent: p.text.secondary };
+  if (!a.aligned) return { fill: p.ungrounded.light, stroke: p.ungrounded.main, accent: p.ungrounded.main };
+  if (a.similarity >= 0.75) return { fill: p.grounded.light, stroke: p.grounded.main, accent: p.grounded.main };
+  if (a.similarity >= 0.45) return { fill: p.partial.light, stroke: p.partial.main, accent: p.partial.main };
+  return { fill: p.ungrounded.light, stroke: p.ungrounded.main, accent: p.ungrounded.main };
 }
 
-function segColor(score: number) {
-  if (score >= 0.75) return { fill: "#E1F5EE", stroke: "#0F6E56", text: "#0F6E56" };
-  if (score >= 0.45) return { fill: "#FAEEDA", stroke: "#854F0B", text: "#854F0B" };
-  return { fill: "#FCEBEB", stroke: "#A32D2D", text: "#A32D2D" };
+function segColor(score: number, p: RheoPalette) {
+  if (score >= 0.75) return { fill: p.grounded.light, stroke: p.grounded.main, text: p.grounded.main };
+  if (score >= 0.45) return { fill: p.partial.light, stroke: p.partial.main, text: p.partial.main };
+  return { fill: p.ungrounded.light, stroke: p.ungrounded.main, text: p.ungrounded.main };
 }
 
 // Normalize activation to 0–1 within a layer column
@@ -63,6 +65,7 @@ interface Props {
 
 // ── Component ───────────────────────────────────────────────────────────────
 export default function CircuitTracingGraph({ generateResult, pipelineResult }: Props) {
+  const palette = useRheoTheme();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -190,10 +193,17 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
 
   const hasData = layerColumns.length > 0;
 
+  const legendItems = [
+    { stroke: palette.grounded.main,   fill: palette.grounded.light,   label: "Grounded ≥0.75" },
+    { stroke: palette.partial.main,    fill: palette.partial.light,    label: "Partial 0.45–0.74" },
+    { stroke: palette.ungrounded.main, fill: palette.ungrounded.light, label: "Ungrounded" },
+    { stroke: palette.neutral.main,    fill: palette.neutral.light,    label: "No alignment" },
+  ];
+
   return (
     <Paper
       sx={{
-        border: "1px solid rgba(0,0,0,0.08)",
+        border: `1px solid ${palette.border}`,
         boxShadow: "none",
         borderRadius: 3,
         overflow: "hidden",
@@ -203,17 +213,18 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
       {/* ── Panel header ──────────────────────────────────────────────── */}
       <Box
         sx={{
-          px: 3,
+          px: { xs: 2, sm: 3 },
           py: 2,
-          borderBottom: "1px solid rgba(0,0,0,0.06)",
+          borderBottom: `1px solid ${palette.border}`,
           display: "flex",
           alignItems: "flex-start",
           justifyContent: "space-between",
-          gap: 3,
-          bgcolor: "#FFFFFF",
+          flexWrap: "wrap",
+          gap: 2,
+          bgcolor: "background.paper",
         }}
       >
-        <Box>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography variant="subtitle1" fontWeight={700} sx={{ letterSpacing: "-0.01em" }}>
             Circuit trace
           </Typography>
@@ -224,13 +235,8 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
           </Typography>
         </Box>
         {/* Legend */}
-        <Box sx={{ display: "flex", gap: 2.5, flexShrink: 0, pt: 0.5, flexWrap: "wrap" }}>
-          {[
-            { stroke: "#0F6E56", fill: "#E1F5EE", label: "Grounded ≥0.75" },
-            { stroke: "#854F0B", fill: "#FAEEDA", label: "Partial 0.45–0.74" },
-            { stroke: "#A32D2D", fill: "#FCEBEB", label: "Ungrounded" },
-            { stroke: "#C4C2BA", fill: "#F4F3EF", label: "No alignment" },
-          ].map(({ stroke, fill, label }) => (
+        <Box sx={{ display: "flex", gap: 2, flexShrink: 0, pt: 0.5, flexWrap: "wrap" }}>
+          {legendItems.map(({ stroke, fill, label }) => (
             <Box key={label} sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
               <Box sx={{ width: 10, height: 10, borderRadius: "2px", bgcolor: fill, border: `1.5px solid ${stroke}`, flexShrink: 0 }} />
               <Typography variant="caption" color="text.secondary" sx={{ whiteSpace: "nowrap" }}>
@@ -242,7 +248,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
       </Box>
 
       {/* ── SVG canvas ────────────────────────────────────────────────── */}
-      <Box sx={{ overflowX: "auto", overflowY: "auto", maxHeight: 600, bgcolor: "#FAFAF7", position: "relative" }}>
+      <Box sx={{ overflowX: "auto", overflowY: "auto", maxHeight: 600, bgcolor: "background.default", position: "relative" }}>
         {!hasData ? (
           <Box sx={{ p: 8, textAlign: "center" }}>
             <Typography variant="body2" color="text.secondary">
@@ -259,18 +265,18 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
               onMouseLeave={() => setTooltip(null)}
             >
               {/* ── Column headers ──────────────────────────────────── */}
-              <text x={tokenColX + TOKEN_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill="#888780" fontWeight="700" letterSpacing="0.1em">
+              <text x={tokenColX + TOKEN_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill={palette.text.tertiary} fontWeight="700" letterSpacing="0.1em">
                 COMPLETION TOKENS
               </text>
               {layerColumns.map((lc, i) => (
-                <text key={lc.layer} x={layerColXs[i] + NODE_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill="#888780" fontWeight="700" letterSpacing="0.1em">
+                <text key={lc.layer} x={layerColXs[i] + NODE_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill={palette.text.tertiary} fontWeight="700" letterSpacing="0.1em">
                   LAYER {lc.layer}
                 </text>
               ))}
-              <text x={segColX + SEG_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill="#888780" fontWeight="700" letterSpacing="0.1em">
+              <text x={segColX + SEG_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill={palette.text.tertiary} fontWeight="700" letterSpacing="0.1em">
                 OUTPUT
               </text>
-              <line x1={MARGIN_X} y1={36} x2={svgWidth - MARGIN_X} y2={36} stroke="rgba(0,0,0,0.06)" strokeWidth={1} />
+              <line x1={MARGIN_X} y1={36} x2={svgWidth - MARGIN_X} y2={36} stroke={palette.border} strokeWidth={1} />
 
               {/* ── Edges: tokens → first-layer features ────────────── */}
               {tokens.map((token, ti) => {
@@ -288,7 +294,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                       key={`t${ti}-f${fi}`}
                       d={`M ${tx} ${ty} C ${mx} ${ty}, ${mx} ${fy}, ${fx} ${fy}`}
                       fill="none"
-                      stroke={on ? "#185FA5" : "#D8D6CE"}
+                      stroke={on ? palette.features.main : palette.neutral.main}
                       strokeWidth={on ? 1.5 : 0.7}
                       opacity={on ? 0.6 : 0.2}
                     />
@@ -318,7 +324,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                         key={`${feat.feature_id}-${nextFeat.feature_id}`}
                         d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                         fill="none"
-                        stroke={on ? "#185FA5" : "#D8D6CE"}
+                        stroke={on ? palette.features.main : palette.neutral.main}
                         strokeWidth={on ? 1.5 : 0.6}
                         opacity={on ? 0.55 : 0.18}
                       />
@@ -347,7 +353,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                         key={`${feat.feature_id}-seg${segId}`}
                         d={`M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`}
                         fill="none"
-                        stroke={on ? "#0F6E56" : "#D8D6CE"}
+                        stroke={on ? palette.grounded.main : palette.neutral.main}
                         strokeWidth={on ? 1.8 : 0.6}
                         opacity={on ? 0.65 : 0.18}
                       />
@@ -366,36 +372,12 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                 const pos = token.position;
                 return (
                   <g key={ti} transform={`translate(${tokenColX}, ${y})`}>
-                    {/* Slightly blue-tinted fill to distinguish from neutral input */}
-                    <rect
-                      width={TOKEN_W - 4}
-                      height={tokenRowH}
-                      rx={5}
-                      fill="#EDF3FB"
-                      stroke="#7AAAD4"
-                      strokeWidth={1}
-                    />
-                    {/* Token text */}
-                    <text
-                      x={8}
-                      y={tokenRowH / 2 + 4}
-                      fontSize={10.5}
-                      fill="#185FA5"
-                      fontWeight="600"
-                      fontFamily="'JetBrains Mono', 'Fira Mono', monospace"
-                    >
+                    <rect width={TOKEN_W - 4} height={tokenRowH} rx={5} fill={palette.token.light} stroke={palette.features.main} strokeWidth={1} opacity={0.7} />
+                    <text x={8} y={tokenRowH / 2 + 4} fontSize={10.5} fill={palette.features.main} fontWeight="600" fontFamily="'JetBrains Mono', 'Fira Mono', monospace">
                       {displayLabel.slice(0, 16)}
                     </text>
-                    {/* Position indicator */}
                     {pos != null && (
-                      <text
-                        x={TOKEN_W - 10}
-                        y={tokenRowH / 2 + 4}
-                        textAnchor="end"
-                        fontSize={8.5}
-                        fill="#7AAAD4"
-                        fontFamily="'JetBrains Mono', 'Fira Mono', monospace"
-                      >
+                      <text x={TOKEN_W - 10} y={tokenRowH / 2 + 4} textAnchor="end" fontSize={8.5} fill={palette.features.main} fontFamily="'JetBrains Mono', 'Fira Mono', monospace" opacity={0.55}>
                         #{pos}
                       </text>
                     )}
@@ -408,7 +390,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                 const colX = layerColXs[ci];
                 return lc.features.map((feat, fi) => {
                   const y = featureYs[ci][fi];
-                  const c = alignColor(alignmentMap.get(feat.feature_id));
+                  const c = alignColor(alignmentMap.get(feat.feature_id), palette);
                   const isSelected = selectedId === feat.feature_id;
                   const on = isActive(feat.feature_id);
                   const norm = normalizeAct(feat.activation, lc.maxAct);
@@ -479,7 +461,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                         x={8}
                         y={32}
                         fontSize={9.5}
-                        fill="#5F5E5A"
+                        fill={palette.text.secondary}
                         opacity={on ? 0.75 : 0.25}
                         fontStyle="italic"
                       >
@@ -493,17 +475,17 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
               {/* ── Output segment nodes ─────────────────────────────── */}
               {segments.map((seg, si) => {
                 const y = segYs[si];
-                const c = segColor(seg.grounding_score);
+                const c = segColor(seg.grounding_score, palette);
                 return (
                   <g key={seg.id} transform={`translate(${segColX}, ${y})`}>
                     <rect width={SEG_W - 4} height={segRowH} rx={6} fill={c.fill} stroke={c.stroke} strokeWidth={1} />
                     <text x={10} y={18} fontSize={10.5} fill={c.text} fontWeight="700">
                       {seg.label.slice(0, 20)}
                     </text>
-                    <text x={10} y={32} fontSize={9} fill="#5F5E5A">
+                    <text x={10} y={32} fontSize={9} fill={palette.text.secondary}>
                       {Math.round(seg.grounding_score * 100)}% grounded
                     </text>
-                    <text x={10} y={43} fontSize={8.5} fill="#888780">
+                    <text x={10} y={43} fontSize={8.5} fill={palette.text.tertiary}>
                       {seg.anchor_tokens?.slice(0, 2).join(", ")}
                     </text>
                   </g>
@@ -516,16 +498,15 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
               <Box
                 sx={{
                   position: "absolute",
-                  // offset from the SVG scroll container
                   left: tooltip.svgX + NODE_W + 8,
                   top: tooltip.svgY,
-                  bgcolor: "#FFFFFF",
-                  border: "1px solid rgba(0,0,0,0.1)",
+                  bgcolor: "background.paper",
+                  border: `1px solid ${palette.border}`,
                   borderRadius: 2,
                   p: 2,
                   maxWidth: 300,
                   zIndex: 20,
-                  boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                  boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                   pointerEvents: "none",
                 }}
               >
@@ -587,14 +568,14 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
         }
         if (!feat) return null;
         const a = alignmentMap.get(selectedId);
-        const c = alignColor(a);
+        const c = alignColor(a, palette);
         return (
           <Box
             sx={{
               px: 3,
               py: 1.75,
-              borderTop: "1px solid rgba(0,0,0,0.06)",
-              bgcolor: "#FFFFFF",
+              borderTop: `1px solid ${palette.border}`,
+              bgcolor: "background.paper",
               display: "flex",
               gap: 4,
               flexWrap: "wrap",

@@ -1,13 +1,11 @@
 import { Box, Typography } from "@mui/material";
-import { palette } from "../theme";
+import { useRheoTheme } from "../hooks/useRheoTheme";
 import type { Segment } from "../types";
 
-type Props = {
-  segments: Segment[];
-  aggregate: number;
-};
+type Props = { segments: Segment[]; aggregate: number };
 
 export function SpectrumMeter({ segments, aggregate }: Props) {
+  const palette = useRheoTheme();
   return (
     <Box>
       <Box
@@ -15,9 +13,8 @@ export function SpectrumMeter({ segments, aggregate }: Props) {
           mt: 1.5,
           height: 12,
           borderRadius: 8,
-          background:
-            "linear-gradient(90deg, #A32D2D 0%, #854F0B 50%, #0F6E56 100%)",
-          position: "relative"
+          background: `linear-gradient(90deg, ${palette.ungrounded.main} 0%, ${palette.partial.main} 50%, ${palette.grounded.main} 100%)`,
+          position: "relative",
         }}
       >
         {segments.map((seg) => (
@@ -32,7 +29,7 @@ export function SpectrumMeter({ segments, aggregate }: Props) {
               borderRadius: "50%",
               background: palette.card,
               border: `2px solid ${palette.neutral.main}`,
-              transform: "translateX(-50%)"
+              transform: "translateX(-50%)",
             }}
           />
         ))}
@@ -43,4 +40,3 @@ export function SpectrumMeter({ segments, aggregate }: Props) {
     </Box>
   );
 }
-
