@@ -49,7 +49,33 @@ export function ReasoningTrace({ alignments, features, kgPath }: Props) {
             const feat = features.find((f) => f.feature_id === a.feature_id);
             return (
               <TableRow key={a.feature_id}>
-                <TableCell>{feat?.label ?? a.feature_id}</TableCell>
+                <TableCell>
+                  <Typography variant="body2">
+                    {feat?.label ?? a.feature_id}
+                  </Typography>
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 1, mt: 0.5 }}>
+                    <Typography
+                      variant="caption"
+                      sx={{ fontFamily: "JetBrains Mono, monospace", color: "text.secondary" }}
+                    >
+                      {a.feature_id}
+                    </Typography>
+                    {feat?.label_source && (
+                      <Typography
+                        variant="caption"
+                        sx={{
+                          px: 0.8,
+                          py: 0.2,
+                          borderRadius: 1,
+                          border: "1px solid rgba(0,0,0,0.12)",
+                          background: "rgba(0,0,0,0.03)"
+                        }}
+                      >
+                        {feat.label_source}
+                      </Typography>
+                    )}
+                  </Box>
+                </TableCell>
                 <TableCell>{a.similarity.toFixed(2)}</TableCell>
                 <TableCell>{a.kg_node_id ?? "—"}</TableCell>
                 <TableCell>
@@ -70,4 +96,3 @@ export function ReasoningTrace({ alignments, features, kgPath }: Props) {
     </Box>
   );
 }
-

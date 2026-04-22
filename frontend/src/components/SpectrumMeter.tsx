@@ -9,8 +9,7 @@ type Props = {
 
 export function SpectrumMeter({ segments, aggregate }: Props) {
   return (
-    <Box sx={{ mt: 3 }}>
-      <Typography variant="h6">Grounding Spectrum</Typography>
+    <Box>
       <Box
         sx={{
           mt: 1.5,

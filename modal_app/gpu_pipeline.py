@@ -22,6 +22,13 @@ from .model_config import (
     ATTR_BATCH_SIZE,
     MAX_FEATURE_NODES,
     ATTR_OFFLOAD,
+    FEATURE_LABEL_REPO,
+    FEATURE_LABEL_FILES,
+    NEURONPEDIA_MODEL_ID,
+    NEURONPEDIA_SOURCE_ID,
+    NEURONPEDIA_SOURCE_BY_LAYER,
+    DEPLOY_TAG,
+    FORCE_ANCHORS,
 )
 from .segmentation import segment_response
 
@@ -88,6 +95,7 @@ cpu_image = (
         "numpy",
         "scipy",
         "scikit-learn",
+        "huggingface_hub",
         "fastapi[standard]",
     )
     .env({"HF_HOME": "/cache/huggingface"})
@@ -184,6 +192,22 @@ class TracingService:
             return decoded[len(prompt) :].strip()
         return decoded.strip()
 
+    def _single_token_variants(self, term: str) -> List[str]:
+        if self._tokenizer is None:
+            return []
+        candidates = [
+            term,
+            f" {term}",
+            term.lower(),
+            f" {term.lower()}",
+        ]
+        out: List[str] = []
+        for cand in candidates:
+            token_ids = self._tokenizer.encode(cand, add_special_tokens=False)
+            if len(token_ids) == 1:
+                out.append(cand)
+        return out
+
     def _find_anchor_terms(self, text: str, limit: int = 4) -> List[str]:
         text_l = text.lower()
         hits = [label for label in self._kg_labels if label.lower() in text_l]
@@ -191,9 +215,9 @@ class TracingService:
             return hits[:limit]
         single_token_hits: List[str] = []
         for label in hits:
-            token_ids = self._tokenizer.encode(label, add_special_tokens=False)
-            if len(token_ids) == 1:
-                single_token_hits.append(label)
+            variants = self._single_token_variants(label)
+            if variants:
+                single_token_hits.append(variants[0])
             if len(single_token_hits) >= limit:
                 break
         return single_token_hits
@@ -208,31 +232,6 @@ class TracingService:
             f"[cuda:{stage}] allocated={allocated:.1f}MiB reserved={reserved:.1f}MiB max={max_alloc:.1f}MiB"
         )
 
-    def _extract_features(self, graph, top_k: int) -> List[Dict]:
-        active = graph.active_features[graph.selected_features]
-        activations = graph.activation_values
-        if activations.numel() == 0 or active.numel() == 0:
-            return []
-        # Ensure we don't index beyond the available active features.
-        k = min(top_k, activations.numel(), active.shape[0])
-        vals, idxs = torch.topk(activations, k=k)
-        features: List[Dict] = []
-        for rank, idx in enumerate(idxs.tolist()):
-            layer, pos, feat_idx = active[idx].tolist()
-            features.append(
-                {
-                    "feature_id": f"{MODEL_SHORT_NAME}:{layer}:{feat_idx}",
-                    "model": MODEL_SHORT_NAME,
-                    "layer": int(layer),
-                    "index": int(feat_idx),
-                    "label": f"Feature L{layer} #{feat_idx}",
-                    "activation": float(vals[rank].item()),
-                    "position": int(pos),
-                    "top_examples": [],
-                }
-            )
-        return features
-
     @modal.method()
     def generate_and_trace(self, prompt: str, top_k: int = 12) -> Dict:
         assert self._tracer is not None
@@ -240,7 +239,30 @@ class TracingService:
         response = self._generate(prompt)
         full_text = f"{prompt}\n{response}".strip()
         anchors = self._find_anchor_terms(full_text)
+        if FORCE_ANCHORS:
+            forced: List[str] = []
+            for term in FORCE_ANCHORS:
+                variants = self._single_token_variants(term)
+                if variants:
+                    forced.append(variants[0])
+                else:
+                    # Fall back to single-token pieces if the full term tokenizes into multiple tokens.
+                    for piece in term.replace("-", " ").split():
+                        sub = self._single_token_variants(piece)
+                        if sub:
+                            forced.append(sub[0])
+                            break
+            anchors = forced or anchors
         traced_tokens: List[Dict] = []
+
+        # Final safety: only keep anchors that are exactly one token for this tokenizer.
+        if self._tokenizer is not None and anchors:
+            safe_anchors: List[str] = []
+            for term in anchors:
+                token_ids = self._tokenizer.encode(term, add_special_tokens=False)
+                if len(token_ids) == 1:
+                    safe_anchors.append(term)
+            anchors = safe_anchors
 
         if not anchors:
             if torch.cuda.is_available():
@@ -294,6 +316,54 @@ class TracingService:
             "traced_tokens": traced_tokens,
         }
 
+    def _extract_features(self, graph, top_k: int) -> List[Dict]:
+        active = graph.active_features
+        activations = graph.activation_values
+        # Align activations with selected features if provided.
+        if hasattr(graph, "selected_features") and graph.selected_features is not None:
+            try:
+                active = active[graph.selected_features]
+                activations = activations[graph.selected_features]
+            except Exception:
+                pass
+        if activations.numel() == 0 or active.numel() == 0:
+            return []
+        # Ensure we don't index beyond the available active features.
+        k = min(top_k, activations.numel(), active.shape[0])
+        vals, idxs = torch.topk(activations, k=k)
+        features: List[Dict] = []
+        for rank, idx in enumerate(idxs.tolist()):
+            layer, pos, feat_idx = active[idx].tolist()
+            label = _feature_label_from_graph(graph, int(layer), int(feat_idx))
+            features.append(
+                {
+                    "feature_id": f"{MODEL_SHORT_NAME}:{layer}:{feat_idx}",
+                    "model": MODEL_SHORT_NAME,
+                    "layer": int(layer),
+                    "index": int(feat_idx),
+                    "label": label or f"Feature L{layer} #{feat_idx}",
+                    "activation": float(vals[rank].item()),
+                    "position": int(pos),
+                    "top_examples": [],
+                }
+            )
+        return features
+
+
+def _feature_label_from_graph(graph, layer: int, feat_idx: int) -> str | None:
+    # Try to pull richer labels/metadata if the graph exposes them.
+    for attr in ("feature_metadata", "feature_labels", "feature_descriptions", "feature_info"):
+        meta = getattr(graph, attr, None)
+        if isinstance(meta, dict):
+            for key in (f"{layer}:{feat_idx}", (layer, feat_idx), feat_idx):
+                if key in meta:
+                    val = meta[key]
+                    if isinstance(val, dict):
+                        return val.get("label") or val.get("description")
+                    if isinstance(val, str):
+                        return val
+    return None
+
 
 @app.cls(
     gpu=None,
@@ -311,6 +381,11 @@ class AlignmentService:
         from .alignment import align_features
         from .grounding import compute_grounding
         from .kg import DomainKG
+        from .feature_labels import (
+            load_label_map_from_hf,
+            get_label_from_map,
+            fetch_label_from_neuronpedia,
+        )
 
         if self.kg is None:
             self.kg = DomainKG(KG_PATH)
@@ -325,6 +400,10 @@ class AlignmentService:
         segments = segment_response(response_text, kg_labels)
 
         segment_results = []
+        aligned_node_ids: set[str] = set()
+        anchor_node_ids: set[str] = set()
+        text_seed_node_ids: set[str] = set()
+        kg_matrix, kg_ids = self.kg.embedding_matrix()
         for seg in segments:
             features = []
             for traced in traced_tokens:
@@ -335,10 +414,57 @@ class AlignmentService:
                 if token in seg.text.lower():
                     features.extend(traced.get("features", []))
 
+            # Enrich feature labels if possible (Neuronpedia/HF map) BEFORE alignment.
+            label_map = load_label_map_from_hf(FEATURE_LABEL_REPO, FEATURE_LABEL_FILES)
+            for f in features:
+                if f.get("label", "").startswith("Feature L"):
+                    lbl = get_label_from_map(label_map, f.get("layer"), f.get("index"))
+                    if not lbl:
+                        source_id = NEURONPEDIA_SOURCE_ID
+                        if NEURONPEDIA_SOURCE_BY_LAYER and f.get("layer") in NEURONPEDIA_SOURCE_BY_LAYER:
+                            source_id = NEURONPEDIA_SOURCE_BY_LAYER[f.get("layer")]
+                        lbl = fetch_label_from_neuronpedia(
+                            NEURONPEDIA_MODEL_ID, source_id, f.get("index")
+                        )
+                        f["label_source"] = "neuronpedia" if lbl else "neuronpedia_none"
+                        f["neuronpedia_source_id"] = source_id
+                    if lbl:
+                        f["label"] = lbl
+                else:
+                    f["label_source"] = "embedded"
+
+            # Build alignment text per feature. Do NOT include anchor tokens,
+            # otherwise every feature collapses onto the anchor KG node.
+            for f in features:
+                base = f.get("label", "")
+                if base.startswith("Feature L"):
+                    base = ""
+                # If no usable label, fall back to segment label only.
+                f["alignment_text"] = base or seg.label or f.get("label", "")
+
             alignments, _ = align_features(features, self.kg, threshold=threshold)
             grounding = compute_grounding(alignments, self.kg.graph)
 
             interpretation = _interpret_segment(seg.label, grounding["score"], grounding["alignment_rate"])
+
+            for a in alignments:
+                if a.get("aligned") and a.get("kg_node_id"):
+                    aligned_node_ids.add(a["kg_node_id"])
+            # Map anchor tokens directly to KG nodes (label match) for fallback visualization.
+            for anchor in seg.anchor_tokens:
+                for node in self.kg.nodes.values():  # type: ignore[union-attr]
+                    if node.label.lower() == anchor.lower():
+                        anchor_node_ids.add(node.id)
+            # Text-to-KG seeds: use the segment text to find top related KG nodes
+            # purely for visualization context (does not affect grounding score).
+            if seg.text:
+                from sklearn.metrics.pairwise import cosine_similarity
+
+                seg_vec = self.kg.encode([seg.text], normalize_embeddings=True)
+                sims = cosine_similarity(seg_vec, kg_matrix)[0]
+                top_idx = sims.argsort()[-3:][::-1]
+                for idx in top_idx:
+                    text_seed_node_ids.add(kg_ids[int(idx)])
 
             segment_results.append(
                 {
@@ -361,12 +487,54 @@ class AlignmentService:
             else 0.0
         )
 
+        kg_nodes = []
+        kg_edges = []
+        if self.kg is not None:
+            seed_nodes = set(aligned_node_ids) or set(anchor_node_ids) or set(text_seed_node_ids)
+            # If still empty, include a tiny fallback around most frequent KG labels by similarity.
+            if not seed_nodes and segment_results:
+                for seg in segment_results:
+                    for a in seg["alignments"]:
+                        if a.get("kg_node_id"):
+                            seed_nodes.add(a["kg_node_id"])
+                    if len(seed_nodes) >= 5:
+                        break
+            if not seed_nodes:
+                # As a last resort, include a small fixed slice of KG nodes.
+                seed_nodes = set(list(self.kg.nodes.keys())[:8])
+
+            # Pull a 1-hop neighborhood for context.
+            neighborhood = set()
+            for nid in seed_nodes:
+                neighborhood.add(nid)
+                for n in self.kg.graph.predecessors(nid):
+                    neighborhood.add(n)
+                for n in self.kg.graph.successors(nid):
+                    neighborhood.add(n)
+            for nid in neighborhood:
+                node = self.kg.nodes.get(nid)
+                if node:
+                    kg_nodes.append(
+                        {
+                            "id": node.id,
+                            "label": node.label,
+                            "type": node.type,
+                            "ontology_code": node.ontology_code,
+                            "description": node.description,
+                        }
+                    )
+            for u, v, data in self.kg.graph.edges(data=True):
+                if u in neighborhood and v in neighborhood:
+                    kg_edges.append({"source": u, "target": v, "relation": data.get("relation", "related_to")})
+
         return {
             "prompt": prompt,
             "response_text": response_text,
             "segments": segment_results,
             "aggregate_grounding": aggregate,
             "model_used": payload.get("model_used", MODEL_SHORT_NAME),
+            "kg_nodes": kg_nodes,
+            "kg_edges": kg_edges,
         }
 
 
@@ -407,7 +575,7 @@ def ground(payload: Dict) -> Dict:
 
 @web_app.get("/health")
 def health() -> Dict:
-    return {"status": "ok"}
+    return {"status": "ok", "deploy_tag": DEPLOY_TAG}
 
 
 @app.function(image=cpu_image)

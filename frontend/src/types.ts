@@ -4,9 +4,11 @@ export interface SAEFeature {
   layer: number;
   index: number;
   label: string;
+  label_source?: string;
   activation: number;
   position?: number | null;
   top_examples?: string[];
+  neuronpedia_source_id?: string;
 }
 
 export interface Alignment {
@@ -14,6 +16,20 @@ export interface Alignment {
   kg_node_id: string | null;
   similarity: number;
   aligned: boolean;
+}
+
+export interface KGNode {
+  id: string;
+  label: string;
+  type: string;
+  ontology_code?: string | null;
+  description: string;
+}
+
+export interface KGEdge {
+  source: string;
+  target: string;
+  relation: string;
 }
 
 export interface Segment {
@@ -35,6 +51,8 @@ export interface PipelineResult {
   segments: Segment[];
   aggregate_grounding: number;
   model_used?: string;
+  kg_nodes?: KGNode[];
+  kg_edges?: KGEdge[];
 }
 
 export type GenerateResult = {
@@ -47,4 +65,3 @@ export type GenerateResult = {
     features: SAEFeature[];
   }>;
 };
-

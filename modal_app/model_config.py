@@ -29,6 +29,31 @@ DTYPE = "float32"                           # "float32" avoids TL dtype mismatch
 ATTR_BATCH_SIZE = 16
 MAX_FEATURE_NODES = 80
 ATTR_OFFLOAD = "disk"  # "cpu", "disk", or None
+
+# Anchor debugging (force these terms to be traced if set)
+FORCE_ANCHORS = ["sepsis", "lactate", "norepinephrine", "blood"]
+
+# Optional feature-label sources
+FEATURE_LABEL_REPO = ""  # e.g. "google/gemma-scope-2-4b-it" if labels are provided
+FEATURE_LABEL_FILES = (
+    "feature_labels.json",
+    "feature_metadata.json",
+    "feature_descriptions.json",
+    "labels.json",
+)
+NEURONPEDIA_MODEL_ID = "gemma-2-2b"  # e.g. "gemma-2-2b"
+NEURONPEDIA_SOURCE_ID = "25-gemmascope-res-16k"  # e.g. "3-gemmascope-att-16k"
+# Optional per-layer mapping when sources are split by layer.
+# Example: {24: "24-gemmascope-transcoder-16k", 25: "25-gemmascope-transcoder-16k"}
+NEURONPEDIA_SOURCE_BY_LAYER = {
+    20: "20-gemmascope-transcoder-16k",
+    21: "21-gemmascope-transcoder-16k",
+    23: "23-gemmascope-transcoder-16k",
+    25: "25-gemmascope-transcoder-16k",
+}
+
+# Bump this string when you redeploy to verify the running version via /health.
+DEPLOY_TAG = "2026-04-20-1"
 # ---------------------------------------------------------------
 
 # Derived settings (don't edit these directly)

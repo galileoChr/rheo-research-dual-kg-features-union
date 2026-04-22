@@ -15,7 +15,7 @@ def align_features(
     kg: DomainKG,
     threshold: float = 0.45,
 ) -> Tuple[List[Dict], np.ndarray]:
-    labels = [f.get("label", "") for f in features]
+    labels = [f.get("alignment_text") or f.get("label", "") for f in features]
     if not labels:
         return [], np.zeros((0, 0), dtype=np.float32)
 
@@ -39,4 +39,3 @@ def align_features(
         )
 
     return alignments, sims
-
