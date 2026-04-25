@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 import json
+import logging
+import time
 from typing import Dict, List
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+log = logging.getLogger("rheo")
 
 import modal
 import torch
@@ -46,11 +51,12 @@ def _dtype_from_config() -> torch.dtype:
 
 
 def _gpu_from_config() -> str:
-    # Modal's current API expects a string like "T4", "A10", "A100-80GB", etc.
-    # Keep the config values stable and map "A10G" -> "A10" where needed.
+    # Modal GPU string mapping. A10G -> A10 per Modal's naming convention.
     gpu_type = str(GPU_TYPE).upper()
     if gpu_type == "A10G":
         return "A10"
+    if gpu_type == "A100":
+        return "A100-40GB"
     return gpu_type
 
 
@@ -126,13 +132,16 @@ class TracingService:
 
     @modal.enter()
     def load(self) -> None:
-        # Local dev machines may not have circuit-tracer installed.
-        # Import here so modal deploy doesn't require it locally.
         from circuit_tracer import ReplacementModel, attribute  # type: ignore
+
+        log.info("TracingService.load() started — model=%s dtype=%s device=%s", MODEL_ID, self.dtype, self.device)
+        t0 = time.time()
 
         kg_data = json.loads(Path(KG_PATH).read_text(encoding="utf-8"))
         self._kg_labels = [n.get("label", "") for n in kg_data.get("nodes", []) if n.get("label")]
+        log.info("KG loaded: %d labels", len(self._kg_labels))
 
+        log.info("Loading ReplacementModel + transcoders...")
         self._tracer = ReplacementModel.from_pretrained(
             MODEL_ID,
             TRANSCODER_SET,
@@ -142,29 +151,29 @@ class TracingService:
             lazy_encoder=True,
             lazy_decoder=True,
         )
-        # Ensure all model parameters and buffers are in the expected dtype.
         self._tracer = self._tracer.to(self.device)
         self._tracer = self._tracer.to(self.dtype)
-        # Keep TransformerLens config in sync to prevent dtype mismatches in attention.
         if hasattr(self._tracer, "cfg"):
             self._tracer.cfg.dtype = self.dtype
             self._tracer.cfg.device = self.device
-        # Avoid extra buffer casts to reduce GPU memory spikes.
         self._tracer.eval()
         self._attribute = attribute
+        log.info("ReplacementModel ready (%.1fs)", time.time() - t0)
 
         from transformers import AutoTokenizer
-
         self._tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
+        log.info("Tokenizer loaded")
 
         if BACKEND != "transformerlens":
             from transformers import AutoModelForCausalLM
-
             self._generator = AutoModelForCausalLM.from_pretrained(
                 MODEL_ID,
                 dtype=self.dtype,
                 device_map="cuda",
             )
+            log.info("Separate generator loaded")
+
+        log.info("TracingService.load() complete (%.1fs total)", time.time() - t0)
 
     def _format_prompt(self, prompt: str) -> str:
         """Wrap prompt in the model's chat template if one exists (IT models).
@@ -252,19 +261,40 @@ class TracingService:
                 out.append(cand)
         return out
 
-    def _find_anchor_terms(self, text: str, limit: int = 4) -> List[str]:
-        text_l = text.lower()
-        hits = [label for label in self._kg_labels if label.lower() in text_l]
+    def _find_response_content_tokens(self, response: str, limit: int = 2) -> List[str]:
+        """Pick the first `limit` significant single-token words from the generated response.
+        Uses the actual model output, not KG anchor matching."""
         if self._tokenizer is None:
-            return hits[:limit]
-        single_token_hits: List[str] = []
-        for label in hits:
-            variants = self._single_token_variants(label)
-            if variants:
-                single_token_hits.append(variants[0])
-            if len(single_token_hits) >= limit:
+            return []
+        _SKIP = {
+            'the','a','an','is','are','was','were','be','been','have','has','had',
+            'do','does','did','will','would','could','should','may','might','can',
+            'to','of','in','for','on','with','at','by','from','as','and','or','but',
+            'not','it','its','this','that','here','there','so','if','when','then',
+            'likely','following','important','patient','medical','condition','also',
+            'diagnosis','management','recommended','attention','immediate','serious',
+            'situation','breakdown','hallmark','common','sign','body','level','high',
+        }
+        token_ids = self._tokenizer.encode(response, add_special_tokens=False)
+        seen: set = set()
+        result: List[str] = []
+        for tid in token_ids:
+            raw = self._tokenizer.decode([tid])
+            clean = raw.strip(' *:\n\t')
+            low = clean.lower()
+            if len(clean) < 4 or low in _SKIP or not clean.replace('-', '').isalpha():
+                continue
+            if low in seen:
+                continue
+            for variant in [raw, f" {clean}"]:
+                ids = self._tokenizer.encode(variant, add_special_tokens=False)
+                if len(ids) == 1:
+                    seen.add(low)
+                    result.append(variant)
+                    break
+            if len(result) >= limit:
                 break
-        return single_token_hits
+        return result
 
     def _log_cuda(self, stage: str) -> None:
         if not torch.cuda.is_available():
@@ -280,40 +310,24 @@ class TracingService:
     def generate_and_trace(self, prompt: str, top_k: int = 12) -> Dict:
         assert self._tracer is not None
         assert self._attribute is not None
+        log.info("generate_and_trace() start — prompt_len=%d top_k=%d", len(prompt), top_k)
+        t0 = time.time()
+
+        log.info("Generating response...")
         response, full_text = self._generate(prompt)
-        # Anchor search runs over the completion only — we don't want prompt tokens
-        # as attribution targets since features there reflect context, not generation.
-        anchors = self._find_anchor_terms(response)
-        if FORCE_ANCHORS:
-            forced: List[str] = []
-            for term in FORCE_ANCHORS:
-                variants = self._single_token_variants(term)
-                if variants:
-                    forced.append(variants[0])
-                else:
-                    # Fall back to single-token pieces if the full term tokenizes into multiple tokens.
-                    for piece in term.replace("-", " ").split():
-                        sub = self._single_token_variants(piece)
-                        if sub:
-                            forced.append(sub[0])
-                            break
-            anchors = forced or anchors
+        log.info("Generation done (%.1fs) — response_len=%d", time.time() - t0, len(response))
+        anchors = self._find_response_content_tokens(response, limit=2)
         traced_tokens: List[Dict] = []
 
-        # Final safety: only keep anchors that are exactly one token for this tokenizer.
-        if self._tokenizer is not None and anchors:
-            safe_anchors: List[str] = []
-            for term in anchors:
-                token_ids = self._tokenizer.encode(term, add_special_tokens=False)
-                if len(token_ids) == 1:
-                    safe_anchors.append(term)
-            anchors = safe_anchors
+        log.info("Anchors resolved: %s", anchors or "(none — full-graph attribution)")
 
         if not anchors:
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
                 torch.cuda.reset_peak_memory_stats()
             self._log_cuda("before_attribute")
+            log.info("Running full-graph attribution (batch_size=%d max_nodes=%d)", ATTR_BATCH_SIZE, MAX_FEATURE_NODES)
+            ta = time.time()
             graph = self._attribute(
                 prompt=full_text,
                 model=self._tracer,
@@ -323,19 +337,18 @@ class TracingService:
                 offload=ATTR_OFFLOAD,
             )
             self._log_cuda("after_attribute")
-            traced_tokens.append(
-                {
-                    "token": None,
-                    "position": None,
-                    "features": self._extract_features(graph, top_k),
-                }
-            )
+            features = self._extract_features(graph, top_k)
+            log.info("Attribution done (%.1fs) — features=%d", time.time() - ta, len(features))
+            traced_tokens.append({"token": None, "position": None, "features": features})
         else:
-            for term in anchors:
+            for i, term in enumerate(anchors):
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
                     torch.cuda.reset_peak_memory_stats()
                 self._log_cuda("before_attribute")
+                log.info("Attribution [%d/%d] target=%r (batch_size=%d max_nodes=%d)",
+                         i + 1, len(anchors), term, ATTR_BATCH_SIZE, MAX_FEATURE_NODES)
+                ta = time.time()
                 graph = self._attribute(
                     prompt=full_text,
                     model=self._tracer,
@@ -346,14 +359,11 @@ class TracingService:
                     offload=ATTR_OFFLOAD,
                 )
                 self._log_cuda("after_attribute")
-                traced_tokens.append(
-                    {
-                        "token": term,
-                        "position": None,
-                        "features": self._extract_features(graph, top_k),
-                    }
-                )
+                features = self._extract_features(graph, top_k)
+                log.info("Attribution [%d/%d] done (%.1fs) — features=%d", i + 1, len(anchors), time.time() - ta, len(features))
+                traced_tokens.append({"token": term, "position": None, "features": features})
 
+        log.info("generate_and_trace() complete (%.1fs total) — traced_tokens=%d", time.time() - t0, len(traced_tokens))
         return {
             "prompt": prompt,
             "response_text": response,
@@ -432,14 +442,21 @@ class AlignmentService:
             enrich_features_with_labels,
         )
 
+        log.info("align_and_score() start")
+        t0 = time.time()
+
         if self.kg is None:
+            log.info("Loading DomainKG + embeddings...")
             self.kg = DomainKG(KG_PATH)
             self.kg.ensure_embeddings()
+            log.info("KG ready")
 
         prompt = payload.get("prompt", "")
         response_text = payload.get("response_text", "")
         traced_tokens = payload.get("traced_tokens", [])
         threshold = float(payload.get("threshold", 0.45))
+        log.info("Payload: response_len=%d traced_tokens=%d threshold=%.2f",
+                 len(response_text), len(traced_tokens), threshold)
 
         kg_labels = [n.label for n in self.kg.all_nodes()]
         segments = segment_response(response_text, kg_labels)
@@ -530,6 +547,7 @@ class AlignmentService:
             if segment_results
             else 0.0
         )
+        log.info("Segments scored: count=%d aggregate_grounding=%.3f", len(segment_results), aggregate)
 
         kg_nodes = []
         kg_edges = []
@@ -571,6 +589,8 @@ class AlignmentService:
                 if u in neighborhood and v in neighborhood:
                     kg_edges.append({"source": u, "target": v, "relation": data.get("relation", "related_to")})
 
+        log.info("align_and_score() complete (%.1fs) — kg_nodes=%d kg_edges=%d",
+                 time.time() - t0, len(kg_nodes), len(kg_edges))
         return {
             "prompt": prompt,
             "response_text": response_text,
@@ -595,26 +615,31 @@ def _interpret_segment(label: str, score: float, alignment_rate: float) -> str:
 web_app = FastAPI()
 web_app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
 @web_app.post("/generate")
-def generate(payload: Dict) -> Dict:
+async def generate(payload: Dict) -> Dict:
     prompt = payload.get("prompt", "")
     top_k = int(payload.get("top_k", 12))
-    return TracingService().generate_and_trace.remote(prompt, top_k)  # type: ignore[return-value]
+    log.info("POST /generate — prompt_len=%d top_k=%d", len(prompt), top_k)
+    t0 = time.time()
+    result = await TracingService().generate_and_trace.remote.aio(prompt, top_k)  # type: ignore[return-value]
+    log.info("POST /generate done (%.1fs)", time.time() - t0)
+    return result
 
 
 @web_app.post("/ground")
-def ground(payload: Dict) -> Dict:
-    return AlignmentService().align_and_score.remote(payload)  # type: ignore[return-value]
+async def ground(payload: Dict) -> Dict:
+    log.info("POST /ground — traced_tokens=%d", len(payload.get("traced_tokens", [])))
+    t0 = time.time()
+    result = await AlignmentService().align_and_score.remote.aio(payload)  # type: ignore[return-value]
+    log.info("POST /ground done (%.1fs)", time.time() - t0)
+    return result
 
 
 @web_app.get("/health")
@@ -622,7 +647,7 @@ def health() -> Dict:
     return {"status": "ok", "deploy_tag": DEPLOY_TAG}
 
 
-@app.function(image=cpu_image)
+@app.function(image=cpu_image, timeout=60 * 35, min_containers=1)
 @modal.asgi_app()
 def api():
     return web_app

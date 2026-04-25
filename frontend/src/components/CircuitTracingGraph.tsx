@@ -229,9 +229,9 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
             Circuit trace
           </Typography>
           <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.6, display: "block" }}>
-            SAE features active in the residual stream <em>while generating</em> each output token — not input tokens.
-            Read left to right: <strong>completion token</strong> → features across layers → grounded output segment.
-            Each node is <strong>L{"{layer}"}·{"{index}"}</strong> — hover for full label, click to highlight path.
+            SAE features active in the residual stream <em>while generating</em> each output token.
+            Read left to right: <strong>completion token</strong> → SAE features per layer → response text.
+            Each node is <strong>L{"{layer}"}·{"{index}"}</strong> — hover for label &amp; KG alignment, click to highlight path.
           </Typography>
         </Box>
         {/* Legend */}
@@ -274,7 +274,7 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
                 </text>
               ))}
               <text x={segColX + SEG_W / 2} y={28} textAnchor="middle" fontSize={9.5} fill={palette.text.tertiary} fontWeight="700" letterSpacing="0.1em">
-                OUTPUT
+                RESPONSE SEGMENTS
               </text>
               <line x1={MARGIN_X} y1={36} x2={svgWidth - MARGIN_X} y2={36} stroke={palette.border} strokeWidth={1} />
 
@@ -476,17 +476,15 @@ export default function CircuitTracingGraph({ generateResult, pipelineResult }: 
               {segments.map((seg, si) => {
                 const y = segYs[si];
                 const c = segColor(seg.grounding_score, palette);
+                const snippet = seg.text.trim().slice(0, 38) + (seg.text.trim().length > 38 ? "…" : "");
                 return (
                   <g key={seg.id} transform={`translate(${segColX}, ${y})`}>
                     <rect width={SEG_W - 4} height={segRowH} rx={6} fill={c.fill} stroke={c.stroke} strokeWidth={1} />
-                    <text x={10} y={18} fontSize={10.5} fill={c.text} fontWeight="700">
-                      {seg.label.slice(0, 20)}
+                    <text x={10} y={16} fontSize={9} fill={palette.text.secondary} fontStyle="italic">
+                      {snippet}
                     </text>
-                    <text x={10} y={32} fontSize={9} fill={palette.text.secondary}>
+                    <text x={10} y={30} fontSize={8.5} fill={c.text} fontWeight="600">
                       {Math.round(seg.grounding_score * 100)}% grounded
-                    </text>
-                    <text x={10} y={43} fontSize={8.5} fill={palette.text.tertiary}>
-                      {seg.anchor_tokens?.slice(0, 2).join(", ")}
                     </text>
                   </g>
                 );

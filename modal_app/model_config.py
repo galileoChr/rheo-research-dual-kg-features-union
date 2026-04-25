@@ -22,16 +22,16 @@ NOT YET SUPPORTED (no transcoders trained as of April 2026):
 MODEL_ID = "google/gemma-2-2b-it"        # HuggingFace model ID  (-it = instruction-tuned)
 TRANSCODER_SET = "gemma"                  # GemmaScope 1 transcoder repo (compatible with -it)
 BACKEND = "transformerlens"               # "nnsight" for Gemma 3, "transformerlens" for Gemma 2
-GPU_TYPE = "A10G"                           # "T4" for <=4B, "A10G" for 12B, "A100" for 27B+
+GPU_TYPE = "A100"                           # A100-40GB needed: float32 + 26 transcoders OOMs on A10G
 MAX_NEW_TOKENS = 200                         # enough for a real clinical response
-DTYPE = "float32"                           # "float32" avoids TL dtype mismatch; use "float16" for more speed
-# Attribution tuning to reduce GPU memory
-ATTR_BATCH_SIZE = 16
-MAX_FEATURE_NODES = 80
+DTYPE = "float32"                           # float32 required — TL has non-attention float32 buffers
+# Attribution tuning
+ATTR_BATCH_SIZE = 8
+MAX_FEATURE_NODES = 60
 ATTR_OFFLOAD = "disk"  # "cpu", "disk", or None
 
-# Anchor debugging (force these terms to be traced if set)
-FORCE_ANCHORS = ["sepsis", "lactate", "norepinephrine", "blood"]
+# Force specific anchor terms for tracing (empty = use natural KG-matching detection)
+FORCE_ANCHORS: list = []
 
 # Optional feature-label sources
 FEATURE_LABEL_REPO = ""  # e.g. "google/gemma-scope-2-4b-it" if labels are provided
@@ -51,7 +51,7 @@ NEURONPEDIA_SOURCE_BY_LAYER = {
 }
 
 # Bump this string when you redeploy to verify the running version via /health.
-DEPLOY_TAG = "2026-04-21-gemma-it"
+DEPLOY_TAG = "2026-04-23-response-tokens"
 # ---------------------------------------------------------------
 
 # Derived settings (don't edit these directly)
