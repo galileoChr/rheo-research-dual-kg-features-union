@@ -57,9 +57,14 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
         rec.update(kw)
         print(_j.dumps(rec), file=sys.stderr, flush=True)
 
-    def top_k_acc(acts, labels, k):
-        idx = np.argpartition(acts, -k, axis=1)[:, -k:]
-        return float(sum(labels[i] in idx[i] for i in range(len(labels)))) / len(labels)
+    def top_k_retrieval_acc(acts, D, labels, k):
+        """Reconstruct via frozen decoder, rank against all concept embeddings by cosine sim."""
+        h_recon = acts @ D                                                      # (N, embed_dim)
+        h_n = h_recon / (np.linalg.norm(h_recon, axis=1, keepdims=True) + 1e-8)
+        D_n = D / (np.linalg.norm(D, axis=1, keepdims=True) + 1e-8)
+        sims = h_n @ D_n.T                                                      # (N, num_concepts)
+        top_k_idx = np.argpartition(sims, -k, axis=1)[:, -k:]
+        return float(sum(labels[i] in top_k_idx[i] for i in range(len(labels)))) / len(labels)
 
     def mean_l0(acts): return float(np.mean(np.sum(acts > 0, axis=1)))
 
@@ -182,19 +187,20 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                             loss=round(epoch_loss / steps, 6),
                             elapsed_s=round(time.time() - t0, 1))
 
-                # Evaluate
+                # Evaluate — retrieval: does acts @ D rank concept i in top-k?
                 encoder.eval()
                 if proj: proj.eval()
                 with torch.no_grad():
                     acts_all = torch.relu(encoder(h_t)).cpu().numpy()
 
+                D_np = D_norm  # frozen decoder matrix, already numpy
                 ml0 = mean_l0(acts_all)
                 entry = {
                     "layer": layer, "fmt": fmt, "lam": lam,
                     "encoder": encoder_type,
-                    "top1_acc":  top_k_acc(acts_all, labels, 1),
-                    "top5_acc":  top_k_acc(acts_all, labels, 5),
-                    "top10_acc": top_k_acc(acts_all, labels, 10),
+                    "top1_acc":  top_k_retrieval_acc(acts_all, D_np, labels, 1),
+                    "top5_acc":  top_k_retrieval_acc(acts_all, D_np, labels, 5),
+                    "top10_acc": top_k_retrieval_acc(acts_all, D_np, labels, 10),
                     "mean_l0": round(ml0, 2),
                 }
                 log("RESULT", "lambda_result", f"{config_key} lam={lam}",
