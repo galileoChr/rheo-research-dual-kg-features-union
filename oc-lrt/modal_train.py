@@ -35,6 +35,7 @@ EPOCHS      = 500
 BATCH_SIZE  = 128
 LR          = 3e-4
 L0_THRESH   = 50
+MLP_HIDDEN  = 4096  # hidden dim for MLP encoder: wider than residual stream (3584) to decode superposition
 
 
 @app.function(
@@ -43,7 +44,7 @@ L0_THRESH   = 50
     volumes={"/vol": vol},
     timeout=3600,
 )
-def run_training(isolation: bool = False, dry_run: bool = False) -> str:
+def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = False) -> str:
     import sys, time
     import numpy as np
     import torch
@@ -62,6 +63,7 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
 
     def mean_l0(acts): return float(np.mean(np.sum(acts > 0, axis=1)))
 
+    encoder_type = "mlp" if mlp else "linear"
     mode = "isolation" if isolation else "named"
     LAYERS = LAYERS_ISO if isolation else LAYERS_NAMED
 
@@ -69,7 +71,7 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
     emb_dir = Path("/vol/embeddings_5k")
     ext_dir = Path("/vol/extractions_5k_iso" if isolation else "/vol/extractions_5k")
 
-    log("INFO", "data_check", f"Checking input files (mode={mode})")
+    log("INFO", "data_check", f"Checking input files (mode={mode}, encoder={encoder_type})")
     for fmt in FORMATS:
         p = emb_dir / f"embeddings_{fmt}.npy"
         D = np.load(str(p))
@@ -115,19 +117,30 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
 
             num_concepts, embed_dim = D_norm.shape
             hidden_dim = H_norm.shape[1]
-            config_key = f"layer_{layer}_{fmt}"
+            config_key = f"layer_{layer}_{fmt}_{encoder_type}"
             log("INFO", "config_start", f"Config: {config_key}",
-                hidden_dim=hidden_dim, embed_dim=embed_dim, num_concepts=num_concepts)
+                hidden_dim=hidden_dim, embed_dim=embed_dim, num_concepts=num_concepts,
+                mlp_hidden=MLP_HIDDEN if mlp else None)
 
             best_lam_result = None
 
             for lam in LAMBDAS:
-                # Build model fresh for each lambda
-                encoder = nn.Linear(hidden_dim, num_concepts).to(device)
+                # Build encoder fresh for each lambda
+                if mlp:
+                    # 2-layer MLP: expand → ReLU → project to concept space
+                    # Hidden dim 4096 > residual stream 3584 to decode superposition
+                    encoder = nn.Sequential(
+                        nn.Linear(hidden_dim, MLP_HIDDEN),
+                        nn.ReLU(),
+                        nn.Linear(MLP_HIDDEN, num_concepts),
+                    ).to(device)
+                else:
+                    encoder = nn.Linear(hidden_dim, num_concepts).to(device)
+
                 needs_proj = hidden_dim != embed_dim
                 proj = nn.Linear(hidden_dim, embed_dim).to(device) if needs_proj else None
 
-                # Register frozen decoder
+                # Frozen SNOMED decoder
                 D_buf = D_t.clone()
 
                 params = list(encoder.parameters()) + (list(proj.parameters()) if proj else [])
@@ -135,7 +148,7 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
 
                 t0 = time.time()
                 for epoch in range(EPOCHS):
-                    encoder.train()
+                    encoder.train()   # works for both Linear and Sequential
                     if proj: proj.train()
                     perm = torch.randperm(len(h_t), device=device)
                     epoch_loss = 0.0
@@ -178,6 +191,7 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
                 ml0 = mean_l0(acts_all)
                 entry = {
                     "layer": layer, "fmt": fmt, "lam": lam,
+                    "encoder": encoder_type,
                     "top1_acc":  top_k_acc(acts_all, labels, 1),
                     "top5_acc":  top_k_acc(acts_all, labels, 5),
                     "top10_acc": top_k_acc(acts_all, labels, 10),
@@ -216,7 +230,8 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
 
     out = Path("/vol/results_5k")
     out.mkdir(exist_ok=True)
-    fname = f"results_summary_iso.json" if isolation else "results_summary.json"
+    suffix = ("_iso" if isolation else "") + ("_mlp" if mlp else "")
+    fname = f"results_summary{suffix}.json"
     (out / fname).write_text(json.dumps(summary, indent=2))
     vol.commit()
     log("INFO", "done", "Training complete", recommendation=rec)
@@ -224,14 +239,15 @@ def run_training(isolation: bool = False, dry_run: bool = False) -> str:
 
 
 @app.local_entrypoint()
-def main(isolation: bool = False, dry_run: bool = False) -> None:
+def main(isolation: bool = False, mlp: bool = False, dry_run: bool = False) -> None:
     mode = "isolation" if isolation else "named"
-    print(f"[INFO] SCM-AE training | mode={mode}{'  [DRY RUN]' if dry_run else ''}")
-    results_json = run_training.remote(isolation=isolation, dry_run=dry_run)
+    enc  = "mlp" if mlp else "linear"
+    print(f"[INFO] SCM-AE training | mode={mode} encoder={enc}{'  [DRY RUN]' if dry_run else ''}")
+    results_json = run_training.remote(isolation=isolation, mlp=mlp, dry_run=dry_run)
     data = json.loads(results_json)
 
-    fname = "results_5k_iso_summary.json" if isolation else "results_5k_summary.json"
-    out = LOCAL_ROOT / "results" / fname
+    suffix = ("_iso" if isolation else "") + ("_mlp" if mlp else "")
+    out = LOCAL_ROOT / "results" / f"results_5k{suffix}_summary.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(data, indent=2))
 
