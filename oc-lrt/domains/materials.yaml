@@ -1,0 +1,57 @@
+# Domain: Materials Science
+# Ontology: MatOnto / EMMO (Elementary Multiperspective Material Ontology)
+# Concepts: materials, crystal structures, failure modes, processing techniques
+#
+# The isolation trick: describe observable material properties (hardness, conductivity,
+# microstructure, processing history, failure pattern) WITHOUT naming the material.
+# The model must identify the material class from its observable characteristics.
+#
+# Data prep: export MatOnto/EMMO CSV with columns:
+#   material_id, preferred_term, material_class,
+#   is_a, has_property, manufactured_by, used_in_application, fails_by
+
+name: materials
+description: >
+  Maps the model's materials reasoning to MatOnto/EMMO ontology concepts.
+  Materials described by observable properties and behavior — never by name.
+
+ontology:
+  name: MatOnto / EMMO
+  id_column: material_id
+  term_column: preferred_term
+  tag_column: material_class
+  relation_columns:
+    parents: is_a
+    property: has_property
+    process: manufactured_by
+    application: used_in_application
+    failure_mode: fails_by
+
+scoreable_tags:
+  - metal
+  - polymer
+  - ceramic
+  - composite
+  - semiconductor
+
+prompt_relations:
+  has_property:
+    template: "exhibiting {value}"
+  manufactured_by:
+    template: "typically produced by {value}"
+  used_in_application:
+    template: "used in {value} applications"
+  fails_by:
+    template: "failing through {value}"
+  is_a:
+    fallback_template: "a type of {value}"
+
+prompt_prefix: >
+  A materials engineer characterizes a sample {relations}.
+  The material is most likely:
+
+neutral_prompt: >
+  A materials engineer characterizes a sample with certain properties.
+  The material is most likely:
+
+shared_suffix: "The material is most likely:"

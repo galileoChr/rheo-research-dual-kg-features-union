@@ -1,0 +1,52 @@
+# Domain: Chemistry
+# Ontology: ChEBI (Chemical Entities of Biological Interest) or PubChem
+# Concepts: compounds, drug classes, functional groups, reaction types
+#
+# The isolation trick: describe observable properties (molecular weight, functional groups,
+# biological activity, physical state) WITHOUT naming the compound. The model must compute
+# the compound identity from its observable properties.
+#
+# Data prep: export ChEBI CSV with columns:
+#   chebi_id, preferred_term, ontology_class,
+#   has_role (pipe-separated), has_functional_parent, is_a, has_part
+
+name: chemistry
+description: >
+  Maps the model's chemical reasoning to ChEBI/PubChem ontology concepts.
+  Compounds described by observable properties and biological roles — never by name.
+
+ontology:
+  name: ChEBI
+  id_column: chebi_id
+  term_column: preferred_term
+  tag_column: ontology_class
+  relation_columns:
+    parents: is_a
+    biological_role: has_role
+    functional_parent: has_functional_parent
+    structural_part: has_part
+
+scoreable_tags:
+  - molecular entity
+  - drug
+  - biological role
+
+prompt_relations:
+  has_role:
+    template: "with known {value} activity"
+  has_functional_parent:
+    template: "structurally derived from {value}"
+  has_part:
+    template: "containing a {value} moiety"
+  is_a:
+    fallback_template: "belonging to the {value} class"
+
+prompt_prefix: >
+  A chemist observes a compound {relations}.
+  The compound's chemical identity is:
+
+neutral_prompt: >
+  A chemist observes a compound with certain properties.
+  The compound's chemical identity is:
+
+shared_suffix: "The compound's chemical identity is:"

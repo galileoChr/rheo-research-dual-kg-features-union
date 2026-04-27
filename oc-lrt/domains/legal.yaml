@@ -1,0 +1,56 @@
+# Domain: Law
+# Ontology: Legal ontologies — LKIF (Legal Knowledge Interchange Format),
+#           FIBO (Financial Industry Business Ontology) for financial law,
+#           or a custom jurisdiction-specific concept graph
+# Concepts: legal principles, case types, statutes, causes of action
+#
+# The isolation trick: describe the facts of a situation (parties, actions, outcomes,
+# jurisdiction) WITHOUT naming the legal doctrine or statute. The model must compute
+# the applicable legal principle from the factual pattern alone.
+#
+# Data prep: export ontology CSV with columns:
+#   concept_id, preferred_term, legal_domain,
+#   is_a (parent concepts), applies_when, requires_element, jurisdiction
+
+name: legal
+description: >
+  Maps the model's legal reasoning to structured legal ontology concepts.
+  Cases described by factual elements and parties — never by doctrine name.
+
+ontology:
+  name: LKIF / custom legal ontology
+  id_column: concept_id
+  term_column: preferred_term
+  tag_column: legal_domain
+  relation_columns:
+    parents: is_a
+    applies_when: applies_when
+    required_element: requires_element
+    jurisdiction: jurisdiction
+
+scoreable_tags:
+  - tort
+  - contract
+  - criminal
+  - constitutional
+  - property
+
+prompt_relations:
+  applies_when:
+    template: "where {value}"
+  requires_element:
+    template: "involving {value}"
+  jurisdiction:
+    template: "under {value} law"
+  is_a:
+    fallback_template: "a matter of {value}"
+
+prompt_prefix: >
+  A lawyer reviews a case {relations}.
+  The most applicable legal principle or cause of action is:
+
+neutral_prompt: >
+  A lawyer reviews a case with certain facts.
+  The most applicable legal principle or cause of action is:
+
+shared_suffix: "The most applicable legal principle or cause of action is:"

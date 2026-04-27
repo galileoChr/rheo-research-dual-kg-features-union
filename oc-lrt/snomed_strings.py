@@ -105,6 +105,13 @@ def build_strings(rows: list[ConceptRow]) -> list[dict]:
             "semantic_tag": c.semantic_tag,
             "string_structured": build_structured(c),
             "string_clinical": build_clinical(c),
+            # Relations dict — keys match prompt_relations column names in clinical.yaml
+            "relations": {
+                "finding_site": c.finding_site,
+                "assoc_morphology": c.assoc_morphology,
+                "causative_agent": c.causative_agent,
+                "parents": c.parents,
+            },
         })
     return out
 

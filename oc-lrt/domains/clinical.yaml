@@ -1,0 +1,52 @@
+# Domain: Clinical Medicine
+# Ontology: SNOMED CT
+# Concepts: disorders, findings, body structures, morphologies, organisms, substances
+#
+# The "isolation" trick: describe the clinical presentation using SNOMED relationships
+# (finding_site, morphology, causative_agent) WITHOUT mentioning the diagnosis name.
+# The model must compute the diagnosis from context alone.
+
+name: clinical
+description: >
+  Maps Gemma's clinical reasoning to SNOMED CT concepts. Symptoms described via
+  anatomical location, tissue changes, and causative agents — never the diagnosis label.
+
+ontology:
+  name: SNOMED CT
+  id_column: sctid
+  term_column: preferred_term
+  tag_column: semantic_tag
+  relation_columns:
+    parents: parents
+    finding_site: finding_site
+    morphology: assoc_morphology
+    causative_agent: causative_agent
+
+# Only these semantic tags produce meaningful isolation prompts
+scoreable_tags:
+  - disorder
+  - finding
+
+# Prompt construction: maps ontology relation columns to natural language fragments
+prompt_relations:
+  finding_site:
+    template: "affecting the {value}"
+  assoc_morphology:
+    template: "with {value} changes"
+  causative_agent:
+    template: "likely caused by {value}"
+  parents:
+    fallback_template: "consistent with a {value}"  # used when no attribute relations exist
+
+# The isolation prompt wraps the relation fragments
+prompt_prefix: >
+  A 58-year-old patient presents to the emergency department with symptoms {relations}.
+  Based on the clinical presentation, the attending physician's assessment is:
+
+# The neutral/corrupt prompt — must END with the same text as prompt_prefix
+neutral_prompt: >
+  A 58-year-old patient presents to the emergency department with some symptoms.
+  Based on the clinical presentation, the attending physician's assessment is:
+
+# Shared suffix — the last N tokens of both prompts must be identical for last-token comparison
+shared_suffix: "the attending physician's assessment is:"
