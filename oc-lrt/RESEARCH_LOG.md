@@ -184,6 +184,84 @@ Plus L2-normalize residual stream rows before training.
 
 ---
 
+## Refined Vision: Concept Monitor, Not Circuit Tracer
+
+### Why we're NOT doing circuit tracing
+
+The Anthropic-style circuit trace (Figure 30 in their Haiku interpretability paper) requires:
+1. A prompt engineered to produce a **single output token**
+2. Tracing backwards from that one token through the residual stream
+3. A circuit simple enough to be visualizable
+
+This is too constrained for clinical use. A clinician asks "what's the differential and what
+would you rule out first?" — the model produces a paragraph, not one word. Circuit tracing
+has no clean anchor to work backwards from in that case. The approach forces artificial,
+unrealistic prompts that don't reflect how clinical AI is actually used.
+
+### What OC-LRT does instead: real-time concept monitoring
+
+Instead of tracing backwards from one output token, OC-LRT **reads the residual stream
+forward** across every layer and every generated token, asking at each point:
+
+> "Which SNOMED concepts are active in the model's representation right now?"
+
+This works for:
+- Multi-token responses (paragraphs, differentials)
+- Multi-turn conversations (follow-up questions, clarifications)
+- Any prompt structure — no special engineering required
+
+The output is a concept activation timeline across the full response:
+
+```
+Token 1: [Pneumonia ↑, Hypoxia ↑, PE considered]
+Token 2: [Pneumonia ↑↑, PE ↓, Antibiotic tx emerging]
+Token 3: [Pneumonia ↑↑↑, Amoxicillin ↑, resolved concept: PE]
+```
+
+A clinician reading this can see exactly which medical concepts the model drew on, in what
+order, and when it committed to a path or abandoned an alternative. No ML knowledge required —
+it speaks SNOMED, which clinicians already know.
+
+### Inference architecture
+
+At inference time, 6 lightweight SCM-AE encoders hook into Gemma's residual stream:
+
+```
+Input → Gemma layer 1 → ··· → layer 20 ──→ SCM-AE₂₀ → concept map
+                              → layer 22 ──→ SCM-AE₂₂ → concept map
+                              → layer 24 ──→ SCM-AE₂₄ → concept map
+                              → layer 26 ──→ SCM-AE₂₆ → concept map  ← best signal
+                              → layer 28 ──→ SCM-AE₂₈ → concept map
+                              → layer 30 ──→ SCM-AE₃₀ → concept map
+                              → output token (Gemma unmodified)
+```
+
+Key properties:
+- **Gemma is completely unmodified** — hooks read the residual stream, never write to it
+- **One encoder per layer**, all sharing the same frozen SNOMED decoder matrix D
+  → concept IDs are consistent across layers (concept 47 = Pneumonia at layer 20 AND 26)
+- **SCM-AE encoders are tiny** (3584→4096→5000 = ~36M params vs Gemma's 9B)
+  → overhead per token per layer is negligible
+- **Runs on every generated token** → you get the full reasoning timeline, not just one point
+
+The "trace" is the emergence curve: when did Pneumonia first exceed threshold? When did
+Pulmonary Embolism activate and then fade? Which concepts were co-active (suggesting the
+model saw a relationship between them)?
+
+### Why one layer isn't enough
+
+Layer 26 is the proof of concept — it's where we're proving the SCM-AE can work at all.
+But the clinical insight comes from the **delta across layers**:
+- Concept appears early (layer 20): model recognized it from surface features
+- Concept appears late (layer 28): model inferred it through multi-step reasoning
+- Concept appears then disappears: model considered and rejected it
+- Concept strengthens monotonically: high-confidence path
+
+A single-layer probe gives you "what did the model know." Multi-layer probing gives you
+"how did the model think." That's the difference between a lookup and a trace.
+
+---
+
 ## Next Steps
 
 ### Immediate
