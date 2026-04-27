@@ -30,12 +30,14 @@ LAYERS_NAMED = [20, 22, 24, 26, 28, 30]
 LAYERS_ISO   = [26]          # focused run; extend to [24, 26, 28] if needed
 
 FORMATS     = ["structured", "clinical"]
-LAMBDAS     = [0.01, 0.03, 0.1, 0.3, 1.0]
+LAMBDAS     = [0.01, 0.1, 1.0]      # L1 sparsity weights (pruned — all gave same result)
+CONTRASTIVE_MUS = [0.0, 0.1, 1.0]  # InfoNCE weight: 0.0 = reconstruction only (baseline)
+TAU         = 0.07   # InfoNCE temperature (standard SimCLR value)
 EPOCHS      = 500
 BATCH_SIZE  = 128
 LR          = 3e-4
 L0_THRESH   = 50
-MLP_HIDDEN  = 4096  # hidden dim for MLP encoder: wider than residual stream (3584) to decode superposition
+MLP_HIDDEN  = 4096
 
 
 @app.function(
@@ -125,11 +127,11 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
             config_key = f"layer_{layer}_{fmt}_{encoder_type}"
             log("INFO", "config_start", f"Config: {config_key}",
                 hidden_dim=hidden_dim, embed_dim=embed_dim, num_concepts=num_concepts,
-                mlp_hidden=MLP_HIDDEN if mlp else None)
+                mlp_hidden=MLP_HIDDEN if mlp else None, contrastive_mus=CONTRASTIVE_MUS)
 
             best_lam_result = None
 
-            for lam in LAMBDAS:
+            for lam, mu in [(l, m) for l in LAMBDAS for m in CONTRASTIVE_MUS]:
                 # Build encoder fresh for each lambda
                 if mlp:
                     # 2-layer MLP: expand → ReLU → project to concept space
@@ -151,9 +153,10 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                 params = list(encoder.parameters()) + (list(proj.parameters()) if proj else [])
                 optimizer = torch.optim.Adam(params, lr=LR)
 
+                run_key = f"{config_key} lam={lam} mu={mu}"
                 t0 = time.time()
                 for epoch in range(EPOCHS):
-                    encoder.train()   # works for both Linear and Sequential
+                    encoder.train()
                     if proj: proj.train()
                     perm = torch.randperm(len(h_t), device=device)
                     epoch_loss = 0.0
@@ -161,17 +164,28 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                     for i in range(0, len(h_t), BATCH_SIZE):
                         idx = perm[i: i + BATCH_SIZE]
                         bh = h_t[idx]
+                        batch_labels = torch.tensor(labels[idx.cpu().numpy()], device=device)
 
                         acts = torch.relu(encoder(bh))           # (B, concepts)
                         h_recon = acts @ D_buf                   # (B, embed_dim)
                         h_target = proj(bh) if proj else bh      # (B, embed_dim)
 
-                        # Cosine similarity loss — scale invariant, bounded [0,2]
+                        # Reconstruction: cosine similarity between sparse recon and projected h
                         ht_n = nn.functional.normalize(h_target, dim=-1)
                         hr_n = nn.functional.normalize(h_recon + 1e-8, dim=-1)
                         cos_loss = (1 - (ht_n * hr_n).sum(dim=-1)).mean()
                         l1_loss = acts.abs().mean()
-                        loss = cos_loss + lam * l1_loss
+
+                        # Contrastive (InfoNCE): proj(h_i) should rank D[i] highest
+                        if mu > 0:
+                            ht_n2 = nn.functional.normalize(h_target, dim=-1)
+                            D_n2  = nn.functional.normalize(D_buf, dim=-1)
+                            logits = ht_n2 @ D_n2.T / TAU        # (B, num_concepts)
+                            cont_loss = nn.functional.cross_entropy(logits, batch_labels)
+                        else:
+                            cont_loss = torch.tensor(0.0, device=device)
+
+                        loss = cos_loss + lam * l1_loss + mu * cont_loss
 
                         optimizer.zero_grad()
                         loss.backward()
@@ -182,8 +196,8 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                         steps += 1
 
                     if (epoch + 1) % 100 == 0:
-                        log("PROGRESS", "epoch", f"{config_key} lam={lam} epoch {epoch+1}/{EPOCHS}",
-                            layer=layer, fmt=fmt, lam=lam, epoch=epoch+1,
+                        log("PROGRESS", "epoch", f"{run_key} epoch {epoch+1}/{EPOCHS}",
+                            layer=layer, fmt=fmt, lam=lam, mu=mu, epoch=epoch+1,
                             loss=round(epoch_loss / steps, 6),
                             elapsed_s=round(time.time() - t0, 1))
 
@@ -196,14 +210,14 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                 D_np = D_norm  # frozen decoder matrix, already numpy
                 ml0 = mean_l0(acts_all)
                 entry = {
-                    "layer": layer, "fmt": fmt, "lam": lam,
+                    "layer": layer, "fmt": fmt, "lam": lam, "mu": mu,
                     "encoder": encoder_type,
                     "top1_acc":  top_k_retrieval_acc(acts_all, D_np, labels, 1),
                     "top5_acc":  top_k_retrieval_acc(acts_all, D_np, labels, 5),
                     "top10_acc": top_k_retrieval_acc(acts_all, D_np, labels, 10),
                     "mean_l0": round(ml0, 2),
                 }
-                log("RESULT", "lambda_result", f"{config_key} lam={lam}",
+                log("RESULT", "lambda_result", run_key,
                     **{k: round(v, 4) if isinstance(v, float) else v for k, v in entry.items()})
 
                 if ml0 < L0_THRESH:

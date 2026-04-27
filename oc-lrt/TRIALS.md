@@ -289,9 +289,42 @@ Random chance = 0.1% top-5. Every λ is at the floor. Clinical format was not ru
 Gemma encodes concepts in superposition (multiple concepts overlapping in the same dimensions).
 A single linear projection can't disentangle that — you need a non-linear hidden layer first.
 
-### Trial 8b — MLP encoder (running)
+### Trial 8b — MLP encoder (FAILED)
 **Encoder**: 3584 → Linear → 4096 → ReLU → Linear → 5000 → ReLU  
-**Status**: Running on Modal A10G (`modal run --detach modal_train.py --isolation --mlp`)  
+**Metric**: Reconstruction-based retrieval (`acts @ D` cosine-ranked vs all 5000 concept embeddings)
+
+All λ values, both formats — dead flat at random chance:
+
+| λ | fmt | top-1 | top-5 | top-10 | mean L0 |
+|---|---|---|---|---|---|
+| 0.01 | structured | 0.02% | 0.1% | 0.2% | 13.5 |
+| 0.03 | structured | 0.02% | 0.1% | 0.2% | 14.1 |
+| 0.1  | structured | 0.02% | 0.1% | 0.2% | 11.2 |
+| 0.3  | structured | 0.02% | 0.1% | 0.2% |  6.4 |
+| 1.0  | structured | 0.02% | 0.1% | 0.2% |  4.0 |
+| 0.01 | clinical   | 0.02% | 0.1% | 0.2% | 12.1 |
+| 1.0  | clinical   | 0.02% | 0.1% | 0.2% |  3.3 |
+
+**Root cause**: Reconstruction loss alone converges to a generic clinical centroid.
+Symptom prompts for related concepts (shared finding_site, shared morphology) produce
+nearly identical layer-26 activations — the model can't distinguish concept i from
+concept j if their symptoms overlap. The loss reaches ~2e-6 (near zero) by finding a
+sparse combination that approximates `proj(h_i)`, but `proj(h_i)` isn't specifically
+aligned to `D[i]` — just to a generic clinical direction.
+
+**Fix**: Add InfoNCE contrastive loss that explicitly pulls `proj(h_i)` toward `D[i]`
+and pushes it away from `D[j≠i]`. This directly optimizes for the retrieval metric.
+
+---
+
+## Trial 9 — MLP + Contrastive Loss (InfoNCE)
+**Date**: 2026-04-27  
+**Status**: Running  
+**Encoder**: 3584 → 4096 → ReLU → 5000 → ReLU (same as Trial 8b)  
+**Loss**: `L_recon + λ * L_l1 + μ * InfoNCE(proj(h_i), D[i])`  
+**Hypothesis**: Adding contrastive supervision explicitly separates concept representations
+in embedding space, allowing the retrieval metric to lift above chance.
+
 *Results to be filled in once complete.*
 
 ---
