@@ -44,7 +44,7 @@ MLP_HIDDEN  = 4096
     image=image,
     gpu="A10G",
     volumes={"/vol": vol},
-    timeout=3600,
+    timeout=7200,
 )
 def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = False) -> str:
     import sys, time
