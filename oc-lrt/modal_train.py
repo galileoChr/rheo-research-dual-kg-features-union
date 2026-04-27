@@ -98,10 +98,36 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     log("INFO", "init", f"Device: {device}")
 
+    suffix = ("_iso" if isolation else "") + ("_mlp" if mlp else "")
+    out = Path("/vol/results_5k")
+    out.mkdir(exist_ok=True)
+
     n_total = np.load(str(ext_dir / f"layer_{LAYERS[0]}.npy")).shape[0]
     labels = np.arange(n_total, dtype=np.int64)
     all_results = []
     best = None
+
+    # Checkpoint dir — one JSON per (layer, fmt, lam, mu) config
+    ckpt_dir = out / f"ckpts{suffix}"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+
+    def ckpt_key(layer, fmt, lam, mu):
+        return ckpt_dir / f"l{layer}_{fmt}_lam{lam}_mu{mu}.json"
+
+    def load_checkpoints():
+        loaded = []
+        for f in ckpt_dir.glob("*.json"):
+            try:
+                loaded.append(json.loads(f.read_text()))
+            except Exception:
+                pass
+        return loaded
+
+    # Resume: load already-completed configs
+    prior = load_checkpoints()
+    if prior:
+        all_results.extend(prior)
+        log("INFO", "resume", f"Resuming — {len(prior)} configs already done, skipping them")
 
     for layer in LAYERS:
         H_raw = np.load(str(ext_dir / f"layer_{layer}.npy")).astype(np.float32)
@@ -132,6 +158,15 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
             best_lam_result = None
 
             for lam, mu in [(l, m) for l in LAMBDAS for m in CONTRASTIVE_MUS]:
+                # Skip if already checkpointed from a previous run
+                ck = ckpt_key(layer, fmt, lam, mu)
+                if ck.exists():
+                    entry = json.loads(ck.read_text())
+                    log("INFO", "skip", f"Already done: layer {layer} {fmt} lam={lam} mu={mu}",
+                        top5_acc=entry.get("top5_acc"))
+                    if best_lam_result is None or entry["top5_acc"] > best_lam_result["top5_acc"]:
+                        best_lam_result = entry
+                    continue
                 # Build encoder fresh for each lambda
                 if mlp:
                     # 2-layer MLP: expand → ReLU → project to concept space
@@ -220,6 +255,10 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
                 log("RESULT", "lambda_result", run_key,
                     **{k: round(v, 4) if isinstance(v, float) else v for k, v in entry.items()})
 
+                # Save checkpoint immediately so restarts skip this config
+                ckpt_key(layer, fmt, lam, mu).write_text(json.dumps(entry))
+                vol.commit()
+
                 if ml0 < L0_THRESH:
                     if best_lam_result is None or entry["top5_acc"] > best_lam_result["top5_acc"]:
                         best_lam_result = entry
@@ -248,9 +287,6 @@ def run_training(isolation: bool = False, mlp: bool = False, dry_run: bool = Fal
         "reasoning": reasoning,
     }
 
-    out = Path("/vol/results_5k")
-    out.mkdir(exist_ok=True)
-    suffix = ("_iso" if isolation else "") + ("_mlp" if mlp else "")
     fname = f"results_summary{suffix}.json"
     (out / fname).write_text(json.dumps(summary, indent=2))
     vol.commit()
