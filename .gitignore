@@ -29,3 +29,6 @@ oc-lrt/extractions_5k/
 # Embedding string JSONs — regenerable from CSV via snomed_strings.py
 oc-lrt/snomed_1k_strings.json
 oc-lrt/snomed_5k_strings.json
+
+# Intermediate/outdated results — final summaries committed manually
+oc-lrt/results/results_5k_iso_mlp_summary.json

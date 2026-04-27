@@ -62,6 +62,8 @@ def build_isolation_prompt(concept: dict, domain_cfg: dict) -> str:
         value = relations.get(col_name)
         if isinstance(value, list):
             value = value[0] if value else None
+        elif isinstance(value, str) and "|" in value:
+            value = value.split("|")[0].strip()
         if not value:
             continue
         value_str = str(value).lower()
