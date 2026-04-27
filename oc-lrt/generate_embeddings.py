@@ -30,12 +30,20 @@ import yaml
 import utils.logging as log
 
 MODULE = "embed"
-PARALLEL_WORKERS = 16  # concurrent Gemini API calls
+PARALLEL_WORKERS = 8   # 3000 RPM limit / ~400 req/min headroom per worker
 
 
 def load_config() -> dict:
     with open(Path(__file__).parent / "config.yaml") as f:
         return yaml.safe_load(f)
+
+
+def _parse_retry_after(exc: Exception) -> float:
+    """Extract retry delay from a 429 error message, default 65s."""
+    msg = str(exc)
+    import re
+    m = re.search(r"retry in ([0-9.]+)s", msg, re.IGNORECASE)
+    return float(m.group(1)) + 1.0 if m else 65.0
 
 
 def embed_one(text: str, client, model: str, task_type: str, max_retries: int) -> list[float]:
@@ -48,8 +56,9 @@ def embed_one(text: str, client, model: str, task_type: str, max_retries: int) -
             )
             return result.embeddings[0].values
         except Exception as exc:
-            wait = 2 ** attempt
-            log.warn(MODULE, "embed_batch", f"Attempt {attempt + 1} failed: {exc}. Retrying in {wait}s", wait_s=wait)
+            is_rate_limit = "429" in str(exc) or "RESOURCE_EXHAUSTED" in str(exc)
+            wait = _parse_retry_after(exc) if is_rate_limit else 2 ** attempt
+            log.warn(MODULE, "embed_one", f"Attempt {attempt + 1} failed ({'rate limit' if is_rate_limit else 'error'}). Retrying in {wait:.0f}s", wait_s=wait)
             if attempt == max_retries - 1:
                 raise
             time.sleep(wait)

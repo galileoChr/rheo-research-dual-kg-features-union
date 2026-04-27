@@ -8,7 +8,7 @@ embedding:
   dim: 3072
   batch_size: 50
   task_type: "SEMANTIC_SIMILARITY"
-  max_retries: 3
+  max_retries: 6
 
 extraction:
   batch_size: 50

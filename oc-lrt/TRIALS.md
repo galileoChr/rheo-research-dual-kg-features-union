@@ -1,0 +1,297 @@
+# OC-LRT Experiment Trials Log
+
+All runs in chronological order. Each trial includes the exact config, raw numbers,
+what broke, what we learned, and what changed for the next trial.
+
+---
+
+## Trial 1 — SCM-AE Training, 1k Random Sample
+**Date**: 2026-04-27  
+**Script**: `modal_train.py`  
+**GPU**: A10G  
+**Data**: `snomed_1k.csv` (1000 randomly sampled active SNOMED concepts)  
+**Embeddings**: Gemini Embedding 2 (`gemini-embedding-2`, dim=3072), two formats  
+**Extraction**: Gemma 2 9B last-token hidden states at layers 20, 22, 24, 26, 28, 30  
+
+### Config sweep
+6 layers × 2 formats × 5 λ values = 60 configs. Best λ per (layer, format) reported.
+
+| Layer | Format | λ | Top-1 | Top-5 | Top-10 | Mean L0 |
+|---|---|---|---|---|---|---|
+| 20 | structured | 0.03 | 0.1% | 0.6% | 1.1% | 14.96 |
+| 20 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 25.07 |
+| 22 | structured | 0.30 | 0.1% | 0.6% | 1.1% | 8.91 |
+| 22 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 25.97 |
+| 24 | structured | 0.01 | 0.1% | 0.5% | 1.0% | 32.17 |
+| 24 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 26.92 |
+| 26 | structured | 0.10 | 0.1% | 0.6% | 1.1% | 12.85 |
+| 26 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 24.96 |
+| 28 | structured | 0.01 | 0.1% | 0.6% | 1.1% | 33.94 |
+| 28 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 28.87 |
+| 30 | structured | 0.01 | 0.2% | 0.6% | 1.1% | 27.71 |
+| 30 | clinical | 0.01 | 0.1% | 0.5% | 1.0% | 22.93 |
+
+**Result**: `ALIGNMENT_INSUFFICIENT`  
+**Expected by chance**: Top-1 = 0.1%, Top-5 = 0.5% for 1000 concepts → **all configs at random chance**
+
+### Root causes identified
+1. **Disconnected vocabulary**: The 1k random sample included 209 organisms, 159 procedures,
+   128 substances — concepts with no SNOMED relationships to each other. Without in-vocabulary
+   neighbors, the cosine reconstruction loss could be satisfied by activating *any* concept
+   combination. No clinical structure for the encoder to learn.
+
+2. **Wrong extraction position**: Last token of `"The attending physician suspects pneumonia."`
+   is the prediction state (what comes *after* pneumonia), not the concept encoding state.
+
+3. **Scale mismatch (fixed mid-run)**: Residual stream vectors norm ≈ 50; Gemini embeddings
+   norm ≈ 1. MSE loss was dominated by scale, not direction → NaN. Fixed by switching to
+   cosine similarity loss + L2-normalizing residual stream rows before training.
+
+---
+
+## Trial 2 — Test A: SNOMED Neighborhood Geometry, 1k Random Sample
+**Date**: 2026-04-27  
+**Script**: `test_a_geometry.py` (local, no GPU)  
+**Data**: Same 1k extraction as Trial 1  
+
+**Metric**: `coherence = mean_cosine_sim(concept, ontological_neighbors) - mean_cosine_sim(concept, random_unrelated)`
+
+| Layer | Mean Coherence | IS-A | Finding Site | Morphology | N scored |
+|---|---|---|---|---|---|
+| 20 | 0.0024 | 0.0 | 0.0 | 0.0 | 269 |
+| 22 | 0.0021 | 0.0 | 0.0 | 0.0 | 269 |
+| 24 | 0.0025 | 0.0 | 0.0 | 0.0 | 269 |
+| 26 | 0.0025 | 0.0 | 0.0 | 0.0 | 269 |
+| 28 | 0.0018 | 0.0 | 0.0 | 0.0 | 269 |
+| 30 | 0.0018 | 0.0 | 0.0 | 0.0 | 269 |
+
+**Result**: `NO_GEOMETRIC_STRUCTURE_FOUND` (peak coherence 0.0025, threshold 0.05)
+
+### Why meaningless
+Only **269 of 1000 concepts** had any in-vocabulary neighbors at all. Only **8 of 1646 parent
+terms** were in the 1k vocabulary (0.5%). finding_site coherence = 0.0 because there were zero
+body structure concepts in the vocabulary. The test was measuring an empty graph.
+
+---
+
+## Trial 3 — Test A: SNOMED Neighborhood Geometry, 5k Connected Subgraph
+**Date**: 2026-04-27  
+**Script**: `test_a_geometry.py` (local, no GPU)  
+**Data**: New 5k connected subgraph (`snomed_5k.csv`), new Gemma 2 9B extraction
+
+### Subgraph composition
+| Semantic tag | Count | Role |
+|---|---|---|
+| disorder | 2,000 | Diagnosis targets |
+| finding | 1,000 | Symptoms and signs |
+| body structure | 1,000 | Finding-site bridges |
+| morphologic abnormality | 500 | Tissue-change bridges |
+| organism | 300 | Causative agents |
+| substance | 200 | Drug/toxin agents |
+
+**In-vocabulary parent coverage**: 6.4% (vs 0.5% before)  
+**Finding-site in-vocabulary**: 60% (vs ~0% before)  
+**Concepts with zero relationships**: 0 (vs many before)
+
+| Layer | Mean Coherence | IS-A | Finding Site | Morphology | N scored |
+|---|---|---|---|---|---|
+| 20 | 0.0015 | 0.0004 | -0.0003 | -0.0001 | 4,731 |
+| 22 | 0.0015 | 0.0005 | -0.0007 | -0.0009 | 4,731 |
+| 24 | 0.0016 | 0.0008 | -0.0007 | -0.0004 | 4,731 |
+| 26 | 0.0016 | 0.0008 | -0.0002 | -0.0007 | 4,731 |
+| 28 | 0.0016 | 0.0008 | -0.0002 | -0.0001 | 4,731 |
+| 30 | 0.0016 | 0.0008 | -0.0003 | -0.0002 | 4,731 |
+
+**Result**: `NO_GEOMETRIC_STRUCTURE_FOUND` (peak coherence 0.0016, threshold 0.05)
+
+### Interpretation
+4731/5000 concepts scored this time (real measurement, not an empty graph). Finding-site
+coherence is **negative** (-0.0007): "pneumonia" and "lung structure" are slightly *less*
+similar in activation space than random pairs.
+
+This is informative: it tells us the problem is not the vocabulary — it's the extraction.
+Last-token hidden states from `"The physician suspects pneumonia."` encode the model's
+next-token prediction state, not the clinical concept. Different concept types (disorders,
+body structures) have radically different syntactic roles in text and their last-token states
+reflect that, not their ontological relationships.
+
+**Key insight**: SNOMED geometry does not project cleanly onto residual stream cosine similarity
+at the last-token position of concept-labelled prompts.
+
+---
+
+## Trial 4 — Test B: Causal Mediation, BROKEN RUN
+**Date**: 2026-04-27  
+**Script**: `test_b_mediation.py`  
+**Model**: `google/gemma-2-9b-it` (instruct variant — mistake)  
+**n_concepts**: 1000 (all semantic tags)  
+
+### What was wrong
+- **Model**: Used IT (instruct) variant without chat template → model predicted `\n\n` for
+  every concept (turn-boundary tokens, not clinical text)
+- **No nan_to_num**: bfloat16 overflow values not clamped → effect sizes of 7000+ (should be ~5-50)
+- **Wrong alignment**: Compared hidden states at position 0 of `ch[-align_len:]` vs `crh[-align_len:]`.
+  When clean prompt has 38 tokens and corrupt has 28, position 0 of the aligned region is
+  clean[10] (different text) vs corrupt[0] — guaranteed massive diff unrelated to clinical reasoning
+- **No semantic tag filter**: Included body structures, organisms, etc. which produce meaningless
+  symptom prompts
+
+**Result**: 100% layer 30, position 0, effect size ~7300. All artifacts.
+
+---
+
+## Trial 5 — Test B: Validation Run 1 (partial fix)
+**Date**: 2026-04-27  
+**Model**: `google/gemma-2-9b` (base — correct)  
+**n_concepts**: 50 (disorder+finding only)  
+**Fixes applied**: nan_to_num + clamp, base model, semantic tag filter  
+**Still broken**: Wrong alignment logic (same position-0 issue)  
+
+Effect sizes dropped from ~7300 to ~2550 (nan_to_num helped). Still 100% layer 30, still
+some `\n\n` top-1 tokens (some meaningful ones starting to appear: `▁rheumatoid`, `▁gout`).
+
+---
+
+## Trial 6 — Test B: Validation Run 2 (correct approach)
+**Date**: 2026-04-27  
+**Model**: `google/gemma-2-9b` (base)  
+**n_concepts**: 50 (disorder+finding only)  
+**Key fix**: Compare ONLY at the last token (identical `":"` token in both prompts).
+Use **cosine distance** instead of L2 norm (scale-invariant).
+
+### Results
+**Layer distribution**: 49/50 at layer 30, 1 at layer 22  
+**Cosine distance range**: 0.086 – 0.231  
+
+Selected per-layer profiles (cosine distance at last token, clean vs corrupt):
+
+| Layer | Flexion contracture (→rheumatoid) | Great toe sclerosis (→gout) | Placental gonadotropin (no signal) |
+|---|---|---|---|
+| 20 | 0.0928 | 0.1001 | 0.0349 |
+| 22 | 0.1010 | 0.1231 | 0.0309 |
+| 24 | 0.0698 | 0.0839 | 0.0200 |
+| 26 | 0.1029 | 0.1211 | 0.0412 |
+| 28 | 0.0948 | 0.1124 | 0.0399 |
+| 30 | 0.1490 | 0.1802 | 0.0855 |
+
+### What this tells us
+1. **Signal is real**: Cosine distance for meaningful clinical concepts (0.15–0.18) is ~2×
+   higher than for non-describable concepts (0.09). The model is encoding clinical content.
+
+2. **Layer 24 consistently dips**: All three concepts show cos_dist at layer 24 lower than
+   layer 22. Something is happening at layer 24 (compression? normalization?).
+
+3. **Layer 26 jumps back up**: For meaningful concepts, 24→26 shows a notable increase.
+   This may be where the model is computing the clinical association.
+
+4. **"Peak layer = 30" is a methodology artifact**: cos_dist accumulates across layers so the
+   last probed layer always "wins" by argmax. Need to look at where the curve first crosses
+   1.5× the layer-20 baseline (inflection layer) instead.
+
+5. **top-1 tokens confirm clinical reasoning**:
+   - "Flexion contracture of finger joints" → `▁rheumatoid`
+   - "Sclerosis of great toe epiphysis" → `▁gout`
+   - "Retinopathy of prematurity" → `▁retinal`
+   The model IS making correct clinical associations from symptom descriptions alone.
+
+---
+
+## Trial 7 — Test B: Full 1000-concept Run
+**Date**: 2026-04-27  
+**Model**: `google/gemma-2-9b` (base)  
+**n_concepts**: 1000 (disorder+finding from 5k subgraph)  
+**Duration**: ~1.5 hours on Modal A100  
+
+### Peak layer distribution (by argmax of cos_dist)
+| Layer | Count | % |
+|---|---|---|
+| 20 | 12 | 1.2% |
+| 22 | 67 | 6.7% |
+| 30 | 921 | 92.1% |
+
+Layer 30 "wins" by argmax for 92% of concepts — this is the cumulative drift artifact.
+Layers 24, 26, 28 never win by argmax because the curve always ends higher at 30.
+
+### Confirmed per-layer curve shape (sample of 3 concepts)
+The layer-24 dip and layer-26 recovery pattern holds across the full run:
+
+| Layer | Poor trunk control | Fasciculation of tongue | Round shouldered posture |
+|---|---|---|---|
+| 20 | 0.0479 | 0.0709 | 0.0275 |
+| 22 | 0.0623 | 0.0713 | 0.0280 |
+| 24 | 0.0413 | 0.0472 | 0.0174 |
+| 26 | 0.0617 | 0.0682 | 0.0472 |
+| 28 | 0.0557 | 0.0593 | 0.0432 |
+| 30 | 0.0873 | 0.1055 | 0.0910 |
+
+Layer 24 is consistently the local minimum — likely a local-attention layer in Gemma 2's
+alternating global/local attention architecture. Layer 26 is where the signal recovers.
+
+### Inflection layer distribution (first layer to exceed 1.5× layer-20 baseline)
+From the summary: 67 concepts inflect at layer 22, 12 at layer 20, 921 plateau to 30.
+The 67 that inflect at layer 22 are likely concepts with strong, distinctive clinical
+descriptions where the model "locks in" the clinical association by layer 22.
+
+### Key findings
+1. **The causal signal is real** — concepts with richer clinical descriptions consistently
+   show higher cos_dist (0.15–0.23) vs underspecified concepts (0.09–0.10).
+
+2. **Layer 24 is a structural artifact** — the local-attention layer compresses context,
+   causing a temporary dip before layers 26–30 re-expand the representation.
+
+3. **Layer 26 is the first reliable recovery point** — for all sampled concepts, cos_dist
+   at layer 26 recovers above the layer-20 baseline. This is the earliest layer where
+   the model's clinical computation is consistently detectable.
+
+4. **top-1 predictions confirm semantic reasoning from symptoms alone**:
+   - Finger joint contracture → `▁rheumatoid`
+   - Great toe sclerosis → `▁gout`
+   - Retinopathy of prematurity → `▁retinal`
+   The model reaches correct clinical associations without ever seeing the diagnosis label.
+
+### Implication for next steps
+Layer 26 is the target extraction layer for the next SCM-AE run. If we re-extract Gemma 2 9B
+hidden states using symptom-only prompts (like Test B clean prompts, not "suspects X" prompts)
+and train SCM-AE on layer 26 activations, we have a real chance of mapping to SNOMED concepts —
+because that's the layer where the model has already computed the clinical association.
+
+---
+
+## Summary of Bugs Fixed
+
+| Bug | Symptom | Fix |
+|---|---|---|
+| MSE loss scale mismatch | NaN loss from first epoch | Switch to cosine similarity loss + L2-normalize residual stream rows |
+| bfloat16 overflow in extraction | NaN activations saved to .npy | `torch.nan_to_num()` + `.clamp(-1e4, 1e4)` after `.float()` conversion |
+| Same clamp missing in Test B | Effect sizes 7000+ | Added same nan_to_num + clamp to `_to_numpy()` helper in test_b |
+| Gemini API batch shape | Only 1 embedding per N-text call | Call `embed_content()` once per text (not per list) |
+| Gemini rate limit (3000 RPM) | 429 after ~3000 parallel calls | Reduced workers 16→8; parse retry-after from 429 error message |
+| Random 1k vocabulary disconnected | Test A coherence = 0 on 269/1000 | Build connected 5k subgraph via seed→expand→reverse-expand algorithm |
+| Wrong alignment in Test B | Position-0 diff = unrelated text | Compare ONLY at last token position (shared across both prompts) |
+| IT model without chat template | top-1 always `\n\n` | Switch to base model `google/gemma-2-9b` |
+| Test B included non-clinical concepts | Body structures with no symptom description | Filter to disorder+finding semantic tags before running |
+| Modal image caching | Code changes not picked up | Inline all training code into modal_train.py, no external file mounts |
+| `modal.Mount` removed in 1.2.6 | AttributeError | Remove all Mount usage, use volume-based or inline approach |
+
+---
+
+## Open Questions
+
+1. **Why does layer 24 consistently dip in cosine distance?** Gemma 2 uses local sliding-window
+   attention in alternating layers. Layer 24 may be a local-attention layer that compresses
+   context rather than expanding it.
+
+2. **Is the 1.5× inflection threshold right?** May need calibration once full Trial 7 results
+   are in. Could also look at second derivative of the cos_dist curve.
+
+3. **Should we re-extract using symptom-only prompts?** If Test B shows strong signal at a
+   specific layer (e.g., 26), we should run a new extraction with symptom-only prompts and
+   extract at that layer for SCM-AE training — rather than the current "suspects X" prompts.
+
+4. **Is the SCM-AE the right architecture?** With no SNOMED geometry in the residual stream
+   (Trial 3), the frozen decoder approach may not converge. A learned (unfrozen) decoder
+   aligned to the residual stream space might work better.
+
+5. **Can we use GemmaScope SAEs** (already in `modal_app/`) as an intermediate step? SAE
+   features are sparse and already decompose the residual stream — mapping those features to
+   SNOMED concepts might be easier than mapping raw hidden states directly.

@@ -1,0 +1,76 @@
+{
+  "recommendation": "NO_GEOMETRIC_STRUCTURE_FOUND",
+  "reasoning": "Peak coherence 0.002 < 0.05. No ontological geometry detected at these layers.",
+  "peak_coherence": 0.0016,
+  "peak_layer": 24,
+  "coherence_by_layer": [
+    {
+      "layer": 20,
+      "mean_coherence": 0.0015,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0016,
+      "finding_site_coherence": -0.0003,
+      "isa_coherence": 0.0004,
+      "morphology_coherence": -0.0001,
+      "causative_agent_coherence": 0.0
+    },
+    {
+      "layer": 22,
+      "mean_coherence": 0.0015,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0016,
+      "finding_site_coherence": -0.0007,
+      "isa_coherence": 0.0005,
+      "morphology_coherence": -0.0009,
+      "causative_agent_coherence": 0.0
+    },
+    {
+      "layer": 24,
+      "mean_coherence": 0.0016,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0017,
+      "finding_site_coherence": -0.0007,
+      "isa_coherence": 0.0008,
+      "morphology_coherence": -0.0004,
+      "causative_agent_coherence": 0.0
+    },
+    {
+      "layer": 26,
+      "mean_coherence": 0.0016,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0017,
+      "finding_site_coherence": -0.0002,
+      "isa_coherence": 0.0008,
+      "morphology_coherence": -0.0007,
+      "causative_agent_coherence": 0.0
+    },
+    {
+      "layer": 28,
+      "mean_coherence": 0.0016,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0017,
+      "finding_site_coherence": -0.0002,
+      "isa_coherence": 0.0008,
+      "morphology_coherence": -0.0001,
+      "causative_agent_coherence": 0.0
+    },
+    {
+      "layer": 30,
+      "mean_coherence": 0.0016,
+      "n_concepts_scored": 4731,
+      "sibling_coherence": 0.0017,
+      "finding_site_coherence": -0.0003,
+      "isa_coherence": 0.0008,
+      "morphology_coherence": -0.0002,
+      "causative_agent_coherence": 0.0
+    }
+  ],
+  "coherence_by_semtag": {
+    "disorder": 0.001,
+    "body structure": 0.0023,
+    "finding": 0.0035,
+    "morphologic abnormality": 0.0,
+    "organism": -0.0001,
+    "substance": 0.0
+  }
+}

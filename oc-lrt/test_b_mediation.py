@@ -21,7 +21,7 @@ import modal
 
 APP_NAME = "oc-lrt-test-b"
 VOLUME_NAME = "oc-lrt-vol"
-MODEL_ID = "google/gemma-2-9b-it"
+MODEL_ID = "google/gemma-2-9b"
 LOCAL_ROOT = Path(__file__).parent
 
 app = modal.App(APP_NAME)
@@ -103,8 +103,11 @@ def run_mediation(concepts_json: str, n_concepts: int = 1000, dry_run: bool = Fa
         rec.update(kw)
         print(json.dumps(rec), file=sys.stderr, flush=True)
 
-    concepts: list[dict] = json.loads(concepts_json)[:n_concepts]
-    _log("INFO", "init", f"Running causal mediation on {len(concepts)} concepts")
+    all_concepts: list[dict] = json.loads(concepts_json)
+    # Only disorder+finding concepts produce meaningful symptom prompts
+    concepts = [c for c in all_concepts
+                if c.get("semantic_tag", "") in ("disorder", "finding")][:n_concepts]
+    _log("INFO", "init", f"Running causal mediation on {len(concepts)} concepts (disorder+finding only)")
 
     if dry_run:
         prompts = [build_symptom_prompt(c) for c in concepts[:3]]
@@ -144,8 +147,14 @@ def run_mediation(concepts_json: str, n_concepts: int = 1000, dry_run: bool = Fa
             with torch.no_grad():
                 clean_out = model(**clean_inputs)
 
+            def _to_numpy(hs_tensor):
+                t = hs_tensor[0].float()
+                t = torch.nan_to_num(t, nan=0.0, posinf=1e4, neginf=-1e4)
+                t = t.clamp(-1e4, 1e4)
+                return t.cpu().numpy()
+
             clean_hidden = {
-                layer: clean_out.hidden_states[layer + 1][0].float().cpu().numpy()
+                layer: _to_numpy(clean_out.hidden_states[layer + 1])
                 for layer in target_layers
             }  # each: (seq_len, hidden_dim)
 
@@ -161,42 +170,40 @@ def run_mediation(concepts_json: str, n_concepts: int = 1000, dry_run: bool = Fa
 
             corrupt_last_logits = corrupt_out.logits[0, -1, :]
             corrupt_hidden = {
-                layer: corrupt_out.hidden_states[layer + 1][0].float().cpu().numpy()
+                layer: _to_numpy(corrupt_out.hidden_states[layer + 1])
                 for layer in target_layers
             }
 
             # ── Attribution map ────────────────────────────────────────────
-            # For each layer and token position (in clean run), compute norm of
-            # (clean - corrupted_interpolated). Since sequences may differ in length,
-            # we align from the END (both end with "assessment is:").
+            # Both prompts end with the identical text "...the attending
+            # physician's assessment is:" so the LAST token is the same in
+            # both runs. Comparing hidden states at that single position gives
+            # the true accumulated causal effect of the clinical specifics.
+            # We compare across layers to find where the effect is largest.
             causal_map: dict[str, dict] = {}
-            clean_seq_len = clean_inputs["input_ids"].shape[1]
-            corrupt_seq_len = corrupt_inputs["input_ids"].shape[1]
 
             for layer in target_layers:
-                ch = clean_hidden[layer]     # (clean_len, D)
-                crh = corrupt_hidden[layer]  # (corrupt_len, D)
+                ch_last = clean_hidden[layer][-1]    # (D,) — last token of clean
+                crh_last = corrupt_hidden[layer][-1] # (D,) — last token of corrupt
 
-                # Align from the end — shared suffix is "assessment is:"
-                align_len = min(clean_seq_len, corrupt_seq_len)
-                ch_aligned = ch[-align_len:]
-                crh_aligned = crh[-align_len:]
+                diff = ch_last - crh_last
+                effect = round(float(np.linalg.norm(diff)), 4)
 
-                diff_norms = np.linalg.norm(ch_aligned - crh_aligned, axis=1)  # (align_len,)
-                peak_pos = int(np.argmax(diff_norms))
-                peak_effect = round(float(diff_norms[peak_pos]), 4)
-                mean_effect = round(float(diff_norms.mean()), 4)
+                # Also compute cosine distance — scale-invariant signal
+                cn = np.linalg.norm(ch_last) + 1e-8
+                rn = np.linalg.norm(crh_last) + 1e-8
+                cos_sim = float(np.dot(ch_last / cn, crh_last / rn))
+                cos_dist = round(1.0 - cos_sim, 4)
 
                 causal_map[str(layer)] = {
-                    "peak_position": peak_pos,
-                    "peak_effect_size": peak_effect,
-                    "mean_effect_size": mean_effect,
-                    "effect_by_position": diff_norms.tolist(),
+                    "last_token_effect_norm": effect,
+                    "last_token_cos_dist": cos_dist,
                 }
 
-            # Peak causal layer
-            peak_layer = max(target_layers, key=lambda l: causal_map[str(l)]["peak_effect_size"])
-            peak_pos = causal_map[str(peak_layer)]["peak_position"]
+            # Peak causal layer = where cosine distance is largest
+            # (scale-invariant, more meaningful than raw norm)
+            peak_layer = max(target_layers, key=lambda l: causal_map[str(l)]["last_token_cos_dist"])
+            peak_pos = -1  # last token position
 
             entry = {
                 "sctid": sctid,
@@ -209,10 +216,20 @@ def run_mediation(concepts_json: str, n_concepts: int = 1000, dry_run: bool = Fa
             }
             results.append(entry)
 
+            # Per-layer cosine distances for curve analysis
+            cos_by_layer = {l: causal_map[str(l)]["last_token_cos_dist"] for l in target_layers}
+            # First layer where cos_dist exceeds 1.5× the layer-20 baseline
+            baseline = cos_by_layer[20]
+            inflection_layer = next(
+                (l for l in target_layers[1:] if cos_by_layer[l] > 1.5 * baseline),
+                peak_layer
+            )
             _log("RESULT", "concept_done", f"{term}",
-                 sctid=sctid, peak_causal_layer=peak_layer,
-                 peak_causal_position=peak_pos,
-                 peak_effect=causal_map[str(peak_layer)]["peak_effect_size"],
+                 sctid=sctid,
+                 peak_causal_layer=peak_layer,
+                 inflection_layer=inflection_layer,
+                 cos_by_layer=cos_by_layer,
+                 peak_cos_dist=causal_map[str(peak_layer)]["last_token_cos_dist"],
                  clean_top1=top5_tokens[0] if top5_tokens else "")
 
             # Save per-concept file
