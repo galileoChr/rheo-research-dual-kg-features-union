@@ -647,7 +647,7 @@ def health() -> Dict:
     return {"status": "ok", "deploy_tag": DEPLOY_TAG}
 
 
-@app.function(image=cpu_image, timeout=60 * 35, min_containers=1)
+@app.function(image=cpu_image, timeout=60 * 35, min_containers=0)
 @modal.asgi_app()
 def api():
     return web_app

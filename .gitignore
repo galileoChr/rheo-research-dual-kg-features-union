@@ -16,3 +16,16 @@ node_modules/
 .python-version
 .vscode/
 modal_app/__pycache__/
+
+# SNOMED CT dataset — too large to push
+SNOMED-CT/
+
+# OC-LRT: large binary artifacts — regenerate from scripts
+oc-lrt/embeddings/
+oc-lrt/embeddings_5k/
+oc-lrt/extractions/
+oc-lrt/extractions_5k/
+
+# Embedding string JSONs — regenerable from CSV via snomed_strings.py
+oc-lrt/snomed_1k_strings.json
+oc-lrt/snomed_5k_strings.json

@@ -1,0 +1,56 @@
+[
+  {
+    "layer": 20,
+    "mean_coherence": 0.0024,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0025,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  },
+  {
+    "layer": 22,
+    "mean_coherence": 0.0021,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0022,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  },
+  {
+    "layer": 24,
+    "mean_coherence": 0.0025,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0025,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  },
+  {
+    "layer": 26,
+    "mean_coherence": 0.0025,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0025,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  },
+  {
+    "layer": 28,
+    "mean_coherence": 0.0018,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0018,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  },
+  {
+    "layer": 30,
+    "mean_coherence": 0.0018,
+    "n_concepts_scored": 269,
+    "sibling_coherence": 0.0018,
+    "finding_site_coherence": 0.0,
+    "isa_coherence": 0.0,
+    "morphology_coherence": 0.0
+  }
+]

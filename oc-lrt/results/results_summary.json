@@ -1,0 +1,123 @@
+{
+  "best_config": {
+    "layer": 20,
+    "fmt": "structured",
+    "lam": 0.03,
+    "top1_acc": 0.001,
+    "top5_acc": 0.006,
+    "top10_acc": 0.011,
+    "mean_l0": 14.96
+  },
+  "all_configs": [
+    {
+      "layer": 20,
+      "fmt": "structured",
+      "lam": 0.03,
+      "top1_acc": 0.001,
+      "top5_acc": 0.006,
+      "top10_acc": 0.011,
+      "mean_l0": 14.96
+    },
+    {
+      "layer": 20,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 25.07
+    },
+    {
+      "layer": 22,
+      "fmt": "structured",
+      "lam": 0.3,
+      "top1_acc": 0.001,
+      "top5_acc": 0.006,
+      "top10_acc": 0.011,
+      "mean_l0": 8.91
+    },
+    {
+      "layer": 22,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 25.97
+    },
+    {
+      "layer": 24,
+      "fmt": "structured",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 32.17
+    },
+    {
+      "layer": 24,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 26.92
+    },
+    {
+      "layer": 26,
+      "fmt": "structured",
+      "lam": 0.1,
+      "top1_acc": 0.001,
+      "top5_acc": 0.006,
+      "top10_acc": 0.011,
+      "mean_l0": 12.85
+    },
+    {
+      "layer": 26,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 24.96
+    },
+    {
+      "layer": 28,
+      "fmt": "structured",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.006,
+      "top10_acc": 0.011,
+      "mean_l0": 33.94
+    },
+    {
+      "layer": 28,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 28.87
+    },
+    {
+      "layer": 30,
+      "fmt": "structured",
+      "lam": 0.01,
+      "top1_acc": 0.002,
+      "top5_acc": 0.006,
+      "top10_acc": 0.011,
+      "mean_l0": 27.71
+    },
+    {
+      "layer": 30,
+      "fmt": "clinical",
+      "lam": 0.01,
+      "top1_acc": 0.001,
+      "top5_acc": 0.005,
+      "top10_acc": 0.01,
+      "mean_l0": 22.93
+    }
+  ],
+  "recommendation": "ALIGNMENT_INSUFFICIENT",
+  "reasoning": "Top-5 accuracy 1% below 30% \u2014 alignment signal weak."
+}

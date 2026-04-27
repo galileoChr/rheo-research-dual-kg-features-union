@@ -1,0 +1,37 @@
+model:
+  id: "google/gemma-2-9b"
+  layers: [20, 22, 24, 26, 28, 30]
+  hidden_dim: 3584
+
+embedding:
+  model: "gemini-embedding-2"
+  dim: 3072
+  batch_size: 50
+  task_type: "SEMANTIC_SIMILARITY"
+  max_retries: 3
+
+extraction:
+  batch_size: 50
+  prompt_template: "A 55-year-old patient presents to the emergency department. The attending physician suspects {preferred_term}."
+
+training:
+  epochs: 500
+  batch_size: 128
+  learning_rate: 3.0e-4
+  lambda_values: [0.01, 0.03, 0.1, 0.3, 1.0]
+  l0_threshold: 50
+  top5_proceed_threshold: 0.60
+  top5_nonlinear_threshold: 0.30
+
+paths:
+  snomed_csv: "snomed_1k.csv"
+  strings_json: "snomed_1k_strings.json"
+  embeddings_dir: "embeddings/"
+  extractions_dir: "extractions/"
+  results_dir: "results/"
+  vol_extractions: "/vol/extractions"
+
+modal:
+  gpu: "A100-40GB"
+  app_name: "oc-lrt-extract"
+  volume_name: "oc-lrt-vol"
