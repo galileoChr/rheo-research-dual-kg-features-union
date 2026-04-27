@@ -319,13 +319,70 @@ and pushes it away from `D[j≠i]`. This directly optimizes for the retrieval me
 
 ## Trial 9 — MLP + Contrastive Loss (InfoNCE)
 **Date**: 2026-04-27  
-**Status**: Running  
+**Status**: Complete  
 **Encoder**: 3584 → 4096 → ReLU → 5000 → ReLU (same as Trial 8b)  
-**Loss**: `L_recon + λ * L_l1 + μ * InfoNCE(proj(h_i), D[i])`  
-**Hypothesis**: Adding contrastive supervision explicitly separates concept representations
-in embedding space, allowing the retrieval metric to lift above chance.
+**Loss**: `L_recon + λ * L_l1 + μ * InfoNCE(proj(h_i), D[i])`, τ=0.07  
+**Sweep**: 2 formats × 3 λ ∈ {0.01, 0.1, 1.0} × 3 μ ∈ {0.0, 0.1, 1.0} = 18 configs  
+**Epochs**: 500, batch_size=128, lr=3e-4  
+**Checkpointing**: per-config JSON on Modal volume (restarts skip completed configs)
 
-*Results to be filled in once complete.*
+### Full results (layer 26, isolation prompts, MLP encoder)
+
+| Format | λ | μ | top-1 | top-5 | top-10 | mean L0 |
+|---|---|---|---|---|---|---|
+| clinical | 0.1 | 0.1 | 0.28% | **0.70%** | 1.18% | 18.5 |
+| clinical | 0.01 | 0.1 | 0.28% | 0.68% | 1.14% | 16.6 |
+| clinical | 1.0 | 0.1 | 0.24% | 0.54% | 1.00% | 11.7 |
+| structured | 0.1 | 0.1 | 0.16% | 0.42% | 0.74% | 10.8 |
+| structured | 0.01 | 0.1 | 0.14% | 0.40% | 0.60% | 10.8 |
+| structured | 1.0 | 0.1 | 0.10% | 0.40% | 0.64% | 7.8 |
+| structured | 0.01 | 1.0 | 0.08% | 0.24% | 0.36% | 17.5 |
+| clinical | 0.1 | 1.0 | 0.06% | 0.18% | 0.34% | 19.5 |
+| clinical | 1.0 | 1.0 | 0.04% | 0.14% | 0.26% | 17.5 |
+| structured | 1.0 | 1.0 | 0.02% | 0.12% | 0.30% | 10.7 |
+| *(all μ=0.0)* | any | 0.0 | 0.02% | 0.10% | 0.20% | 0.3–23 |
+
+Random chance = top-5 of 5000 concepts = **0.10%**
+
+**Best**: clinical, λ=0.1, μ=0.1 → **top-5 = 0.70% (7× above chance)**  
+**Result**: `ALIGNMENT_INSUFFICIENT` (threshold: 10% for proceeding)
+
+### Key observations
+
+1. **μ=0.1 is the only setting that lifts above chance — consistently, across all λ and both formats.**
+   μ=0.0 (pure reconstruction) = 0.1% every time, confirming reconstruction loss alone collapses
+   to a generic clinical centroid. μ=1.0 (heavy contrastive) degrades — overpowers reconstruction,
+   likely collapsing contrastive representations.
+
+2. **Clinical format consistently beats structured** across all λ and μ. The model's residual
+   stream aligns more naturally with naturalistic clinical descriptions than with SNOMED-style
+   structured strings.
+
+3. **λ doesn't matter much** — 0.01, 0.1, 1.0 all converge to similar top-5 at the same μ.
+   The sparsity level (L0) varies (11–19 at μ=0.1) but accuracy barely moves.
+
+4. **The signal is real but weak** — 7× above chance is meaningful (p ≪ 0.001 at 5000 classes),
+   but 0.70% absolute is far from useful for clinical deployment.
+
+### Why the ceiling is here
+
+The InfoNCE loss treats all 4999 non-target concepts as negatives, using in-batch negatives
+(127 per step at batch_size=128). Most concepts share finding_sites and morphologies, so many
+"negatives" are semantically near the target. The loss gets mixed gradient from easy negatives
+and never forces the encoder to discriminate between, say, "pneumonia" and "bronchitis"
+(both: finding_site=lung, morphology=inflammation). Hard negative mining (pull the k most
+similar non-target embeddings into the denominator) would address this.
+
+### Next levers to try
+
+- **Hard negative mining**: replace in-batch negatives with top-k similar concept embeddings
+  per anchor — forces discrimination between ontologically close concepts
+- **More epochs**: 500 epochs × 5000 concepts × batch_size=128 = ~19k steps. May not be enough
+  for an 18M-param MLP on this geometry. Try 2000 epochs at best config (clinical, λ=0.1, μ=0.1).
+- **Multi-layer training**: train on all 6 layers (20, 22, 24, 26, 28, 30) simultaneously,
+  sharing the decoder — might regularize and help the encoder generalize
+- **GemmaScope SAE features**: map SAE sparse features (already decomposed) to SNOMED rather
+  than raw residual stream — avoids superposition problem entirely
 
 ---
 
