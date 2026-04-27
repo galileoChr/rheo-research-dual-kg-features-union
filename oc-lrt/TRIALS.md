@@ -257,6 +257,29 @@ because that's the layer where the model has already computed the clinical assoc
 
 ---
 
+## Trial 8 — Isolation Extraction + SCM-AE at Layer 26
+**Date**: 2026-04-27  
+**Status**: Extraction running (Modal A100-40GB)  
+**Hypothesis**: If we extract Gemma 2 9B residual stream activations using *symptom-only* prompts
+(no diagnosis name) at layer 26, and train SCM-AE on those activations, the SCM-AE will learn
+to map symptom representations → SNOMED concept embeddings.
+
+### Changes from Trial 7
+- **Prompt mode**: `isolation` — build_isolation_prompt() uses finding_site, assoc_morphology,
+  causative_agent from the concept's `relations` dict. No concept name anywhere in the text.
+- **Target layer**: 26 only (first reliable post-layer-24-dip recovery per Trial 7)
+- **Output volume**: `extractions_5k_iso/` (separate from named extractions)
+- **Training**: `modal_train.py --isolation` reads `extractions_5k_iso/`, writes `results_summary_iso.json`
+
+### Expected results
+If SCM-AE top-5 accuracy > 10% on isolation prompts (vs. ~0.6% on named prompts with 1k),
+we have evidence that SNOMED concepts ARE represented in Gemma's layer-26 activations when
+processing symptom descriptions — the core OC-LRT claim.
+
+*Results to be filled in once extraction and training complete.*
+
+---
+
 ## Summary of Bugs Fixed
 
 | Bug | Symptom | Fix |
@@ -284,9 +307,8 @@ because that's the layer where the model has already computed the clinical assoc
 2. **Is the 1.5× inflection threshold right?** May need calibration once full Trial 7 results
    are in. Could also look at second derivative of the cos_dist curve.
 
-3. **Should we re-extract using symptom-only prompts?** If Test B shows strong signal at a
-   specific layer (e.g., 26), we should run a new extraction with symptom-only prompts and
-   extract at that layer for SCM-AE training — rather than the current "suspects X" prompts.
+3. ~~**Should we re-extract using symptom-only prompts?**~~ **YES — done in Trial 8.**
+   Extraction now running with `--isolation` flag on Modal A100.
 
 4. **Is the SCM-AE the right architecture?** With no SNOMED geometry in the residual stream
    (Trial 3), the frozen decoder approach may not converge. A learned (unfrozen) decoder
