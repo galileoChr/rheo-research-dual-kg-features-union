@@ -271,12 +271,28 @@ to map symptom representations → SNOMED concept embeddings.
 - **Output volume**: `extractions_5k_iso/` (separate from named extractions)
 - **Training**: `modal_train.py --isolation` reads `extractions_5k_iso/`, writes `results_summary_iso.json`
 
-### Expected results
-If SCM-AE top-5 accuracy > 10% on isolation prompts (vs. ~0.6% on named prompts with 1k),
-we have evidence that SNOMED concepts ARE represented in Gemma's layer-26 activations when
-processing symptom descriptions — the core OC-LRT claim.
+### Results — Linear encoder (FAILED, stopped early)
 
-*Results to be filled in once extraction and training complete.*
+Layer 26, structured embeddings, all λ values — zero signal above chance:
+
+| λ | top-1 | top-5 | top-10 | mean L0 |
+|---|---|---|---|---|
+| 0.01 | 0.02% | 0.1% | 0.2% | 27.8 |
+| 0.03 | 0.02% | 0.1% | 0.2% | 22.7 |
+| 0.1  | 0.02% | 0.1% | 0.2% | 20.6 |
+| 0.3  | 0.02% | 0.1% | 0.2% | 12.9 |
+| 1.0  | 0.02% | 0.1% | 0.2% |  9.9 |
+
+Random chance = 0.1% top-5. Every λ is at the floor. Clinical format was not run — stopped early.
+
+**Root cause**: The mapping from Gemma's residual stream to Gemini embedding space is not linear.
+Gemma encodes concepts in superposition (multiple concepts overlapping in the same dimensions).
+A single linear projection can't disentangle that — you need a non-linear hidden layer first.
+
+### Trial 8b — MLP encoder (running)
+**Encoder**: 3584 → Linear → 4096 → ReLU → Linear → 5000 → ReLU  
+**Status**: Running on Modal A10G (`modal run --detach modal_train.py --isolation --mlp`)  
+*Results to be filled in once complete.*
 
 ---
 
@@ -294,6 +310,7 @@ processing symptom descriptions — the core OC-LRT claim.
 | IT model without chat template | top-1 always `\n\n` | Switch to base model `google/gemma-2-9b` |
 | Test B included non-clinical concepts | Body structures with no symptom description | Filter to disorder+finding semantic tags before running |
 | Modal image caching | Code changes not picked up | Inline all training code into modal_train.py, no external file mounts |
+| Linear encoder at chance | top-5 = 0.1% across all λ on isolation prompts | Switch to MLP encoder (3584→4096→ReLU→5000) to decode superposition |
 | `modal.Mount` removed in 1.2.6 | AttributeError | Remove all Mount usage, use volume-based or inline approach |
 
 ---
