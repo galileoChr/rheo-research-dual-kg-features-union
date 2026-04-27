@@ -31,11 +31,15 @@ VOLUME_NAME = "oc-lrt-vol"
 MODEL_ID = "google/gemma-2-9b"
 TARGET_LAYERS = [20, 22, 24, 26, 28, 30]
 BATCH_SIZE = 50
-PROMPT_TEMPLATE = (
+
+# Named (original) prompt — concept identity is explicit
+PROMPT_TEMPLATE_NAMED = (
     "A 55-year-old patient presents to the emergency department. "
     "The attending physician suspects {preferred_term}."
 )
-VOL_OUT = "/vol/extractions_5k"
+
+VOL_OUT_NAMED = "/vol/extractions_5k"
+VOL_OUT_ISO   = "/vol/extractions_5k_iso"
 
 # ---------------------------------------------------------------------------
 # Modal setup
@@ -54,6 +58,47 @@ image = (
         "pyyaml",
     )
 )
+
+# ---------------------------------------------------------------------------
+# Isolation prompt builder (mirrors test_b logic — no concept name in text)
+# ---------------------------------------------------------------------------
+
+def _first_val(v) -> str | None:
+    """Return the first value from a pipe-separated string or list; None if empty."""
+    if isinstance(v, list):
+        return v[0].strip() if v else None
+    if isinstance(v, str):
+        return v.split("|")[0].strip() or None
+    return None
+
+
+def build_isolation_prompt(concept: dict) -> str:
+    """Clinical isolation prompt built from SNOMED relations only."""
+    relations = concept.get("relations", {})
+    parts: list[str] = []
+
+    site = _first_val(relations.get("finding_site"))
+    morph = _first_val(relations.get("assoc_morphology"))
+    agent = _first_val(relations.get("causative_agent"))
+
+    if site:
+        parts.append(f"affecting the {site.lower()}")
+    if morph:
+        parts.append(f"with {morph.lower()} changes")
+    if agent:
+        parts.append(f"likely caused by {agent.lower()}")
+
+    if not parts:
+        parent = _first_val(relations.get("parents") or concept.get("semantic_tag", "condition"))
+        parts.append(f"consistent with a {(parent or 'condition').lower()}")
+
+    symptom_desc = ", ".join(parts)
+    return (
+        f"A 58-year-old patient presents to the emergency department with symptoms "
+        f"{symptom_desc}. Based on the clinical presentation, the attending physician's "
+        f"assessment is:"
+    )
+
 
 # ---------------------------------------------------------------------------
 # Structured logger (inline — Modal workers don't have local utils/ on PATH)
@@ -80,19 +125,27 @@ def _log(level: str, step: str, msg: str, **kwargs) -> None:
     secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=3600,
 )
-def extract_activations(concepts_json: str, dry_run: bool = False) -> str:
+def extract_activations(concepts_json: str, isolation: bool = False, dry_run: bool = False) -> str:
     import os
     import numpy as np
     import torch
     from transformers import AutoTokenizer, AutoModelForCausalLM
 
     concepts: list[dict] = json.loads(concepts_json)
-    out_dir = Path(VOL_OUT)
+    mode = "isolation" if isolation else "named"
+    out_dir = Path(VOL_OUT_ISO if isolation else VOL_OUT_NAMED)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if dry_run:
-        _log("INFO", "dry_run", "Dry run — skipping model load and extraction")
-        return json.dumps({"status": "dry_run", "n_concepts": len(concepts)})
+        sample_prompts = [
+            build_isolation_prompt(c) if isolation
+            else PROMPT_TEMPLATE_NAMED.format(preferred_term=c["preferred_term"])
+            for c in concepts[:3]
+        ]
+        for p in sample_prompts:
+            _log("INFO", "dry_run_prompt", p[:180])
+        _log("INFO", "dry_run", f"Dry run — mode={mode}, output={out_dir}")
+        return json.dumps({"status": "dry_run", "mode": mode, "n_concepts": len(concepts)})
 
     # Load model
     _log("INFO", "load_model", f"Loading {MODEL_ID}")
@@ -126,7 +179,10 @@ def extract_activations(concepts_json: str, dry_run: bool = False) -> str:
 
     for batch_idx in range(total_batches):
         batch = concepts[batch_idx * BATCH_SIZE: (batch_idx + 1) * BATCH_SIZE]
-        prompts = [PROMPT_TEMPLATE.format(preferred_term=c["preferred_term"]) for c in batch]
+        if isolation:
+            prompts = [build_isolation_prompt(c) for c in batch]
+        else:
+            prompts = [PROMPT_TEMPLATE_NAMED.format(preferred_term=c["preferred_term"]) for c in batch]
 
         try:
             inputs = tokenizer(
@@ -190,7 +246,8 @@ def extract_activations(concepts_json: str, dry_run: bool = False) -> str:
     meta = {
         "ts": datetime.now(timezone.utc).isoformat(),
         "model_id": MODEL_ID,
-        "prompt_template": PROMPT_TEMPLATE,
+        "mode": mode,
+        "prompt_template": "isolation" if isolation else PROMPT_TEMPLATE_NAMED,
         "layers": TARGET_LAYERS,
         "n_concepts": len(concepts),
         "hidden_dim": int(layer_store[TARGET_LAYERS[0]][0].shape[-1]) if layer_store[TARGET_LAYERS[0]] else None,
@@ -212,6 +269,7 @@ def extract_activations(concepts_json: str, dry_run: bool = False) -> str:
 @app.local_entrypoint()
 def main(
     strings_json: str = "snomed_5k_strings.json",
+    isolation: bool = False,
     dry_run: bool = False,
 ) -> None:
     concepts_path = Path(strings_json)
@@ -219,8 +277,10 @@ def main(
         print(f"[ERROR] {concepts_path} not found. Run snomed_strings.py first.", file=sys.stderr)
         sys.exit(1)
 
+    mode = "isolation" if isolation else "named"
+    vol_out = VOL_OUT_ISO if isolation else VOL_OUT_NAMED
     concepts = json.loads(concepts_path.read_text(encoding="utf-8"))
-    print(f"[INFO] Submitting {len(concepts)} concepts to Modal ({MODEL_ID})", flush=True)
+    print(f"[INFO] Mode={mode} | {len(concepts)} concepts → {vol_out}", flush=True)
 
-    result = extract_activations.remote(json.dumps(concepts), dry_run=dry_run)
+    result = extract_activations.remote(json.dumps(concepts), isolation=isolation, dry_run=dry_run)
     print(f"[INFO] Done: {result}")

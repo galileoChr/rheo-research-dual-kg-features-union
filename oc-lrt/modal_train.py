@@ -25,7 +25,10 @@ image = (
     .pip_install("torch==2.3.1", "numpy==1.26.4")
 )
 
-LAYERS      = [20, 22, 24, 26, 28, 30]
+# For isolation mode, only layer 26 (first reliable post-dip signal) + neighbours
+LAYERS_NAMED = [20, 22, 24, 26, 28, 30]
+LAYERS_ISO   = [26]          # focused run; extend to [24, 26, 28] if needed
+
 FORMATS     = ["structured", "clinical"]
 LAMBDAS     = [0.01, 0.03, 0.1, 0.3, 1.0]
 EPOCHS      = 500
@@ -40,7 +43,7 @@ L0_THRESH   = 50
     volumes={"/vol": vol},
     timeout=3600,
 )
-def run_training(dry_run: bool = False) -> str:
+def run_training(isolation: bool = False, dry_run: bool = False) -> str:
     import sys, time
     import numpy as np
     import torch
@@ -59,11 +62,14 @@ def run_training(dry_run: bool = False) -> str:
 
     def mean_l0(acts): return float(np.mean(np.sum(acts > 0, axis=1)))
 
+    mode = "isolation" if isolation else "named"
+    LAYERS = LAYERS_ISO if isolation else LAYERS_NAMED
+
     # ── Check data ──────────────────────────────────────────────────────────
     emb_dir = Path("/vol/embeddings_5k")
-    ext_dir = Path("/vol/extractions_5k")
+    ext_dir = Path("/vol/extractions_5k_iso" if isolation else "/vol/extractions_5k")
 
-    log("INFO", "data_check", "Checking input files")
+    log("INFO", "data_check", f"Checking input files (mode={mode})")
     for fmt in FORMATS:
         p = emb_dir / f"embeddings_{fmt}.npy"
         D = np.load(str(p))
@@ -210,19 +216,22 @@ def run_training(dry_run: bool = False) -> str:
 
     out = Path("/vol/results_5k")
     out.mkdir(exist_ok=True)
-    (out / "results_summary.json").write_text(json.dumps(summary, indent=2))
+    fname = f"results_summary_iso.json" if isolation else "results_summary.json"
+    (out / fname).write_text(json.dumps(summary, indent=2))
     vol.commit()
     log("INFO", "done", "Training complete", recommendation=rec)
     return json.dumps(summary)
 
 
 @app.local_entrypoint()
-def main(dry_run: bool = False) -> None:
-    print(f"[INFO] Submitting SCM-AE training to Modal A10G{'  [DRY RUN]' if dry_run else ''}")
-    results_json = run_training.remote(dry_run=dry_run)
+def main(isolation: bool = False, dry_run: bool = False) -> None:
+    mode = "isolation" if isolation else "named"
+    print(f"[INFO] SCM-AE training | mode={mode}{'  [DRY RUN]' if dry_run else ''}")
+    results_json = run_training.remote(isolation=isolation, dry_run=dry_run)
     data = json.loads(results_json)
 
-    out = LOCAL_ROOT / "results" / "results_5k_summary.json"
+    fname = "results_5k_iso_summary.json" if isolation else "results_5k_summary.json"
+    out = LOCAL_ROOT / "results" / fname
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(data, indent=2))
 
