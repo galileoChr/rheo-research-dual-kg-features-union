@@ -1,0 +1,212 @@
+{
+  "global": {
+    "top1": 0.974,
+    "top5": 0.983,
+    "top10": 0.9866,
+    "n_concepts": 5000
+  },
+  "tiers": {
+    "tier_1_unique": {
+      "distinguishability_range": [
+        0.8,
+        1.0
+      ],
+      "n_concepts": 1237,
+      "top1": 0.966855,
+      "top5": 0.977365,
+      "top10": 0.983832,
+      "mean_sim_to_target": 0.029569,
+      "mean_sim_to_nearest_neg": 0.030822,
+      "discrimination_margin": -0.001254,
+      "by_semantic_tag": {
+        "body structure": {
+          "n": 646,
+          "top5": 0.993808
+        },
+        "disorder": {
+          "n": 206,
+          "top5": 0.907767
+        },
+        "finding": {
+          "n": 205,
+          "top5": 0.980488
+        },
+        "morphologic abnormality": {
+          "n": 56,
+          "top5": 0.982143
+        },
+        "organism": {
+          "n": 66,
+          "top5": 1.0
+        },
+        "substance": {
+          "n": 58,
+          "top5": 1.0
+        }
+      }
+    },
+    "tier_2_moderate": {
+      "distinguishability_range": [
+        0.6,
+        0.8
+      ],
+      "n_concepts": 1688,
+      "top1": 0.970972,
+      "top5": 0.981635,
+      "top10": 0.984597,
+      "mean_sim_to_target": 0.026243,
+      "mean_sim_to_nearest_neg": 0.027407,
+      "discrimination_margin": -0.001164,
+      "by_semantic_tag": {
+        "body structure": {
+          "n": 201,
+          "top5": 1.0
+        },
+        "disorder": {
+          "n": 723,
+          "top5": 0.966805
+        },
+        "finding": {
+          "n": 275,
+          "top5": 0.985455
+        },
+        "morphologic abnormality": {
+          "n": 334,
+          "top5": 0.997006
+        },
+        "organism": {
+          "n": 102,
+          "top5": 0.980392
+        },
+        "substance": {
+          "n": 53,
+          "top5": 1.0
+        }
+      }
+    },
+    "tier_3_some_overlap": {
+      "distinguishability_range": [
+        0.4,
+        0.6
+      ],
+      "n_concepts": 1170,
+      "top1": 0.973504,
+      "top5": 0.982051,
+      "top10": 0.984615,
+      "mean_sim_to_target": 0.023377,
+      "mean_sim_to_nearest_neg": 0.024505,
+      "discrimination_margin": -0.001128,
+      "by_semantic_tag": {
+        "body structure": {
+          "n": 137,
+          "top5": 0.992701
+        },
+        "disorder": {
+          "n": 679,
+          "top5": 0.972018
+        },
+        "finding": {
+          "n": 292,
+          "top5": 0.996575
+        },
+        "morphologic abnormality": {
+          "n": 6,
+          "top5": 1.0
+        },
+        "organism": {
+          "n": 12,
+          "top5": 1.0
+        },
+        "substance": {
+          "n": 44,
+          "top5": 1.0
+        }
+      }
+    },
+    "tier_4_high_overlap": {
+      "distinguishability_range": [
+        0.2,
+        0.4
+      ],
+      "n_concepts": 386,
+      "top1": 0.984456,
+      "top5": 0.994819,
+      "top10": 1.0,
+      "mean_sim_to_target": 0.01412,
+      "mean_sim_to_nearest_neg": 0.01461,
+      "discrimination_margin": -0.00049,
+      "by_semantic_tag": {
+        "body structure": {
+          "n": 6,
+          "top5": 1.0
+        },
+        "disorder": {
+          "n": 259,
+          "top5": 0.992278
+        },
+        "finding": {
+          "n": 76,
+          "top5": 1.0
+        },
+        "morphologic abnormality": {
+          "n": 20,
+          "top5": 1.0
+        },
+        "organism": {
+          "n": 13,
+          "top5": 1.0
+        },
+        "substance": {
+          "n": 12,
+          "top5": 1.0
+        }
+      }
+    },
+    "tier_5_indistinguishable": {
+      "distinguishability_range": [
+        0.0,
+        0.2
+      ],
+      "n_concepts": 519,
+      "top1": 0.99422,
+      "top5": 0.99422,
+      "top10": 0.99422,
+      "mean_sim_to_target": 0.004858,
+      "mean_sim_to_nearest_neg": 0.005197,
+      "discrimination_margin": -0.000339,
+      "by_semantic_tag": {
+        "body structure": {
+          "n": 10,
+          "top5": 1.0
+        },
+        "disorder": {
+          "n": 133,
+          "top5": 0.992481
+        },
+        "finding": {
+          "n": 152,
+          "top5": 1.0
+        },
+        "morphologic abnormality": {
+          "n": 84,
+          "top5": 0.988095
+        },
+        "organism": {
+          "n": 107,
+          "top5": 1.0
+        },
+        "substance": {
+          "n": 33,
+          "top5": 0.969697
+        }
+      }
+    }
+  },
+  "spearman_correlation": {
+    "rho": -0.043488,
+    "p_approx": 0.00208828
+  },
+  "hypothesis": "REJECTED",
+  "reasoning": "Spearman rho=-0.043 \u2264 0.15 AND tier-1 top-5=0.9774 \u2264 2x global. Distinguishability does not predict retrieval quality.",
+  "encoder_note": "5-fold CV linear projection (lstsq H_n\u2192D_n). Trial 9 MLP weights not persisted."
+}

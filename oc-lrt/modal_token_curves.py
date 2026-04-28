@@ -41,8 +41,9 @@ image = (
 
 @app.function(
     image=image,
-    gpu="A100-40GB",
+    gpu="A10G",
     volumes={"/vol": vol},
+    secrets=[modal.Secret.from_name("huggingface-secret")],
     timeout=1800,
 )
 def compute_token_curves(concepts: list[dict], fmt: str = "clinical") -> list[dict]:
@@ -67,11 +68,12 @@ def compute_token_curves(concepts: list[dict], fmt: str = "clinical") -> list[di
 
     # ── Model ────────────────────────────────────────────────────────────────
     MODEL = "google/gemma-2-9b"
+    hf_token = os.environ.get("HF_TOKEN")
     log("Loading Gemma 2 9B")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL)
+    tokenizer = AutoTokenizer.from_pretrained(MODEL, token=hf_token)
     model = AutoModelForCausalLM.from_pretrained(
         MODEL, torch_dtype=torch.bfloat16, device_map="cuda",
-        attn_implementation="eager",
+        attn_implementation="eager", token=hf_token,
     )
     model.eval()
     log("Model loaded")
@@ -192,6 +194,7 @@ def main(n_concepts: int = 10, fmt: str = "clinical") -> None:
                 and r.get("finding_site")
                 and r.get("assoc_morphology")):
             c["idx"] = i
+            c["name"] = c.get("preferred_term", c.get("name", f"concept_{i}"))
             selected.append(c)
         if len(selected) == n_concepts:
             break

@@ -1,0 +1,397 @@
+==============================================================================
+OC-LRT STRATIFIED ACCURACY — CASE ANALYSIS
+Encoder: 5-fold CV linear projection (lstsq).  Global top-5: 98.300%
+Hypothesis: REJECTED
+Reasoning:  Spearman rho=-0.043 ≤ 0.15 AND tier-1 top-5=0.9774 ≤ 2x global. Distinguishability does not predict retrieval quality.
+==============================================================================
+
+## TOP 20 BEST-RETRIEVED CONCEPTS (by cross-validated rank)
+------------------------------------------------------------------------------
+
+[ 1] CV-rank=1  dist=0.133  tag=disorder
+      Retinopathy of prematurity plus disease
+      Nearest neighbor: Retinopathy of prematurity pre-plus disease (overlap=0.867)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 2] CV-rank=1  dist=0.455  tag=disorder
+      C syndrome
+      Nearest neighbor: Trigonocephaly, short stature, developmental delay syndrome (overlap=0.545)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 3] CV-rank=1  dist=0.647  tag=disorder
+      Blepharophimosis epicanthus inversus ptosis syndrome
+      Nearest neighbor: Blepharophimosis, intellectual disability syndrome (overlap=0.353)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 4] CV-rank=1  dist=0.385  tag=disorder
+      Cerebellar ataxia and ectodermal dysplasia
+      Nearest neighbor: Lelis syndrome (overlap=0.615)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 5] CV-rank=1  dist=0.500  tag=disorder
+      Autosomal recessive cerebelloparenchymal disorder type 3
+      Nearest neighbor: Spinocerebellar ataxia dysmorphism syndrome (overlap=0.500)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 6] CV-rank=1  dist=0.800  tag=body structure
+      Structure of lateral calf perforator
+      Nearest neighbor: Structure of vein of left lower leg (overlap=0.200)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 7] CV-rank=1  dist=0.833  tag=body structure
+      Structure of pampiniform plexus
+      Nearest neighbor: Epididymis structure (overlap=0.167)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 8] CV-rank=1  dist=1.000  tag=body structure
+      Structure of sebaceous gland of eyelid
+      Nearest neighbor: Retinopathy of prematurity plus disease (overlap=0.000)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[ 9] CV-rank=1  dist=0.765  tag=disorder
+      Periodic fever, immunodeficiency, thrombocytopenia syndrome
+      Nearest neighbor: Periodic fever, infantile enterocolitis, autoinflammatory syndrome (overlap=0.235)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[10] CV-rank=1  dist=0.500  tag=body structure
+      Structure of muscle of tongue
+      Nearest neighbor: Structure of muscle of nose (overlap=0.500)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[11] CV-rank=1  dist=1.000  tag=organism
+      ESBL Proteus mirabilis
+      Nearest neighbor: Retinopathy of prematurity plus disease (overlap=0.000)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[12] CV-rank=1  dist=1.000  tag=organism
+      Extended spectrum beta-lactamase producing Klebsiella oxytoca
+      Nearest neighbor: Retinopathy of prematurity plus disease (overlap=0.000)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[13] CV-rank=1  dist=0.667  tag=morphologic abnormality
+      Malignant germ cell neoplasm
+      Nearest neighbor: Giant cell tumour of bone, malignant (overlap=0.333)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[14] CV-rank=1  dist=0.400  tag=substance
+      Somatotropin
+      Nearest neighbor: Somatropin (overlap=0.600)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[15] CV-rank=1  dist=1.000  tag=finding
+      EKG: Incomplete right bundle branch block
+      Nearest neighbor: Retinopathy of prematurity plus disease (overlap=0.000)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[16] CV-rank=1  dist=0.455  tag=disorder
+      Familial articular hypermobility syndrome
+      Nearest neighbor: Ehlers-Danlos syndrome (overlap=0.545)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[17] CV-rank=1  dist=0.231  tag=disorder
+      Lethal congenital contracture syndrome type 2
+      Nearest neighbor: Lethal congenital contracture syndrome type 5 (overlap=0.769)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[18] CV-rank=1  dist=0.833  tag=body structure
+      Structure of coronary sinus ostium
+      Nearest neighbor: Structure of brachiocephalic artery (overlap=0.167)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[19] CV-rank=1  dist=0.588  tag=disorder
+      Craniofrontonasal dysplasia
+      Nearest neighbor: Craniofacial conodysplasia syndrome (overlap=0.412)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+[20] CV-rank=1  dist=0.619  tag=disorder
+      Congenital muscular dystrophy with infantile cataract and hypogonadism syndrome
+      Nearest neighbor: Congenital cataract with deafness and hypogonadism syndrome (overlap=0.381)
+      1. Mycobacterium fallax  (0.0000)
+      2. Exocardial murmurs  (0.0000)
+      3. Brachiofemoral delay  (0.0000)
+      4. Radiofemoral delay  (0.0000)
+      5. Finding of alternating pulse volume  (0.0000)
+
+
+## TOP 20 WORST-RETRIEVED (distinguishability > 0.5, by CV rank)
+------------------------------------------------------------------------------
+
+[ 1] CV-rank=1783  dist=0.750  tag=finding
+      Bilateral explosive acoustic trauma of ears
+      1. Bilateral explosive acoustic trauma of ears  (1.0000) ← CORRECT
+      2. Bilateral spontaneous rupture of tympanic membranes of ears co  (0.8733)
+      3. Bilateral objective tinnitus of ears  (0.8684)
+      4. Bilateral retraction pocket of tympanic membrane of ears  (0.8678)
+      5. Chronic tubotympanic suppurative otitis media of bilateral mid  (0.8632)
+
+[ 2] CV-rank=1776  dist=0.750  tag=organism
+      Clostridium
+      1. Clostridium  (1.0000) ← CORRECT
+      2. Clostridioides difficile  (0.9730)
+      3. Propionibacterium  (0.9001)
+      4. Fusobacterium  (0.8951)
+      5. Anaerobic streptococcus  (0.8951)
+
+[ 3] CV-rank=1381  dist=0.667  tag=organism
+      Spirillum
+      1. Spirillum  (1.0000) ← CORRECT
+      2. Helicobacter  (0.9100)
+      3. Streptobacillus  (0.8875)
+      4. Gram-negative aerobic rod  (0.8863)
+      5. Gram-negative aerobic cocci  (0.8754)
+
+[ 4] CV-rank=1236  dist=0.950  tag=disorder
+      Hangman fracture
+      1. Hangman fracture  (1.0000) ← CORRECT
+      2. Structure of pars interarticularis of cervical vertebra  (0.8897)
+      3. Occipitalisation of atlas  (0.8833)
+      4. Instability of atlantooccipital joint  (0.8730)
+      5. Ligament of spine in cervical region  (0.8628)
+
+[ 5] CV-rank=1030  dist=0.833  tag=finding
+      Pigmentation of skin caused by artificial ultraviolet light
+      1. Pigmentation of skin caused by artificial ultraviolet light  (1.0000) ← CORRECT
+      2. Neuroectodermal melanolysosomal disease  (0.8701)
+      3. Simple lentigo  (0.8649)
+      4. Ataxia, photosensitivity, short stature syndrome  (0.8552)
+      5. Pigmentation defects, palmoplantar keratoderma, skin carcinoma  (0.8531)
+
+[ 6] CV-rank=890  dist=0.857  tag=finding
+      Anteroseptal infarction on electrocardiogram
+      1. Anteroseptal infarction on electrocardiogram  (1.0000) ← CORRECT
+      2. Left axis deviation  (0.8922)
+      3. Akinesis of apical anterior segment of left cardiac ventricle  (0.8908)
+      4. Akinesis of myocardium of septal region of left ventricle  (0.8889)
+      5. Akinesis of myocardium of anterior region of left ventricle  (0.8883)
+
+[ 7] CV-rank=850  dist=0.667  tag=disorder
+      Progressive microcephaly, seizures, cortical blindness, developmental delay syndrome
+      1. Progressive microcephaly, seizures, cortical blindness, develo  (1.0000) ← CORRECT
+      2. Early-onset epileptic encephalopathy, cortical blindness, inte  (0.8978)
+      3. Progressive cerebello-cerebral atrophy  (0.8780)
+      4. Early-onset progressive encephalopathy, hearing loss, pons hyp  (0.8770)
+      5. Diffuse cerebral and cerebellar atrophy, intractable seizures,  (0.8761)
+
+[ 8] CV-rank=772  dist=0.583  tag=disorder
+      Complete bilateral cleft palate
+      1. Complete bilateral cleft palate  (1.0000) ← CORRECT
+      2. Bilateral complete cleft palate with cleft lip  (0.9770)
+      3. Cleft soft palate with bilateral cleft lip and bilateral cleft  (0.9645)
+      4. Cleft palate and bilateral cleft lip  (0.9641)
+      5. Cleft of soft palate and bilateral cleft lip  (0.9633)
+
+[ 9] CV-rank=630  dist=0.667  tag=finding
+      Tardy right ulnar nerve palsy
+      1. Tardy right ulnar nerve palsy  (1.0000) ← CORRECT
+      2. Tardy ulnar nerve palsy  (0.9759)
+      3. Ulnar neuropraxia  (0.9246)
+      4. Right radial nerve palsy  (0.9147)
+      5. Left radial nerve palsy  (0.8985)
+
+[10] CV-rank=573  dist=0.789  tag=disorder
+      Multisystemic smooth muscle dysfunction syndrome
+      1. Multisystemic smooth muscle dysfunction syndrome  (1.0000) ← CORRECT
+      2. Oculogastrointestinal muscular dystrophy  (0.8948)
+      3. Colobomatous macrophthalmia with microcornea syndrome  (0.8903)
+      4. Congenital cataract, progressive muscular hypotonia, hearing l  (0.8873)
+      5. GEMSS syndrome  (0.8867)
+
+[11] CV-rank=522  dist=0.833  tag=disorder
+      Immune effector cell-associated neurotoxicity syndrome
+      1. Immune effector cell-associated neurotoxicity syndrome  (1.0000) ← CORRECT
+      2. Marburg acute multiple sclerosis  (0.8970)
+      3. Fatal post-viral neurodegenerative disorder  (0.8860)
+      4. Demyelination of central nervous system due to Behcet disease  (0.8782)
+      5. Acute disseminated encephalomyelitis  (0.8770)
+
+[12] CV-rank=474  dist=0.857  tag=finding
+      Bleeding from nose
+      1. Bleeding from nose  (1.0000) ← CORRECT
+      2. Structure of blood vessel of internal nose  (0.8715)
+      3. Structure of mucous membrane of nose  (0.8345)
+      4. Short nasal septum  (0.8340)
+      5. Swollen nasal mucosa  (0.8340)
+
+[13] CV-rank=461  dist=0.625  tag=disorder
+      Haematoma of surgical wound following caesarean section
+      1. Haematoma of surgical wound following caesarean section  (1.0000) ← CORRECT
+      2. Haematoma of surgical wound of skin due to and following surgi  (0.9372)
+      3. Surgical incision wound dehiscence  (0.8525)
+      4. Episiotomy infection  (0.8501)
+      5. Surgical incision wound  (0.8465)
+
+[14] CV-rank=455  dist=0.737  tag=disorder
+      Juvenile osteochondrosis of bilateral proximal tibias
+      1. Juvenile osteochondrosis of bilateral proximal tibias  (1.0000) ← CORRECT
+      2. Bilateral Osgood-Schlatter disease  (0.9427)
+      3. Congenital bilateral internal tibial torsion  (0.8943)
+      4. Severe lateral tibial bowing with short stature  (0.8917)
+      5. Epiphyseal plate of proximal tibia  (0.8907)
+
+[15] CV-rank=398  dist=0.545  tag=disorder
+      Open division of ligament of thoracic vertebral column
+      1. Open division of ligament of thoracic vertebral column  (1.0000) ← CORRECT
+      2. Open division, lumbar ligament  (0.9454)
+      3. Ligament of spine in thoracic region  (0.8729)
+      4. Open division, thyroid cartilage ligament  (0.8726)
+      5. Ligament of spine in cervical region  (0.8452)
+
+[16] CV-rank=356  dist=0.800  tag=finding
+      Morphological change in endometrium caused by intrauterine contraceptive device
+      1. Morphological change in endometrium caused by intrauterine con  (1.0000) ← CORRECT
+      2. Intrauterine contraceptive device in situ  (0.9318)
+      3. Reactive cellular changes caused by intrauterine contraceptive  (0.9102)
+      4. Intrafallopian contraceptive implant in situ  (0.8887)
+      5. Salpingo-oophoritis following ectopic pregnancy  (0.8565)
+
+[17] CV-rank=275  dist=0.750  tag=finding
+      Bony swelling of thumb
+      1. Bony swelling of thumb  (1.0000) ← CORRECT
+      2. Structure of joint of right thumb  (0.8991)
+      3. Patchy sclerosis of phalanx of thumb  (0.8973)
+      4. Structure of joint of left thumb  (0.8907)
+      5. Bilateral localized swelling of thumbs  (0.8906)
+
+[18] CV-rank=204  dist=0.724  tag=disorder
+      External auditory canal atresia, vertical talus, hypertelorism syndrome
+      1. External auditory canal atresia, vertical talus, hypertelorism  (1.0000) ← CORRECT
+      2. Hypertelorism with microtia and facial clefting syndrome  (0.9295)
+      3. Telecanthus, hypertelorism, strabismus, pes cavus syndrome  (0.9208)
+      4. Congenital vertical talus  (0.9173)
+      5. Oto-palato-digital syndrome, type II  (0.9152)
+
+[19] CV-rank=147  dist=0.667  tag=disorder
+      Spina bifida and hypospadias syndrome
+      1. Spina bifida and hypospadias syndrome  (1.0000) ← CORRECT
+      2. Lumbar meningomyelocele  (0.9445)
+      3. Lumbosacral spina bifida aperta  (0.9421)
+      4. Low lumbar myelomeningocele  (0.9421)
+      5. Meningomyelocele  (0.9393)
+
+[20] CV-rank=139  dist=0.524  tag=disorder
+      Crush syndrome
+      1. Crush syndrome  (1.0000) ← CORRECT
+      2. Traumatic anuria - crush syndrome  (0.9029)
+      3. Haemolytic uraemic syndrome  (0.8401)
+      4. Infection-related haemolytic uraemic syndrome  (0.8371)
+      5. Atypical hemolytic uremic syndrome  (0.8307)
+
+
+## TOP 10 INDISTINGUISHABLE PAIRS (nearest_neighbor_overlap > 0.9)
+------------------------------------------------------------------------------
+
+[1] overlap=1.0000
+    A [   5] Mandibuloacral dysplasia with type A lipodystrophy
+    B [   6] Mandibuloacral dysplasia with type B lipodystrophy
+
+[2] overlap=1.0000
+    A [  29] Left motor nerve conduction block
+    B [  30] Right motor nerve conduction block
+
+[3] overlap=1.0000
+    A [  31] Right sensory nerve conduction block
+    B [  32] Left sensory nerve conduction block
+
+[4] overlap=1.0000
+    A [  56] Stickler syndrome type 2
+    B [  58] Stickler syndrome type 1
+
+[5] overlap=1.0000
+    A [  66] Normal evoked potential
+    B [  67] Abnormal evoked potential
+
+[6] overlap=1.0000
+    A [  73] Mycobacterium fortuitum complex
+    B [ 222] Mycobacterium alvei
+
+[7] overlap=1.0000
+    A [  74] Mycobacterium celatum
+    B [ 223] Mycobacterium branderi
+
+[8] overlap=1.0000
+    A [  75] Mycobacterium genavense
+    B [ 233] Mycobacterium triplex
+
+[9] overlap=1.0000
+    A [  77] Subcutaneous panniculitis-like T-cell lymphoma
+    B [4954] Mycosis fungoides
+
+[10] overlap=1.0000
+    A [  80] Constriction of visual field of left eye
+    B [  81] Constriction of visual field of right eye

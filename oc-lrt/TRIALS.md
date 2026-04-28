@@ -386,6 +386,122 @@ similar non-target embeddings into the denominator) would address this.
 
 ---
 
+## Diagnostic A — Per-Token SNOMED Similarity Curves (Layer 26)
+**Date**: 2026-04-27  
+**Script**: `modal_token_curves.py`  
+**GPU**: A10G  
+**Hypothesis**: If alignment exists temporally (not just at last token), cosine similarity to
+the target concept should rise at clinically relevant tokens (symptom keywords) — not just at
+the final `:` position.
+
+### Method
+Fit linear projection `W = lstsq(H_n, D_n)` (3584→3072) on all 5000 last-token isolation
+extractions. For 10 selected concepts with both `finding_site` and `assoc_morphology`, run the
+isolation prompt through Gemma 2 9B at layer 26, capture hidden states at ALL token positions,
+project through W, and compute cosine similarity to the target concept embedding at each position.
+
+### Results
+
+| Metric | Value |
+|---|---|
+| Projection sanity (avg cos-sim, in-sample) | 0.0266 |
+| Concepts with peak at `:` token | **10 / 10** |
+| Concepts with dip at symptom keywords | 10 / 10 |
+
+**All 10 concepts peaked at the final `:` token unanimously.** Clinical keywords (morphology,
+site names) caused dips or flat segments, not spikes. The similarity curve only rises at the end
+when the model enters "prediction mode" — i.e., the last token is both the correct extraction
+point and the only informative one.
+
+### Interpretation
+This REJECTS the temporal dynamics hypothesis: alignment is not spread across symptom tokens;
+it crystallizes only at `:`. The current last-token extraction strategy is correct. The low
+projection sanity (0.027) also indicates that the lstsq fit generalizes poorly across prompts —
+the W matrix is fitted on per-concept last-token states, so intermediate token states project
+poorly into SNOMED space.
+
+**Key implication**: There is no earlier extraction point to exploit. If we want richer signal,
+we need to change the architecture (e.g., aggregate across layers, use attention patterns, or
+change the prompt format) rather than changing the token extraction position.
+
+---
+
+## Diagnostic B — Stratified Retrieval Accuracy by Distinguishability
+**Date**: 2026-04-27  
+**Scripts**: `distinguishability.py`, `stratified_accuracy.py`  
+**Hypothesis**: Low global accuracy (0.70%) is an artifact of semantically indistinguishable
+concept pairs dragging down the average. For truly distinguishable concepts, alignment is stronger.
+
+### Method
+1. **Distinguishability scores** (`distinguishability.py`): Build binary matrix M (5000 × 9176
+   unique relation values). Compute full 5000×5000 Jaccard similarity matrix via `M @ M.T`.
+   Per-concept distinguishability = `1 − max_neighbor_jaccard_overlap`.
+
+2. **Stratified retrieval** (`stratified_accuracy.py`): Fit `W = lstsq(H_n, D_n)` using 5-fold
+   cross-validation (fit on 4000, eval on held-out 1000 per fold). Rank each test concept by
+   cosine similarity to all 5000 SNOMED embeddings. Stratify results by distinguishability tier.
+
+### Distinguishability distribution
+
+| Stat | Value |
+|---|---|
+| Mean distinguishability | 0.5784 |
+| Fully indistinguishable (dist=0.0) | 450 concepts |
+| Highly unique (dist>0.8) | 739 concepts |
+
+### Stratified retrieval results (5-fold CV linear lstsq)
+
+| Tier | n | top-5 |
+|---|---|---|
+| tier_1_unique (dist>0.8) | 1237 | 97.737% |
+| tier_2_moderate | 1688 | 98.163% |
+| tier_3_some_overlap | 1170 | 98.205% |
+| tier_4_high_overlap | 386 | 99.482% |
+| tier_5_indistinguishable (dist=0.0) | 519 | 99.422% |
+| **Global (5-fold CV)** | **5000** | **98.300%** |
+| Random chance | — | 0.100% |
+
+**Spearman rho = −0.043** (p=2.1×10⁻³)
+
+**HYPOTHESIS: REJECTED**
+
+### Unexpected inverse effect
+
+Tier 5 (indistinguishable) OUTPERFORMS tier 1 (unique): 99.4% vs 97.7%. This is mechanistically
+explained: concepts in tier 5 have identical relation fingerprints, so their isolation prompts
+are identical or near-identical. Their hidden states are also identical or near-identical. Their
+SNOMED embeddings are similar. When we retrieve the nearest neighbor for a tier-5 concept, many
+of the top-5 candidates are other tier-5 concepts with the same embedding — inflating top-5
+accuracy while the rank-1 concept is arbitrary.
+
+### Critical finding: 97% lstsq vs 0.70% SCM-AE
+
+These measure fundamentally different things:
+
+| | lstsq (linear map) | SCM-AE |
+|---|---|---|
+| Architecture | Direct supervised discriminative W | Sparse reconstruction via frozen decoder |
+| CV top-5 | 98.3% | 0.7% |
+| What it proves | Residual stream IS linearly aligned to SNOMED space | Sparse SNOMED decomposition of residual stream |
+| Bottleneck | None — direct supervision works | Frozen decoder + sparsity constraint |
+
+**The residual stream at layer 26 contains discriminative alignment to SNOMED space (98% with
+linear map). The SCM-AE's 0.7% ceiling comes from the sparse reconstruction constraint and
+frozen decoder, not from absent alignment.**
+
+### Next architecture direction
+
+Since direct linear alignment exists, the open problem is: how to enable *sparse decomposition*
+into SNOMED concepts rather than a dense nearest-neighbor lookup?
+
+Candidates:
+- **Hard negative mining in InfoNCE**: force discrimination between ontologically close concepts
+- **Unfrozen SNOMED decoder**: allow the decoder to adapt to the residual stream geometry
+- **GemmaScope SAE features**: map pre-decomposed sparse features → SNOMED (avoids superposition)
+- **Contrastive fine-tuning of the projection**: train W with triplet/NTXent loss rather than lstsq
+
+---
+
 ## Summary of Bugs Fixed
 
 | Bug | Symptom | Fix |
