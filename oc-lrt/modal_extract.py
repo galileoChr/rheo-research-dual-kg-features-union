@@ -199,9 +199,17 @@ def extract_activations(concepts_json: str, isolation: bool = False, dry_run: bo
             # hidden_states[0] = embedding layer, hidden_states[i+1] = after transformer layer i
             hidden_states = outputs.hidden_states
 
-            # Last non-padding token index per sample
-            seq_lens = inputs["attention_mask"].sum(dim=1) - 1  # (batch,)
-            token_counts.extend(seq_lens.cpu().tolist())
+            # Last non-padding token index per sample.
+            # Gemma 2 uses LEFT-padding, so real tokens are at the END of the
+            # sequence. For left-padded batches the last real token is always at
+            # position (max_len - 1), regardless of per-sample length.
+            # Using attention_mask.sum()-1 would give the count of real tokens
+            # minus 1, which points into the padding region for shorter samples.
+            max_len = inputs["input_ids"].shape[1]
+            seq_lens = torch.full(
+                (len(batch),), max_len - 1, dtype=torch.long, device="cuda"
+            )
+            token_counts.extend(inputs["attention_mask"].sum(dim=1).cpu().tolist())
 
             for layer in TARGET_LAYERS:
                 hs = hidden_states[layer + 1]  # (batch, seq, hidden_dim)
