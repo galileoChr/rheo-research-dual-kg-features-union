@@ -158,6 +158,7 @@ def extract_activations(concepts_json: str, isolation: bool = False, dry_run: bo
         torch_dtype=torch.bfloat16,
         device_map="cuda",
         output_hidden_states=True,
+        attn_implementation="eager",   # avoids SDPA NaN with left-padded batches
     )
     model.eval()
     gpu_mem = torch.cuda.memory_allocated() / 1e9

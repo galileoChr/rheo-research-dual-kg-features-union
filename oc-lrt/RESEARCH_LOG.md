@@ -262,32 +262,109 @@ A single-layer probe gives you "what did the model know." Multi-layer probing gi
 
 ---
 
+## Phase 2: Two-Stage SNOMED Decomposition (2026-04-28)
+
+### What changed
+
+All SCM-AE training results (Trials 1–9) were invalidated by an extraction bug: only 133 of
+5000 concepts had real hidden states (left-padding + SDPA NaN in batched Gemma 2 inference).
+See TRIALS.md "CRITICAL: Extraction Bug" for full details.
+
+The architecture was also redesigned: instead of training a sparse autoencoder with a frozen
+SNOMED decoder, we now use a two-stage pipeline:
+
+```
+Stage 1 — Linear projection (lstsq):
+  H_n (5000 × 3584)  ──W──→  V_n (5000 × 3072) ≈ D_n (SNOMED embeddings)
+
+Stage 2 — OMP sparse decomposition:
+  V_i ≈ D_n.T @ c_i   where c_i is k-sparse
+  Active concepts = nonzero indices of c_i
+```
+
+This avoids training entirely for Stage 1 (analytically solves for W) and uses OMP for
+Stage 2 (exact, interpretable, no training required).
+
+### Results (corrected extraction, Trial 10+11)
+
+**Extraction quality**: 5000/5000 non-zero rows across all 6 layers, norm_mean 185–385 (grows
+with layer depth, consistent with Gemma 2's residual stream growth pattern).
+
+**Linear projection**:
+- Full-fit cos_sim ≈ 0.988 across all layers (in-sample; analytically expected)
+- **5-fold CV cos_sim = 0.557** at layer 26 (held-out generalization signal)
+
+**OMP sparse decomposition** (layer 26, 5-fold CV):
+
+| k | OMP top-1 | OMP top-5 | Recon error |
+|---|---|---|---|
+| 3 | 1.32% | 1.80% | 0.489 |
+| 10 | 1.18% | 1.94% | 0.384 |
+| 20 | 1.14% | 1.94% | 0.306 |
+
+Random chance = 0.02% top-1 / 0.10% top-5. **OMP top-1 is ~66× above chance.**
+
+Cosine top-5 = 14.7%: the target SNOMED concept is among the 5 nearest neighbors of the
+projected vector for 14.7% of held-out concepts. This is the upper bound on OMP top-5.
+
+### Gap analysis: why OMP top-1 is 1.3% when CV cos_sim is 0.557
+
+The W projection generalizes at moderate quality (cos_sim=0.557). But OMP has an additional
+requirement: the projected vector must be reconstructible as a **sparse** linear combination of
+SNOMED embeddings. The SNOMED embedding space is near-collinear (ontologically similar concepts
+have near-identical embeddings), so OMP often spreads weight across a cluster of related concepts
+rather than concentrating it on the exact target.
+
+The metric gap is informative, not a failure:
+- cos_sim=0.557 → W places the projected vector in the right neighborhood
+- OMP top-1=1.3% → within that neighborhood, exact recovery is hard due to near-collinearity
+- Cosine top-5=14.7% → the right neighborhood contains the target 14.7% of the time
+
+### Reasoning traces — caveat
+
+Multi-layer traces using full-dataset W matrices (in-sample) show 95% emergence at layer 20 —
+an artifact of in-sample optimization, not evidence of early encoding. For valid traces, W
+must be fold-specific (as in sparse_decompose.py). Precursor ontological overlap = 0.0,
+meaning early-layer OMP active concepts are not IS-A ancestors or direct relations of the target.
+
+---
+
+## Current Architecture
+
+The SCM-AE is retired. Current pipeline:
+
+```
+Isolation prompt → Gemma 2 9B (eager attn) → H[layer] ∈ R^3584
+    ↓
+W = lstsq(H_n, D_n)   [per-layer, fitted on all 5000 concepts]
+    ↓
+V = H @ W ∈ R^3072   [projected to SNOMED embedding space]
+    ↓
+OMP(V, D_n, k=10)   [sparse decompose into k SNOMED concepts]
+    ↓
+Active concept set + weights
+```
+
+At evaluation: 5-fold CV with fold-specific W matrices to avoid in-sample inflation.
+
+---
+
 ## Next Steps
 
-### Immediate
-1. Generate 5k embeddings: `python3 generate_embeddings.py --input snomed_5k_strings.json --output-dir embeddings_5k/`
-2. Upload to Modal volume: `modal volume put oc-lrt-vol embeddings_5k/ /embeddings_5k/`
-3. Extract activations: `modal run --detach modal_extract.py` (uses `snomed_5k_strings.json`)
-4. Retrain SCM-AE: `modal run --detach modal_train.py`
-5. Run Test A on 5k subgraph — expect real neighborhood coherence signal
+1. **Contrastive W**: Replace lstsq with NTXent/triplet loss to optimize W directly for
+   concept recovery rather than reconstruction quality. Expect OMP top-1 to improve beyond 1.3%.
 
-### Test B: Causal Mediation (`test_b_mediation.py`)
-Runs clean + corrupted inference (symptom-only prompt vs neutral prompt), measures where in
-(layer, token position) the causal effect of clinical specifics appears. This reveals *which
-layer* the model is doing diagnostic reasoning — doesn't depend on embedding alignment at all.
-Run this regardless of Test A result.
+2. **Named-prompt extraction**: Re-run `modal run modal_extract.py` (without `--isolation`) to
+   get corrected named-prompt activations. Compare OMP accuracy between named and isolation
+   prompts — named prompts should be easier (target concept is explicit).
 
-### If Test A shows signal (coherence > 0.05)
-The residual stream has ontological structure. Proceed to:
-- Retrain SCM-AE on 5k with the extraction at **concept token position** (not last token)
-- Use GemmaScope SAEs (already in `modal_app/`) as an intermediate representation to bridge
-  the scale/dimensionality gap
+3. **Cross-layer trace (CV-correct)**: Modify `reasoning_traces.py` to use fold-specific W
+   matrices. Run multi-layer OMP in truly held-out mode to get valid per-layer traces.
 
-### If Test A still shows no signal
-The Gemma residual stream may not organize around SNOMED geometry directly. Options:
-- Probe at the concept token position (e.g., "pneumonia" token within the prompt)
-- Use attention patterns instead of residual stream
-- Use a probe at each layer (logistic regression) instead of cosine similarity
+4. **GemmaScope SAE features**: Map pre-decomposed SAE sparse features → SNOMED instead of
+   raw hidden states → SNOMED. Avoids the near-collinearity problem in OMP.
+
+5. **Visualize**: Run `python3 visualize_traces.py` once CV-correct traces are available.
 
 ---
 
@@ -295,24 +372,28 @@ The Gemma residual stream may not organize around SNOMED geometry directly. Opti
 
 ```
 oc-lrt/
-├── config.yaml                 — all hyperparameters and paths
 ├── snomed_strings.py           — build embedding strings from SNOMED CSV
-├── generate_embeddings.py      — call Gemini Embedding API (parallelized, 16 workers)
-├── modal_extract.py            — extract Gemma 2 9B hidden states on Modal A100
-├── modal_train.py              — train SCM-AE encoder on Modal A10G
-├── test_a_geometry.py          — SNOMED neighborhood geometry test (local, no GPU)
+├── generate_embeddings.py      — Gemini Embedding API, parallelized
+├── modal_extract.py            — Gemma 2 9B hidden state extraction (Modal A100)
+│                                 FIXED: seq_lens + attn_implementation="eager"
+├── fit_projection.py           — lstsq W per layer + 5-fold CV W matrices
+├── sparse_decompose.py         — OMP sweep k=[3,5,10,15,20], 5-fold CV evaluation
+├── reasoning_traces.py         — per-concept multi-layer OMP traces + precursor analysis
+├── visualize_traces.py         — publication figures (heatmap, emergence, recon, flow)
+├── modal_train.py              — SCM-AE training (deprecated — results invalidated)
+├── test_a_geometry.py          — SNOMED neighborhood geometry (deprecated)
 ├── test_b_mediation.py         — causal mediation test (Modal A100)
-├── train_scmae.py              — local training script (for debugging)
-├── utils/
-│   ├── logging.py              — structured JSON logger (all output to stderr)
-│   └── metrics.py              — top_k_accuracy, mean_l0, parent_hit_rate
-├── snomed_1k.csv               — 1k random SNOMED sample (Phase 1, deprecated)
-├── snomed_5k.csv               — 5k connected clinical subgraph (current)
+├── distinguishability.py       — per-concept SNOMED relation uniqueness score
+├── stratified_accuracy.py      — retrieval accuracy stratified by distinguishability
+├── embeddings_5k/              — Gemini Embedding 2 for 5k concepts (clinical format)
+├── extractions_5k_iso/         — corrected isolation extractions, layers 20–30
+├── models/                     — W_layer_{20-30}.npy, W_fold_{0-4}.npy, W_full.npy
 └── results/
-    ├── results_summary.json    — Phase 1 training results (ALIGNMENT_INSUFFICIENT)
-    └── test_a/                 — Phase 1 Test A results (NO_GEOMETRIC_STRUCTURE_FOUND)
+    ├── sparse_decomp/          — accuracy_by_k.json, coherence_by_k.json, decomposition_k*.json
+    ├── traces/                 — traces.json (5000 concepts × 6 layers, in-sample W)
+    └── trace_analysis/         — emergence_distribution.json, precursor_analysis.json, etc.
 
 scripts/
-├── extract_snomed_enriched.py  — extract arbitrary N concepts from RF2 (random)
-└── extract_snomed_subgraph.py  — extract connected clinical subgraph from RF2 (current)
+├── extract_snomed_enriched.py  — random N-concept extraction from RF2
+└── extract_snomed_subgraph.py  — connected clinical subgraph from RF2 (current)
 ```

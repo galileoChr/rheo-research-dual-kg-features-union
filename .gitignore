@@ -25,6 +25,9 @@ oc-lrt/embeddings/
 oc-lrt/embeddings_5k/
 oc-lrt/extractions/
 oc-lrt/extractions_5k/
+oc-lrt/extractions_5k_iso/
+oc-lrt/models/
+oc-lrt/results/
 
 # Embedding string JSONs — regenerable from CSV via snomed_strings.py
 oc-lrt/snomed_1k_strings.json
