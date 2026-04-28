@@ -693,6 +693,74 @@ across semantically close concepts that may not be direct ontological relatives.
 
 ---
 
+## Diagnostic C — Precursor Domain Analysis (110 CV-Emerged Concepts)
+**Date**: 2026-04-28  
+**Script**: `precursor_domain_analysis.py`  
+**Input**: `results/cv/traces/traces.json` (CV-mode traces), `embeddings_5k/embeddings_clinical.npy`  
+**Question**: For the 110 concepts that successfully emerge at layer 26 on held-out data, are
+the OMP-active concepts at layers 20 and 22 in the same clinical domain as the target —
+even if not direct IS-A ancestors?
+
+### Method
+
+Three domain-similarity metrics computed per precursor concept (each concept active at layer
+20 or 22 for a given target):
+
+1. **SNOMED embedding cosine similarity** to target (vs random-pair baseline)
+2. **Shared clinical relation values** (finding_site, assoc_morphology, causative_agent)
+3. **Same SNOMED semantic_tag** (disorder / finding / body structure / etc.)
+
+### Results
+
+| Metric | Value | Random baseline |
+|---|---|---|
+| Precursor mean cos_sim | 0.7476 | 0.7627 ± 0.044 |
+| Cos lift over baseline | **−0.35σ** | 0 (by definition) |
+| Shared relation val frac | **1.3%** | — |
+| Same semantic tag frac | 21.3% | ~30–40% (varies by target tag) |
+
+**Precursors are not more similar to the target than a random concept.** The lift is slightly
+*negative* (−0.35σ), meaning the early-layer OMP concepts are marginally more diverse than
+average — not clustered around the target's domain.
+
+### Hub artifact
+
+The early-layer OMP activations are dominated by a small set of "hub" concepts that appear as
+precursors for many unrelated targets:
+
+| Precursor concept | Appears in N/110 targets |
+|---|---|
+| X-linked colobomatous microphthalmia, microcephaly | 33 (30%) |
+| Increased vascular markings of lung | 33 (30%) |
+| Normal acoustic reflex | 33 (30%) |
+| Loud first heart sound | 28 (25%) |
+| Congenital sideroblastic anaemia, B-cell immunodeficiency | 28 (25%) |
+
+568 unique concepts appear as precursors across 110 targets, but 115 of those appear in >5
+targets. A genuine clinical precursor would be target-specific — these are shared across
+completely unrelated clinical conditions.
+
+### Interpretation
+
+The early-layer OMP activations with the layer-26 W projection are **geometric basis vector
+artifacts**, not clinical precursors. The W matrix (fitted on layer-26 geometry) projects
+layers 20/22 into a different region of SNOMED space; OMP then finds the SNOMED concepts
+that best span that projected subspace — a small, fixed set of "hub" concepts that happen to
+be good OMP basis atoms regardless of the target's clinical domain.
+
+**This rules out the gradual crystallization hypothesis.** For the 110 concepts that emerge
+at layer 26, the early layers do not show domain-related concept activations that converge
+toward the target. Layer 26 emergence is a relatively sharp transition, not the endpoint of
+a gradual refinement.
+
+**Caveat**: CV-mode uses a single W_fold fitted on layer-26 data for all layers. A proper
+multi-layer CV would need layer-specific fold W matrices (one W_fold per layer per fold).
+The current setup is most informative for layer 26 and less reliable for early layers.
+
+**Outputs**: `results/cv/precursor_domain_analysis.json`, `results/cv/precursor_examples.json`
+
+---
+
 ## Summary of Bugs Fixed
 
 | Bug | Symptom | Fix |
