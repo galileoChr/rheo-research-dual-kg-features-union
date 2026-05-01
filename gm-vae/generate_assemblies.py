@@ -20,6 +20,59 @@ from gm_vae_utils import load_config, load_graph, log_json, write_json  # noqa: 
 from motif_matching import edge_key, find_motif_matches  # noqa: E402
 
 
+def motif_signature(motif: dict[str, Any]) -> tuple[Any, ...]:
+    nodes = {node["role"]: node["semantic_tag"] for node in motif["pattern"]["nodes"]}
+    edges = motif["pattern"]["edges"]
+    if len(nodes) == 2 and len(edges) == 1:
+        edge = edges[0]
+        return ("edge", nodes[edge["source"]], edge["type"], nodes[edge["target"]])
+    if len(nodes) == 3 and len(edges) == 2:
+        sources = [edge["source"] for edge in edges]
+        targets = [edge["target"] for edge in edges]
+        all_roles = set(nodes)
+        for role in all_roles:
+            outgoing = [edge for edge in edges if edge["source"] == role]
+            incoming = [edge for edge in edges if edge["target"] == role]
+            if len(outgoing) == 2 or len(incoming) == 2 or len(outgoing) + len(incoming) == 2:
+                arms = []
+                for edge in edges:
+                    if edge["source"] == role:
+                        arms.append(("out", edge["type"], nodes[edge["target"]]))
+                    elif edge["target"] == role:
+                        arms.append(("in", edge["type"], nodes[edge["source"]]))
+                    else:
+                        arms = []
+                        break
+                if len(arms) == 2:
+                    arm_1, arm_2 = sorted(arms)
+                    return ("star", nodes[role], *arm_1, *arm_2)
+        for middle in all_roles:
+            incoming = [edge for edge in edges if edge["target"] == middle]
+            outgoing = [edge for edge in edges if edge["source"] == middle]
+            if len(incoming) == 1 and len(outgoing) == 1:
+                left = incoming[0]["source"]
+                right = outgoing[0]["target"]
+                return (
+                    "path",
+                    nodes[left],
+                    incoming[0]["type"],
+                    nodes[middle],
+                    outgoing[0]["type"],
+                    nodes[right],
+                )
+    return ("unknown", motif["motif_id"])
+
+
+def build_vocabulary_index(vocabulary: list[dict[str, Any]]) -> dict[tuple[Any, ...], dict[str, Any]]:
+    indexed: dict[tuple[Any, ...], dict[str, Any]] = {}
+    for motif in sorted(
+        vocabulary,
+        key=lambda item: (-item.get("informativeness_score", 0.0), -item.get("frequency", 0), item["motif_id"]),
+    ):
+        indexed.setdefault(motif_signature(motif), motif)
+    return indexed
+
+
 def graph_edge_keys(graph: nx.DiGraph) -> set[tuple[str, str, str]]:
     return {
         edge_key(source, data.get("rel_type", "UNKNOWN"), target)
@@ -47,6 +100,102 @@ def match_best_motif(
     return None
 
 
+def direct_match_best(
+    subgraph: nx.DiGraph,
+    vocab_index: dict[tuple[Any, ...], dict[str, Any]],
+    uncovered_edges: set[tuple[str, str, str]],
+) -> tuple[dict[str, Any], dict[str, Any]] | None:
+    best: tuple[dict[str, Any], dict[str, Any]] | None = None
+
+    def consider(signature: tuple[Any, ...], nodes_placed: dict[str, str], edges: list[tuple[str, str, str]]) -> None:
+        nonlocal best
+        if best is not None:
+            return
+        motif = vocab_index.get(signature)
+        if not motif:
+            return
+        if not all(edge in uncovered_edges for edge in edges):
+            return
+        best = (
+            motif,
+            {
+                "nodes_placed": nodes_placed,
+                "edges_placed": [list(edge) for edge in edges],
+            },
+        )
+
+    for source, rel_type, target in list(uncovered_edges):
+        source_tag = subgraph.nodes[source].get("semantic_tag", "unknown")
+        target_tag = subgraph.nodes[target].get("semantic_tag", "unknown")
+        consider(
+            ("edge", source_tag, rel_type, target_tag),
+            {"A": source, "B": target},
+            [(source, rel_type, target)],
+        )
+        if best is not None:
+            return best
+
+        for next_node in subgraph.successors(target):
+            if next_node == source:
+                continue
+            rel_2 = subgraph.edges[target, next_node].get("rel_type", "UNKNOWN")
+            edge_2 = edge_key(target, rel_2, next_node)
+            if edge_2 not in uncovered_edges:
+                continue
+            consider(
+                (
+                    "path",
+                    source_tag,
+                    rel_type,
+                    target_tag,
+                    rel_2,
+                    subgraph.nodes[next_node].get("semantic_tag", "unknown"),
+                ),
+                {"A": source, "B": target, "C": next_node},
+                [(source, rel_type, target), edge_2],
+            )
+            if best is not None:
+                return best
+
+        center = target
+        center_tag = target_tag
+        arm_1 = ("in", rel_type, source_tag, source, (source, rel_type, target))
+        for pred in subgraph.predecessors(center):
+            if pred == source:
+                continue
+            rel_2 = subgraph.edges[pred, center].get("rel_type", "UNKNOWN")
+            edge_2 = edge_key(pred, rel_2, center)
+            if edge_2 not in uncovered_edges:
+                continue
+            arm_2 = ("in", rel_2, subgraph.nodes[pred].get("semantic_tag", "unknown"), pred, edge_2)
+            arms = sorted([arm_1, arm_2], key=lambda arm: arm[:3])
+            consider(
+                ("star", center_tag, *arms[0][:3], *arms[1][:3]),
+                {"A": center, "B": arms[0][3], "C": arms[1][3]},
+                [arms[0][4], arms[1][4]],
+            )
+            if best is not None:
+                return best
+
+        for succ in subgraph.successors(center):
+            if succ == source:
+                continue
+            rel_2 = subgraph.edges[center, succ].get("rel_type", "UNKNOWN")
+            edge_2 = edge_key(center, rel_2, succ)
+            if edge_2 not in uncovered_edges:
+                continue
+            arm_2 = ("out", rel_2, subgraph.nodes[succ].get("semantic_tag", "unknown"), succ, edge_2)
+            arms = sorted([arm_1, arm_2], key=lambda arm: arm[:3])
+            consider(
+                ("star", center_tag, *arms[0][:3], *arms[1][:3]),
+                {"A": center, "B": arms[0][3], "C": arms[1][3]},
+                [arms[0][4], arms[1][4]],
+            )
+            if best is not None:
+                return best
+    return None
+
+
 def decompose_ego_graph(
     graph: nx.DiGraph,
     center: str,
@@ -60,9 +209,12 @@ def decompose_ego_graph(
     uncovered = graph_edge_keys(subgraph)
     placed_nodes: set[str] = set()
     sequence = []
+    vocab_index = build_vocabulary_index(vocabulary)
 
     while uncovered:
-        best = match_best_motif(subgraph, vocabulary, uncovered)
+        best = direct_match_best(subgraph, vocab_index, uncovered)
+        if best is None and len(uncovered) < 10:
+            best = match_best_motif(subgraph, vocabulary, uncovered)
         if best is None:
             break
         motif, match = best

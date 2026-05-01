@@ -46,7 +46,10 @@ def tensorize_assemblies(
         for col, step in enumerate(assembly.get("sequence", [])[:max_sequence_length]):
             motif_ids[row, col] = motif_to_idx.get(step["motif_id"], motif_pad)
             anchor = step.get("anchor_sctid")
-            anchor_ids[row, col] = placed_order.index(anchor) if anchor in placed_order else anchor_pad
+            if anchor in placed_order and placed_order.index(anchor) < max_sequence_length:
+                anchor_ids[row, col] = placed_order.index(anchor)
+            else:
+                anchor_ids[row, col] = anchor_pad
             edge_type_ids[row, col] = edge_type_for_step(step, edge_to_idx)
             padding_mask[row, col] = False
             for sctid in step.get("nodes_placed", {}).values():

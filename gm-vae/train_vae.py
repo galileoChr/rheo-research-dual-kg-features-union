@@ -17,6 +17,8 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .pip_install("torch==2.3.1", "numpy==1.26.4", "pyyaml")
     .add_local_file(Path(__file__).with_name("gm_vae.py"), remote_path="/root/gm_vae.py")
+    .add_local_file(Path(__file__).with_name("prepare_vae_data.py"), remote_path="/root/prepare_vae_data.py")
+    .add_local_file(Path(__file__).with_name("gm_vae_utils.py"), remote_path="/root/gm_vae_utils.py")
 )
 
 
@@ -43,8 +45,6 @@ def train(config_json: str = "{}") -> str:
     data_dir = Path("/vol/data")
     train_path = data_dir / "train_tensors.pt"
     val_path = data_dir / "val_tensors.pt"
-    if not train_path.exists() or not val_path.exists():
-        raise FileNotFoundError("Expected /vol/data/train_tensors.pt and /vol/data/val_tensors.pt")
 
     import importlib.util
 
@@ -53,6 +53,36 @@ def train(config_json: str = "{}") -> str:
         raise RuntimeError("gm_vae.py must be mounted or copied into the Modal image")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+
+    prep_spec = importlib.util.spec_from_file_location("prepare_vae_data", "/root/prepare_vae_data.py")
+    if prep_spec is None or prep_spec.loader is None:
+        raise RuntimeError("prepare_vae_data.py must be mounted or copied into the Modal image")
+    prep_module = importlib.util.module_from_spec(prep_spec)
+    prep_spec.loader.exec_module(prep_module)
+
+    if not train_path.exists() or not val_path.exists():
+        vocab_path = data_dir / "motif_vocabulary.json"
+        assemblies_train_path = data_dir / "assemblies_train.json"
+        assemblies_val_path = data_dir / "assemblies_val.json"
+        if not vocab_path.exists() or not assemblies_train_path.exists() or not assemblies_val_path.exists():
+            raise FileNotFoundError(
+                "Expected tensors or JSON inputs under /vol/data: motif_vocabulary.json, "
+                "assemblies_train.json, assemblies_val.json"
+            )
+        vocabulary = json.loads(vocab_path.read_text())
+        motif_to_idx = {motif["motif_id"]: idx for idx, motif in enumerate(vocabulary)}
+        edge_types = sorted({edge["type"] for motif in vocabulary for edge in motif["pattern"]["edges"]})
+        edge_to_idx = {edge_type: idx for idx, edge_type in enumerate(edge_types)}
+        max_len = int(config.get("max_sequence_length", 30))
+        train_payload = prep_module.tensorize_assemblies(
+            json.loads(assemblies_train_path.read_text()), motif_to_idx, edge_to_idx, max_len
+        )
+        val_payload = prep_module.tensorize_assemblies(
+            json.loads(assemblies_val_path.read_text()), motif_to_idx, edge_to_idx, max_len
+        )
+        torch.save(train_payload, train_path)
+        torch.save(val_payload, val_path)
+        vol.commit()
 
     train_data = torch.load(train_path)
     val_data = torch.load(val_path)

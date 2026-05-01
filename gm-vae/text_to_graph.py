@@ -19,6 +19,29 @@ if str(SCRIPT_DIR) not in sys.path:
 from generate_assemblies import decompose_ego_graph  # noqa: E402
 from gm_vae_utils import load_config, load_graph, log_json, write_json  # noqa: E402
 
+STOPWORDS = {
+    "a",
+    "an",
+    "and",
+    "affecting",
+    "female",
+    "male",
+    "old",
+    "patient",
+    "the",
+    "with",
+    "year",
+}
+
+TAG_PRIORITY = {
+    "disorder": 5,
+    "finding": 4,
+    "body structure": 4,
+    "morphologic abnormality": 3,
+    "substance": 2,
+    "organism": 2,
+}
+
 
 def normalize_text(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
@@ -43,7 +66,12 @@ def extract_candidate_phrases(text: str) -> list[str]:
     phrases = set()
     for n in range(1, min(6, len(tokens)) + 1):
         for i in range(0, len(tokens) - n + 1):
-            phrases.add(" ".join(tokens[i:i + n]))
+            span = tokens[i:i + n]
+            if all(token in STOPWORDS for token in span):
+                continue
+            if span[0] in STOPWORDS or span[-1] in STOPWORDS:
+                continue
+            phrases.add(" ".join(span))
     return sorted(phrases, key=lambda phrase: (-len(phrase.split()), phrase))
 
 
@@ -59,6 +87,14 @@ def fuzzy_score(a: str, b: str) -> float:
     return SequenceMatcher(None, a, b).ratio()
 
 
+def match_sort_key(item: dict[str, str], score: float) -> tuple[float, int, int]:
+    return (
+        score,
+        TAG_PRIORITY.get(item.get("semantic_tag", "unknown"), 0),
+        -len(item.get("normalized", "").split()),
+    )
+
+
 def link_entities(
     text: str,
     term_index: list[dict[str, str]],
@@ -66,13 +102,44 @@ def link_entities(
     max_entities: int = 10,
 ) -> list[dict[str, Any]]:
     phrases = extract_candidate_phrases(text)
+    exact_by_norm: dict[str, list[dict[str, str]]] = {}
+    by_first_token: dict[str, list[dict[str, str]]] = {}
+    for item in term_index:
+        exact_by_norm.setdefault(item["normalized"], []).append(item)
+        first = item["normalized"].split(" ", 1)[0] if item["normalized"] else ""
+        if first:
+            by_first_token.setdefault(first, []).append(item)
     matches: dict[str, dict[str, Any]] = {}
     for phrase in phrases:
+        exact_items = exact_by_norm.get(phrase) or exact_by_norm.get(phrase.rstrip("s"))
+        if phrase in {"lung", "lungs"}:
+            exact_items = exact_by_norm.get("lung structure") or exact_items
+        if exact_items:
+            for best in exact_items[:3]:
+                prior = matches.get(best["sctid"])
+                if prior is None or prior["score"] < 1.0:
+                    matches[best["sctid"]] = {
+                            "sctid": best["sctid"],
+                            "term": best["term"],
+                            "semantic_tag": best["semantic_tag"],
+                            "matched_phrase": phrase,
+                            "score": 1.0,
+                        }
+            continue
+
         best = None
         best_score = 0.0
-        for item in term_index:
+        first = phrase.split(" ", 1)[0] if phrase else ""
+        candidate_pool = by_first_token.get(first, []) or by_first_token.get(first.rstrip("s"), [])
+        phrase_len = len(phrase.split())
+        candidates = [
+            item
+            for item in candidate_pool
+            if abs(len(item["normalized"].split()) - phrase_len) <= 3
+        ][:5000]
+        for item in candidates:
             score = fuzzy_score(phrase, item["normalized"])
-            if score > best_score:
+            if best is None or match_sort_key(item, score) > match_sort_key(best, best_score):
                 best = item
                 best_score = score
         if best and best_score >= threshold:
@@ -85,7 +152,10 @@ def link_entities(
                     "matched_phrase": phrase,
                     "score": best_score,
                 }
-    return sorted(matches.values(), key=lambda item: (-item["score"], item["term"]))[:max_entities]
+    return sorted(
+        matches.values(),
+        key=lambda item: (-item["score"], -TAG_PRIORITY.get(item["semantic_tag"], 0), item["term"]),
+    )[:max_entities]
 
 
 def shared_neighborhood_graph(graph: nx.DiGraph, sctids: list[str]) -> nx.DiGraph:

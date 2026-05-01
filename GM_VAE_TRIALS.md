@@ -131,18 +131,50 @@ Assembly smoke test:
 | Mean sequence length | 24.5 |
 | Mean coverage | 0.8205 |
 
+Modal training smoke test:
+
+| Metric | Value |
+|---|---:|
+| Dataset | 100 assemblies |
+| Epochs | 5 |
+| Batch size | 16 |
+| Epoch 1 train loss | 8.9078 |
+| Epoch 5 train loss | 5.2744 |
+| Epoch 5 val loss | 5.2675 |
+| Epoch 5 motif accuracy | 0.4022 |
+| Epoch 5 anchor accuracy | 0.3956 |
+
+Text-to-graph real SNOMED smoke test:
+
+| Input | Entities | Partial graph |
+|---|---|---:|
+| `Patient with pneumonia affecting the lungs` | Pneumonia; Lung structure | 930 nodes / 2,294 edges |
+
 ### What broke
-No hard failure in the scaffold smoke tests. The torch-dependent motif encoder test is
-skipped in the current local venv because PyTorch is not installed there yet.
+1. The first Modal run failed because `prepare_vae_data.py` imported `gm_vae_utils.py`,
+   but the training image only mounted the model and prep files. Fixed by mounting
+   `gm_vae_utils.py`.
+2. The second Modal run hit a CUDA embedding index assert because anchor indices could
+   exceed the configured sequence window when an assembly placed many unique nodes. Fixed
+   by mapping out-of-window anchors to the anchor pad index.
+3. The first real-graph text-to-graph run was too slow because fuzzy matching scanned all
+   SNOMED terms for every phrase. Fixed by adding exact normalized lookup, first-token
+   candidate buckets, stopword filtering, and a lung/lungs canonical mapping.
+4. The torch-dependent motif encoder and tensor-prep tests are skipped in the current
+   local venv because PyTorch is not installed there yet. Modal training verifies the
+   torch path remotely.
 
 ### What we learned
-The Phase 1 data path is wired end to end for CPU smoke tests: raw motifs can be curated
+The Phase 1 path is wired through Modal for a small training run: raw motifs can be curated
 into a target-size vocabulary, ego graphs can be decomposed into motif attachment sequences,
-and evaluation placeholders can consume the assembly split. The 10-assembly run is not a
-scientific result; it is only a wiring check.
+assemblies can be tensorized remotely, and the GM-VAE training loop decreases loss on a
+smoke dataset. The 100-assembly / 5-epoch run is not a scientific result; it is only a
+training-system check before the full assembly generation and full training run.
 
 ### What changed
 Added motif vocabulary curation, shared motif matching, greedy assembly generation, tensor
 preparation for VAE training, manual R-GCN motif encoder, GM-VAE model definition, Modal
 training scaffold, text-to-graph module, evaluation scaffold, and tests for assembly
 generation, motif encoding, and text-to-graph.
+Downloaded the Modal `best_model.pt` checkpoint from the smoke run into `gm-vae/models/`
+for local evaluation scaffolding.
