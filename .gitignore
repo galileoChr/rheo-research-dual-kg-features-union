@@ -35,3 +35,9 @@ oc-lrt/snomed_5k_strings.json
 
 # Intermediate/outdated results — final summaries committed manually
 oc-lrt/results/results_5k_iso_mlp_summary.json
+
+# GM-VAE: generated graph/motif artifacts
+gm-vae/data/*
+!gm-vae/data/.gitkeep
+gm-vae/figures/*
+!gm-vae/figures/.gitkeep

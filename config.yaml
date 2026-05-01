@@ -1,0 +1,24 @@
+data:
+  rf2_dir: SNOMED-CT/SnomedCT_InternationalRF2_PRODUCTION_20260401T120000Z/Snapshot/
+  source: snomed_ct
+  graph_path: gm-vae/data/snomed_graph.gpickle
+  stats_path: gm-vae/data/snomed_graph_stats.json
+  motifs_path: gm-vae/data/motifs.json
+  motif_summary_path: gm-vae/data/motif_summary.json
+  motif_validation_path: gm-vae/data/motif_validation.txt
+  motif_significance_path: gm-vae/data/motif_significance.json
+
+motif_extraction:
+  min_support: 50
+  max_motif_size: 3
+  method: enumeration
+  max_examples_per_motif: 5
+
+validation:
+  n_random_graphs: 100
+  significance_threshold: 3.0
+  random_seed: 13
+  top_k: 50
+
+figures:
+  frequency_vs_complexity: gm-vae/figures/motif_frequency_vs_complexity.png
