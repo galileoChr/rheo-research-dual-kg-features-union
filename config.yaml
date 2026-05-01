@@ -7,6 +7,14 @@ data:
   motif_summary_path: gm-vae/data/motif_summary.json
   motif_validation_path: gm-vae/data/motif_validation.txt
   motif_significance_path: gm-vae/data/motif_significance.json
+  motif_vocabulary_path: gm-vae/data/motif_vocabulary.json
+  vocab_stats_path: gm-vae/data/vocab_stats.json
+  assemblies_path: gm-vae/data/assemblies.json
+  assembly_stats_path: gm-vae/data/assembly_stats.json
+  assemblies_train_path: gm-vae/data/assemblies_train.json
+  assemblies_val_path: gm-vae/data/assemblies_val.json
+  assemblies_test_path: gm-vae/data/assemblies_test.json
+  evaluation_results_path: gm-vae/results/evaluation_results.json
 
 motif_extraction:
   min_support: 50
@@ -22,3 +30,43 @@ validation:
 
 figures:
   frequency_vs_complexity: gm-vae/figures/motif_frequency_vs_complexity.png
+  latent_space_umap: gm-vae/figures/latent_space_umap.png
+
+curation:
+  hub_degree_threshold: 1000
+  target_min_motifs: 500
+  target_max_motifs: 1500
+  keep_pure_isa: 20
+  max_examples_per_motif: 10
+
+assembly:
+  min_center_degree: 3
+  ego_radius: 2
+  max_ego_nodes: 60
+  max_assemblies: 50000
+  min_coverage: 0.0
+  random_seed: 42
+
+training:
+  epochs: 200
+  batch_size: 64
+  learning_rate: 3.0e-4
+  optimizer: Adam
+  beta_start: 0.0
+  beta_end: 1.0
+  beta_warmup_epochs: 50
+  latent_dim: 128
+  max_sequence_length: 30
+
+model:
+  semantic_embed_dim: 128
+  motif_embed_dim: 256
+  anchor_embed_dim: 128
+  edge_type_embed_dim: 64
+  transformer_layers: 4
+  transformer_heads: 8
+  feedforward_dim: 1024
+  dropout: 0.1
+  rgcn_layers: 3
+  rgcn_hidden_dim: 256
+  rgcn_bases: 30

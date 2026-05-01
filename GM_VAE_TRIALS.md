@@ -100,3 +100,49 @@ Kept the source-agnostic loader/builder architecture, switched motif enumeration
 exact counting, generated full graph/motif outputs locally, and added a validation report
 plus plot generation. The full 100-random-graph significance run remains to be done; Modal
 is the right place for that compute.
+
+---
+
+## Trial 2 — Phase 1 Scaffold + Curation Smoke Run
+**Date**: 2026-05-01  
+**Script**: `gm-vae/curate_motifs.py`, `gm-vae/generate_assemblies.py`,
+`gm-vae/prepare_vae_data.py`, `gm-vae/evaluate.py`  
+**Data**: Phase 0 SNOMED graph and motif outputs  
+**Config**: `hub_degree_threshold=1000`, `target_max_motifs=1500`, `keep_pure_isa=20`,
+`max_assemblies=10` for assembly smoke test only  
+
+### Raw numbers
+Motif curation:
+
+| Metric | Value |
+|---|---:|
+| Raw motifs | 3,171 |
+| After hierarchy filter | 2,911 |
+| After hub filter | 2,122 |
+| Final vocabulary size | 1,500 |
+| Edge types represented | 92 |
+
+Assembly smoke test:
+
+| Metric | Value |
+|---|---:|
+| Assemblies | 10 |
+| Train / val / test | 7 / 1 / 2 |
+| Mean sequence length | 24.5 |
+| Mean coverage | 0.8205 |
+
+### What broke
+No hard failure in the scaffold smoke tests. The torch-dependent motif encoder test is
+skipped in the current local venv because PyTorch is not installed there yet.
+
+### What we learned
+The Phase 1 data path is wired end to end for CPU smoke tests: raw motifs can be curated
+into a target-size vocabulary, ego graphs can be decomposed into motif attachment sequences,
+and evaluation placeholders can consume the assembly split. The 10-assembly run is not a
+scientific result; it is only a wiring check.
+
+### What changed
+Added motif vocabulary curation, shared motif matching, greedy assembly generation, tensor
+preparation for VAE training, manual R-GCN motif encoder, GM-VAE model definition, Modal
+training scaffold, text-to-graph module, evaluation scaffold, and tests for assembly
+generation, motif encoding, and text-to-graph.

@@ -3,3 +3,6 @@ networkx
 PyYAML
 matplotlib
 pytest
+torch
+modal
+rapidfuzz

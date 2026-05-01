@@ -41,3 +41,7 @@ gm-vae/data/*
 !gm-vae/data/.gitkeep
 gm-vae/figures/*
 !gm-vae/figures/.gitkeep
+gm-vae/models/*
+!gm-vae/models/.gitkeep
+gm-vae/results/*
+!gm-vae/results/.gitkeep
