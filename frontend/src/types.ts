@@ -1,67 +1,91 @@
-export interface SAEFeature {
-  feature_id: string;
-  model?: string;
-  layer: number;
-  index: number;
-  label: string;
-  label_source?: string;
-  activation: number;
-  position?: number | null;
-  top_examples?: string[];
-  neuronpedia_source_id?: string;
+// ── GM-VAE Document Graph types ───────────────────────────────────────────────
+
+export interface LinkedTriple {
+  subject: string;
+  subject_type: string;
+  subject_sctid: string | null;
+  subject_snomed_term: string | null;
+  subject_match_score: number;
+  predicate: string;
+  object: string;
+  object_type: string;
+  object_sctid: string | null;
+  object_snomed_term: string | null;
+  object_match_score: number;
+  evidence: string;
+  passage_id: string;
+  section: string;
 }
 
-export interface Alignment {
-  feature_id: string;
-  kg_node_id: string | null;
-  similarity: number;
-  aligned: boolean;
-}
-
-export interface KGNode {
-  id: string;
-  label: string;
-  type: string;
-  ontology_code?: string | null;
-  description: string;
-}
-
-export interface KGEdge {
+export interface ChainEdge {
   source: string;
+  source_term: string;
+  source_tag: string;
+  rel_type: string;
   target: string;
-  relation: string;
+  target_term: string;
+  target_tag: string;
+  evidence: string;
+  passage_id: string;
+  source_db: string;
 }
 
-export interface Segment {
-  id: number;
-  text: string;
-  label: string;
-  anchor_tokens: string[];
-  features: SAEFeature[];
-  alignments: Alignment[];
-  grounding_score: number;
-  grounding_entropy: number;
-  kg_path: string[];
-  interpretation: string;
+export interface MatchedMotif {
+  motif_id: string;
+  edge_indices: number[];
+  size: number;
 }
 
-export interface PipelineResult {
-  prompt: string;
-  response_text: string;
-  segments: Segment[];
-  aggregate_grounding: number;
-  model_used?: string;
-  kg_nodes?: KGNode[];
-  kg_edges?: KGEdge[];
+export interface ReasoningChain {
+  chain: string[];
+  node_ids: string[];
+  edges: ChainEdge[];
+  matched_motifs: MatchedMotif[];
+  unmatched_edges: Array<{ edge_index: number; pattern: string }>;
+  motif_coverage: number;
+  chain_length: number;
+  provenance_completeness: number;
 }
 
-export type GenerateResult = {
-  prompt: string;
-  response_text: string;
-  model_used: string;
-  traced_tokens: Array<{
-    token: string | null;
-    position: number | null;
-    features: SAEFeature[];
-  }>;
-};
+export interface ExtractionStats {
+  total_passages: number;
+  total_entities: number;
+  total_triples: number;
+  triples_per_passage_mean: number;
+  predicate_distribution: Record<string, number>;
+  entity_type_distribution: Record<string, number>;
+}
+
+export interface LinkingStats {
+  link_rate: number;
+  linked_to_snomed: number;
+  mean_match_score: number;
+  total_entities: number;
+  total_linked_triples: number;
+  triples_with_both_linked: number;
+  unlinked_entities: string[];
+}
+
+export interface ChainStats {
+  total_chains: number;
+  mean_motif_coverage: number;
+  fully_covered_chains: number;
+  chains_above_0_7_coverage?: number;
+  mean_chain_length: number;
+  unique_motifs_used: number;
+  unmatched_edge_types: Record<string, number>;
+}
+
+export interface DocGraphStats {
+  doc_graph: { nodes: number; edges: number; document_edges: number; weakly_connected_components: number };
+  merged_graph: { nodes: number; edges: number; document_edges: number; snomed_edges: number; weakly_connected_components: number };
+}
+
+export interface PipelineData {
+  triples: LinkedTriple[];
+  chains: ReasoningChain[];
+  extraction: ExtractionStats;
+  linking: LinkingStats;
+  chainStats: ChainStats;
+  docGraph: DocGraphStats;
+}

@@ -1,0 +1,22 @@
+{
+  "doc_graph": {
+    "document_edges": 58,
+    "edges": 58,
+    "isolated_node_terms": [],
+    "isolated_nodes": 0,
+    "label": "document-only",
+    "nodes": 75,
+    "snomed_edges": 0,
+    "weakly_connected_components": 19
+  },
+  "merged_graph": {
+    "document_edges": 58,
+    "edges": 63,
+    "isolated_node_terms": [],
+    "isolated_nodes": 0,
+    "label": "document+snomed",
+    "nodes": 75,
+    "snomed_edges": 5,
+    "weakly_connected_components": 15
+  }
+}

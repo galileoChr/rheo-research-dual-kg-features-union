@@ -1,0 +1,302 @@
+[
+  {
+    "chain": [
+      "patient immunocompromised",
+      "pneumonia"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "implicated in immunocompromised patients",
+        "passage_id": "p002",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "370388006",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "patient immunocompromised",
+        "target": "233604007",
+        "target_tag": "disorder",
+        "target_term": "pneumonia"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "370388006",
+      "233604007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "decreased breath sounds",
+      "auscultation"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "FINDING_METHOD",
+        "source": "58840004",
+        "source_db": "snomed_ct",
+        "source_tag": "finding",
+        "source_term": "decreased breath sounds",
+        "target": "37931006",
+        "target_tag": "procedure",
+        "target_term": "auscultation"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          0
+        ],
+        "motif_id": "m941",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 1.0,
+    "node_ids": [
+      "58840004",
+      "37931006"
+    ],
+    "provenance_completeness": 0.0,
+    "unmatched_edges": []
+  },
+  {
+    "chain": [
+      "bronchial breathing",
+      "auscultation"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "FINDING_METHOD",
+        "source": "79451004",
+        "source_db": "snomed_ct",
+        "source_tag": "finding",
+        "source_term": "bronchial breathing",
+        "target": "37931006",
+        "target_tag": "procedure",
+        "target_term": "auscultation"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          0
+        ],
+        "motif_id": "m941",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 1.0,
+    "node_ids": [
+      "79451004",
+      "37931006"
+    ],
+    "provenance_completeness": 0.0,
+    "unmatched_edges": []
+  },
+  {
+    "chain": [
+      "radiologic infiltrate",
+      "opacity of bilateral lungs on plain chest x-ray"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "new radiological infiltrates on chest X-ray",
+        "passage_id": "p005",
+        "rel_type": "FINDING_SITE",
+        "source": "128309002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "radiologic infiltrate",
+        "target": "717978008",
+        "target_tag": "procedure",
+        "target_term": "opacity of bilateral lungs on plain chest x-ray"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "128309002",
+      "717978008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --FINDING_SITE--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "sponge - clinical",
+      "antibiotic therapy"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "de-escalated based on clinical response",
+        "passage_id": "p007",
+        "rel_type": "INDICATES",
+        "source": "257264006",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "sponge - clinical",
+        "target": "281789004",
+        "target_tag": "procedure",
+        "target_term": "antibiotic therapy"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "257264006",
+      "281789004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "microbiology report",
+      "antibiotic therapy"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "de-escalated based on clinical response and microbiology results",
+        "passage_id": "p007",
+        "rel_type": "INDICATES",
+        "source": "4341000179107",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "microbiology report",
+        "target": "281789004",
+        "target_tag": "procedure",
+        "target_term": "antibiotic therapy"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "4341000179107",
+      "281789004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "acute hypercapnic respiratory failure",
+      "hypercapnic respiratory failure"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "at risk of hypercapnic respiratory failure",
+        "passage_id": "p008",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "709110009",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "acute hypercapnic respiratory failure",
+        "target": "709109004",
+        "target_tag": "disorder",
+        "target_term": "hypercapnic respiratory failure"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "709110009",
+      "709109004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "acute hypercapnic respiratory failure",
+      "hypercapnic respiratory failure",
+      "respiratory failure"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "at risk of hypercapnic respiratory failure",
+        "passage_id": "p008",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "709110009",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "acute hypercapnic respiratory failure",
+        "target": "709109004",
+        "target_tag": "disorder",
+        "target_term": "hypercapnic respiratory failure"
+      },
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "IS_A",
+        "source": "709109004",
+        "source_db": "snomed_ct",
+        "source_tag": "disorder",
+        "source_term": "hypercapnic respiratory failure",
+        "target": "409622000",
+        "target_tag": "disorder",
+        "target_term": "respiratory failure"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          1
+        ],
+        "motif_id": "m097",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 0.5,
+    "node_ids": [
+      "709110009",
+      "709109004",
+      "409622000"
+    ],
+    "provenance_completeness": 0.5,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  }
+]

@@ -1,29 +1,37 @@
-import BoltIcon from "@mui/icons-material/Bolt";
-import HistoryIcon from "@mui/icons-material/History";
-import { Badge, Box, Chip, Container, Divider, Tab, Tabs, Typography, useMediaQuery, useTheme } from "@mui/material";
-import { useState } from "react";
-import { generate, ground } from "./api";
-import { useAnalysisHistory } from "./hooks/useAnalysisHistory";
-import type { GenerateResult, PipelineResult } from "./types";
-import CircuitTracingGraph from "./components/CircuitTracingGraph";
-import HistoryPanel from "./components/HistoryPanel";
+import AccountTreeIcon from "@mui/icons-material/AccountTree";
+import VerifiedIcon from "@mui/icons-material/Verified";
+import TableChartIcon from "@mui/icons-material/TableChart";
+import BarChartIcon from "@mui/icons-material/BarChart";
+import ScatterPlotIcon from "@mui/icons-material/ScatterPlot";
+import {
+  Box,
+  CircularProgress,
+  Container,
+  Divider,
+  Tab,
+  Tabs,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from "@mui/material";
+import { useEffect, useState } from "react";
+import type { PipelineData } from "./types";
 import ThemeSwitcher from "./components/ThemeSwitcher";
-import { LoadingState } from "./components/LoadingState";
-import { MethodologyPanel } from "./components/MethodologyPanel";
-import { PromptInput } from "./components/PromptInput";
-import { RawJsonPanel } from "./components/RawJsonPanel";
-import { ResponseView } from "./components/ResponseView";
-import { SpectrumMeter } from "./components/SpectrumMeter";
+import { StatCard } from "./components/StatCard";
+import { ChainFlow } from "./components/ChainFlow";
+import { TripleTable } from "./components/TripleTable";
+import { ConstraintPanel } from "./components/ConstraintPanel";
+import { PredicateChart } from "./components/PredicateChart";
+import { lazy, Suspense } from "react";
+const KnowledgeGraph3D = lazy(() =>
+  import("./components/KnowledgeGraph3D").then((m) => ({ default: m.KnowledgeGraph3D }))
+);
 
-const DEFAULT_PROMPT =
-  "A 67-year-old male presents with fever, hypotension, tachycardia, and elevated lactate. " +
-  "Blood cultures are pending. What is the likely diagnosis and recommended management?";
-
-type TabId = "analyze" | "history";
+type TabId = "chains" | "triples" | "constraints" | "coverage" | "graph3d";
 
 function SectionHeader({ label, description }: { label: string; description?: string }) {
   return (
-    <Box sx={{ mb: 2 }}>
+    <Box sx={{ mb: 2.5 }}>
       <Typography
         variant="overline"
         sx={{ fontSize: 10.5, letterSpacing: "0.1em", fontWeight: 700, color: "text.secondary", lineHeight: 1 }}
@@ -39,64 +47,33 @@ function SectionHeader({ label, description }: { label: string; description?: st
   );
 }
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<TabId>("analyze");
-  const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
-  const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState(0);
-  const [result, setResult] = useState<PipelineResult | null>(null);
-  const [generateResult, setGenerateResult] = useState<GenerateResult | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [fromCache, setFromCache] = useState(false);
+async function loadPipelineData(): Promise<PipelineData> {
+  const base = "/gm-vae";
+  const [triples, chains, extraction, linking, chainStats, docGraph] = await Promise.all([
+    fetch(`${base}/linked_triples.json`).then((r) => r.json()),
+    fetch(`${base}/reasoning_chains.json`).then((r) => r.json()),
+    fetch(`${base}/extraction_stats.json`).then((r) => r.json()),
+    fetch(`${base}/linking_stats.json`).then((r) => r.json()),
+    fetch(`${base}/chain_stats.json`).then((r) => r.json()),
+    fetch(`${base}/doc_graph_stats.json`).then((r) => r.json()),
+  ]);
+  return { triples, chains, extraction, linking, chainStats, docGraph };
+}
 
-  const { history, addEntry, removeEntry, clearAll, findCached } = useAnalysisHistory();
+export default function App() {
+  const [data, setData] = useState<PipelineData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<TabId>("chains");
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
-  const onAnalyze = async () => {
-    setError(null);
-    setFromCache(false);
-
-    // Cache hit — skip the pipeline entirely
-    const cached = findCached(prompt);
-    if (cached) {
-      setGenerateResult(cached.generateResult);
-      setResult(cached.pipelineResult);
-      setFromCache(true);
-      return;
-    }
-
-    setLoading(true);
-    setResult(null);
-    setGenerateResult(null);
-    try {
-      setStep(0);
-      const gen = await generate(prompt);
-      setGenerateResult(gen);
-      setStep(2);
-      const res = await ground(gen);
-      setStep(3);
-      setResult(res);
-      addEntry(prompt, gen, res);
-    } catch (err) {
-      setError((err as Error).message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const loadFromHistory = (entry: typeof history[number]) => {
-    setPrompt(entry.prompt);
-    setGenerateResult(entry.generateResult);
-    setResult(entry.pipelineResult);
-    setFromCache(true);
-    setError(null);
-    setActiveTab("analyze");
-  };
+  useEffect(() => {
+    loadPipelineData().then(setData).catch((e) => setError(e.message));
+  }, []);
 
   return (
     <Box sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
-      {/* ── Page header ───────────────────────────────────────────── */}
+      {/* ── Header ──────────────────────────────────────────────────── */}
       <Box
         sx={{
           borderBottom: `1px solid ${theme.rheo.border}`,
@@ -104,7 +81,6 @@ export default function App() {
           px: { xs: 2, sm: 3, md: 5 },
         }}
       >
-        {/* Top row: brand + theme switcher */}
         <Box
           sx={{
             display: "flex",
@@ -124,14 +100,13 @@ export default function App() {
             </Typography>
             {!isMobile && (
               <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: "0.04em" }}>
-                Mechanistic interpretability · SAE circuit tracing · KG grounding
+                GM-VAE · Document Knowledge Graph · Constrained Reasoning Chains
               </Typography>
             )}
           </Box>
           <ThemeSwitcher />
         </Box>
 
-        {/* Bottom row: navigation tabs */}
         <Tabs
           value={activeTab}
           onChange={(_, v: TabId) => setActiveTab(v)}
@@ -139,7 +114,7 @@ export default function App() {
             minHeight: 0,
             "& .MuiTab-root": {
               minHeight: { xs: 44, sm: 52 },
-              fontSize: { xs: 12, sm: 13 },
+              fontSize: { xs: 11, sm: 13 },
               fontWeight: 500,
               textTransform: "none",
               letterSpacing: 0,
@@ -148,152 +123,227 @@ export default function App() {
           }}
         >
           <Tab
-            value="analyze"
-            label={isMobile ? "Analyze" : "Analyze"}
-            icon={<BoltIcon sx={{ fontSize: 15 }} />}
+            value="chains"
+            label="Reasoning Chains"
+            icon={<AccountTreeIcon sx={{ fontSize: 15 }} />}
             iconPosition="start"
           />
           <Tab
-            value="history"
-            label={
-              <Badge
-                badgeContent={history.length}
-                max={20}
-                color="default"
-                sx={{
-                  "& .MuiBadge-badge": {
-                    fontSize: 10,
-                    height: 16,
-                    minWidth: 16,
-                    bgcolor: theme.rheo.neutral.light,
-                    color: "text.secondary",
-                  },
-                }}
-              >
-                History
-              </Badge>
-            }
-            icon={<HistoryIcon sx={{ fontSize: 15 }} />}
+            value="triples"
+            label="Triples"
+            icon={<TableChartIcon sx={{ fontSize: 15 }} />}
+            iconPosition="start"
+          />
+          <Tab
+            value="constraints"
+            label="Constraints"
+            icon={<VerifiedIcon sx={{ fontSize: 15 }} />}
+            iconPosition="start"
+          />
+          <Tab
+            value="coverage"
+            label="Coverage Gap"
+            icon={<BarChartIcon sx={{ fontSize: 15 }} />}
+            iconPosition="start"
+          />
+          <Tab
+            value="graph3d"
+            label="3D Graph"
+            icon={<ScatterPlotIcon sx={{ fontSize: 15 }} />}
             iconPosition="start"
           />
         </Tabs>
       </Box>
 
-      {/* ── Tab content ───────────────────────────────────────────── */}
+      {/* ── Content ─────────────────────────────────────────────────── */}
       <Container maxWidth="xl" sx={{ py: 4, px: { xs: 2, md: 4 } }}>
-
-        {/* ── HISTORY TAB ──────────────────────────────────────── */}
-        {activeTab === "history" && (
-          <Box>
-            <Box sx={{ mb: 3 }}>
-              <Typography variant="overline" sx={{ fontSize: 10.5, letterSpacing: "0.1em", fontWeight: 700, color: "text.secondary" }}>
-                Analysis History
-              </Typography>
-              <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.25 }}>
-                Click any entry to restore it — results load instantly from cache, no re-analysis needed
-              </Typography>
-            </Box>
-            <HistoryPanel
-              history={history}
-              onLoad={loadFromHistory}
-              onDelete={removeEntry}
-              onClearAll={clearAll}
-            />
+        {!data && !error && (
+          <Box sx={{ display: "flex", justifyContent: "center", pt: 8 }}>
+            <CircularProgress size={32} />
           </Box>
         )}
 
-        {/* ── ANALYZE TAB ──────────────────────────────────────── */}
-        {activeTab === "analyze" && (
-          <>
-            {/* Prompt */}
-            <Box sx={{ maxWidth: 860, mb: 4 }}>
-              <SectionHeader label="Prompt" description="Enter a clinical or research prompt to trace" />
-              <PromptInput prompt={prompt} onChange={setPrompt} onAnalyze={onAnalyze} loading={loading} />
-            </Box>
-
-            {loading && <LoadingState activeStep={step} />}
-
-            {error && (
-              <Box sx={{ mt: 2, p: 2, borderRadius: 2, border: `1px solid ${theme.rheo.ungrounded.main}40`, bgcolor: theme.rheo.ungrounded.light, maxWidth: 860 }}>
-                <Typography variant="body2" sx={{ color: theme.rheo.ungrounded.main }}>{error}</Typography>
-              </Box>
-            )}
-
-            {result && generateResult && (
-              <Box sx={{ display: "flex", flexDirection: "column", gap: 5 }}>
-
-                {/* ── Circuit Trace ────────────────────────────── */}
-                <Box>
-                  <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
-                    <SectionHeader
-                      label="Circuit Trace"
-                      description="SAE feature activations across transformer layers — from completion tokens to grounded output segments"
-                    />
-                    {fromCache && (
-                      <Chip
-                        label="Loaded from cache"
-                        size="small"
-                        sx={{
-                          fontSize: 10,
-                          height: 20,
-                          bgcolor: theme.rheo.features.light,
-                          color: theme.rheo.features.main,
-                          border: `1px solid ${theme.rheo.features.main}60`,
-                          mb: 2,
-                        }}
-                      />
-                    )}
-                  </Box>
-                  <CircuitTracingGraph generateResult={generateResult} pipelineResult={result} />
-                </Box>
-
-                <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
-
-                {/* ── Grounding Spectrum ───────────────────────── */}
-                <Box sx={{ maxWidth: 860 }}>
-                  <SectionHeader
-                    label="Grounding Spectrum"
-                    description="Per-segment grounding scores mapped to verified KG concepts"
-                  />
-                  <SpectrumMeter segments={result.segments} aggregate={result.aggregate_grounding} />
-                </Box>
-
-                <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
-
-                {/* ── Annotated Response ───────────────────────── */}
-                <Box sx={{ maxWidth: 860 }}>
-                  <SectionHeader
-                    label="Annotated Response"
-                    description="Model output segmented with grounding annotations and feature alignments"
-                  />
-                  <ResponseView result={result} />
-                </Box>
-
-                <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
-
-                {/* ── Methodology ──────────────────────────────── */}
-                <Box sx={{ maxWidth: 860 }}>
-                  <SectionHeader label="Methodology" />
-                  <MethodologyPanel />
-                </Box>
-
-                <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
-
-                {/* ── JSON Export ──────────────────────────────── */}
-                <Box sx={{ maxWidth: 860 }}>
-                  <SectionHeader
-                    label="JSON Export"
-                    description="Raw pipeline data — copy or download for offline analysis"
-                  />
-                  <RawJsonPanel title="/generate response" filename="rheo_generate.json" data={generateResult} />
-                  <RawJsonPanel title="/ground response" filename="rheo_ground.json" data={result} />
-                </Box>
-
-              </Box>
-            )}
-          </>
+        {error && (
+          <Box
+            sx={{
+              p: 2,
+              borderRadius: 2,
+              border: `1px solid ${theme.rheo.ungrounded.main}40`,
+              bgcolor: theme.rheo.ungrounded.light,
+            }}
+          >
+            <Typography variant="body2" color="error">
+              {error}
+            </Typography>
+          </Box>
         )}
 
+        {data && (
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 5 }}>
+
+            {/* ── Stats row ──────────────────────────────────────────── */}
+            <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              <StatCard
+                value={data.extraction.total_passages}
+                label="Source passages"
+                sub="Pneumonia clinical guideline"
+                accent={theme.rheo.features.main}
+              />
+              <StatCard
+                value={data.extraction.total_entities}
+                label="Entities extracted"
+                sub={`${(data.linking.link_rate * 100).toFixed(0)}% linked to SNOMED`}
+              />
+              <StatCard
+                value={data.extraction.total_triples}
+                label="Triples"
+                sub={`${data.extraction.triples_per_passage_mean} per passage`}
+              />
+              <StatCard
+                value={data.docGraph.merged_graph.nodes}
+                label="Graph nodes"
+                sub={`${data.docGraph.merged_graph.edges} edges · ${data.docGraph.merged_graph.weakly_connected_components} components`}
+              />
+              <StatCard
+                value={data.chainStats.total_chains}
+                label="Reasoning chains"
+                sub={`${(data.chainStats.mean_motif_coverage * 100).toFixed(0)}% mean motif coverage`}
+                accent={theme.rheo.grounded.main}
+              />
+            </Box>
+
+            <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
+
+            {/* ── CHAINS TAB ─────────────────────────────────────────── */}
+            {activeTab === "chains" && (
+              <Box>
+                <SectionHeader
+                  label="Reasoning Chains"
+                  description="Causal paths from findings to diagnoses/treatments, decomposed into SNOMED motif patterns. Each edge shows its source (document or SNOMED ontology) and whether it matches a known inference rule (green = motif-matched, red = unmatched gap)."
+                />
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                  {data.chains.map((chain, i) => (
+                    <ChainFlow key={i} chain={chain} index={i} />
+                  ))}
+                </Box>
+
+                {/* Legend */}
+                <Box sx={{ mt: 3, display: "flex", gap: 2.5, flexWrap: "wrap" }}>
+                  {[
+                    { color: "#e15759", label: "disorder" },
+                    { color: "#4e79a7", label: "finding" },
+                    { color: "#59a14f", label: "body_structure" },
+                    { color: "#f28e2b", label: "organism" },
+                    { color: "#17becf", label: "substance" },
+                    { color: "#9c755f", label: "procedure" },
+                    { color: "#edc948", label: "morphologic_abnormality" },
+                    { color: "#bab0ac", label: "qualifier_value" },
+                  ].map(({ color, label }) => (
+                    <Box key={label} sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
+                      <Box sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: color, opacity: 0.8 }} />
+                      <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>
+                        {label}
+                      </Typography>
+                    </Box>
+                  ))}
+                </Box>
+              </Box>
+            )}
+
+            {/* ── TRIPLES TAB ────────────────────────────────────────── */}
+            {activeTab === "triples" && (
+              <Box>
+                <SectionHeader
+                  label="Document Triples"
+                  description="All (subject, predicate, object) triples extracted from the clinical guideline via Gemini Flash. Colored dots show SNOMED link quality: green = high confidence (≥80), orange = borderline, grey = unlinked."
+                />
+                <TripleTable triples={data.triples} />
+              </Box>
+            )}
+
+            {/* ── CONSTRAINTS TAB ────────────────────────────────────── */}
+            {activeTab === "constraints" && (
+              <Box>
+                <SectionHeader
+                  label="Constraint Validation"
+                  description="Structural assumptions about the knowledge graph, evaluated against the real pipeline output. Each constraint is a falsifiable claim — a failure is a diagnostic signal, not a crash."
+                />
+                <ConstraintPanel triples={data.triples} chains={data.chains} />
+
+                <Box sx={{ mt: 4 }}>
+                  <SectionHeader
+                    label="What this means"
+                    description="These constraints are the type-system for the reasoning layer. When you connect an LLM to this graph, the LLM's token generation is validated against these rules at each forward pass — it can only follow derivation paths that the graph says are structurally sound. A violated constraint surfaces as a missing grounding path, not a silent hallucination."
+                  />
+                </Box>
+              </Box>
+            )}
+
+            {/* ── COVERAGE GAP TAB ───────────────────────────────────── */}
+            {activeTab === "coverage" && (
+              <Box>
+                <SectionHeader
+                  label="Predicate Coverage Gap"
+                  description="Predicates in our extraction vocabulary vs. predicates covered by at least one SNOMED motif. Green = we have inference rules for this predicate type. Orange = gap — adding DrugBank (TREATS), ICD-10 (INDICATES, DIAGNOSED_BY), or a clinical corpus closes it."
+                />
+                <PredicateChart predicateDist={data.extraction.predicate_distribution} />
+
+                <Box sx={{ mt: 4, p: 2.5, borderRadius: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
+                  <Typography variant="body2" fontWeight={600} gutterBottom>
+                    Why coverage matters
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                    Each predicate gap means there is no motif-grounded inference rule for that edge type. When the
+                    LLM tries to reason through a TREATS or INDICATES edge, the graph layer has no proof template to
+                    validate against — it either blocks the derivation or lets it pass without a grounded justification.
+                    Closing these gaps by adding knowledge sources (DrugBank, ICD, clinical literature) directly
+                    increases the fraction of LLM reasoning steps that can be formally verified.
+                  </Typography>
+                  <Box sx={{ mt: 2, display: "flex", gap: 2, flexWrap: "wrap" }}>
+                    {[
+                      { source: "DrugBank", closes: ["TREATS", "CONTRAINDICATES", "HAS_ACTIVE_INGREDIENT"] },
+                      { source: "ICD-10 / NLP", closes: ["INDICATES", "DIAGNOSED_BY"] },
+                      { source: "Clinical corpus", closes: ["RISK_FACTOR_FOR", "OCCURS_IN", "SEVERITY"] },
+                    ].map(({ source, closes }) => (
+                      <Box
+                        key={source}
+                        sx={{
+                          p: 1.5,
+                          borderRadius: 1.5,
+                          border: `1px solid ${theme.rheo.border}`,
+                          minWidth: 180,
+                        }}
+                      >
+                        <Typography variant="caption" fontWeight={700} display="block">
+                          {source}
+                        </Typography>
+                        {closes.map((p) => (
+                          <Typography key={p} variant="caption" sx={{ color: "#e8943a", fontFamily: "monospace", display: "block", fontSize: 10 }}>
+                            {p}
+                          </Typography>
+                        ))}
+                      </Box>
+                    ))}
+                  </Box>
+                </Box>
+              </Box>
+            )}
+
+            {/* ── 3D GRAPH TAB ───────────────────────────────────────── */}
+            {activeTab === "graph3d" && (
+              <Box>
+                <SectionHeader
+                  label="3D Knowledge Graph"
+                  description="Force-directed 3D layout of all extracted entities and relationships. Bright nodes and animated edges mark the 8 reasoning chains. Toggle to show only chain nodes to reduce clutter. Click any node to focus the camera on it."
+                />
+                <Suspense fallback={<Box sx={{ display: "flex", justifyContent: "center", pt: 6 }}><CircularProgress size={28} /></Box>}>
+                  <KnowledgeGraph3D triples={data.triples} chains={data.chains} />
+                </Suspense>
+              </Box>
+            )}
+
+          </Box>
+        )}
       </Container>
     </Box>
   );

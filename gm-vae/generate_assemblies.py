@@ -259,10 +259,14 @@ def generate_assemblies(
     max_assemblies: int = 50000,
     min_coverage: float = 0.0,
     seed: int = 42,
+    node_list: list | None = None,
 ) -> list[dict[str, Any]]:
     rng = random.Random(seed)
-    centers = [node for node in graph.nodes if graph.degree(node) >= min_center_degree]
-    rng.shuffle(centers)
+    if node_list is not None:
+        centers = list(node_list)
+    else:
+        centers = [node for node in graph.nodes if graph.degree(node) >= min_center_degree]
+        rng.shuffle(centers)
     assemblies = []
     ranked_vocab = sorted(
         vocabulary,

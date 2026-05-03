@@ -1,0 +1,13 @@
+{
+  "chains_above_0.7_coverage": 2,
+  "fully_covered_chains": 2,
+  "mean_chain_length": 1.12,
+  "mean_motif_coverage": 0.312,
+  "total_chains": 8,
+  "unique_motifs_used": 2,
+  "unmatched_edge_types": {
+    "finding --FINDING_SITE--> procedure": 1,
+    "finding --INDICATES--> procedure": 2,
+    "finding --RISK_FACTOR_FOR--> disorder": 3
+  }
+}

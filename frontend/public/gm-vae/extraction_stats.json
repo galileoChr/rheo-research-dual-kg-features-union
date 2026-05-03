@@ -1,0 +1,30 @@
+{
+  "entity_type_distribution": {
+    "body_structure": 4,
+    "disorder": 54,
+    "finding": 59,
+    "organism": 15,
+    "procedure": 34,
+    "qualifier_value": 19,
+    "substance": 12
+  },
+  "predicate_distribution": {
+    "CAUSATIVE_AGENT": 15,
+    "CONTRAINDICATES": 3,
+    "DIAGNOSED_BY": 9,
+    "FINDING_SITE": 3,
+    "HAS_ACTIVE_INGREDIENT": 2,
+    "HAS_CLINICAL_FINDING": 21,
+    "INDICATES": 32,
+    "IS_A": 9,
+    "METHOD": 9,
+    "OCCURS_IN": 13,
+    "RISK_FACTOR_FOR": 22,
+    "SEVERITY": 9,
+    "TREATS": 16
+  },
+  "total_entities": 197,
+  "total_passages": 10,
+  "total_triples": 163,
+  "triples_per_passage_mean": 16.3
+}
