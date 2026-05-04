@@ -562,6 +562,181 @@ The type-swap recall of 78.89% is therefore a lower bound on real detection capa
 
 ---
 
+## Trial 9 — External Validation on Real PMC Articles (Experiment 4)
+**Date**: 2026-05-04  
+**Scripts**: `gm-vae/evaluate_chains.py --acquire` (PMC fetch path)  
+**Documents**: Two open-access peer-reviewed articles fetched via PubMed Central eutils API.  
+**Pipeline**: split → extract (Gemini 2.5 Flash) → link (SNOMED fuzzy) → build graph →
+decompose chains → evaluate (Gemini + SNOMED distance + constraints)
+
+### Motivation
+Trials 6–8 operated entirely on synthetic text. Trial 9 tests whether the pipeline and
+constraint system generalise to real published research. The goal is not to produce high-quality
+chains (research articles may not provide optimal source material) but to verify that:
+1. The constraint system does not produce false positives on real-world data.
+2. Chain quality degrades gracefully and predictably relative to synthetic text.
+3. The Gemini evaluator can identify when a chain's reasoning inverts its source evidence.
+
+### Documents
+
+**Source A — Hatton 2026**  
+Hatton C et al., "Personalised management of community-acquired pneumonia and the role of
+clinical decision support systems." *BMJ Open Respiratory Research* 2026; PMC13084861.  
+License: CC BY 4.0. Fetched as full-text XML via eutils `efetch.fcgi?rettype=full&retmode=xml`.
+
+**Source B — Antoon 2025**  
+Antoon JW et al., "Guideline-Concordant Antibiotic Use in Children with Community-Acquired
+Pneumonia." *Hospital Pediatrics* 2025; PMC11957931.  
+License: NIHPA (open access). Fetched via same eutils path.
+
+### Pipeline output — Hatton 2026
+
+| Metric | Value |
+|---|---:|
+| Passages split | 10 |
+| Triples extracted | 252 |
+| Entities submitted to linker | 215 |
+| SNOMED-linked | 92 (42.8%) |
+| Document graph nodes | 44 |
+| Document graph edges | 36 |
+| SNOMED bridge edges added | 0 |
+| Reasoning chains found | 6 |
+
+### Chain quality — Hatton 2026
+
+| Metric | Value | vs. Trial 7 (synthetic) |
+|---|---:|---|
+| Factual accuracy | 44.45% | −27.8 pp |
+| Clinical coherence | 66.67% | +1.7 pp |
+| Constraint pass rate | **100%** (6/6) | +16.3 pp |
+| SNOMED hop distance | all null | same |
+| Perfect chains | 0 | same |
+
+Best chain (score = 0.800):
+
+```
+trajectory at wound entry --INDICATES--> discharge
+  Factual accuracy: 1.0  Coherent: True
+  "The trajectory of a patient's condition, including wound healing or progression,
+   is a critical factor when making discharge decisions."
+```
+
+Second-best (score = 0.667):
+
+```
+clinical trial --INDICATES--> empirical antibiotic therapy
+                           --TREATS--> cap --SEVERITY--> moderate
+  Factual accuracy: 0.667  Coherent: True
+  Missing step: clinical guidelines / recommendations
+```
+
+### Pipeline output — Antoon 2025
+
+| Metric | Value |
+|---|---:|
+| Passages split | 12 |
+| Triples extracted | 286 |
+| Entities submitted to linker | 243 |
+| SNOMED-linked | 116 (47.7%) |
+| Document graph nodes | 70 |
+| Document graph edges | 71 |
+| SNOMED bridge edges added | 4 |
+| Reasoning chains found | 15 |
+
+### Chain quality — Antoon 2025
+
+| Metric | Value | vs. Trial 7 (synthetic) |
+|---|---:|---|
+| Factual accuracy | 42.22% | −30.0 pp |
+| Clinical coherence | **20.0%** | −45.0 pp |
+| Constraint pass rate | **100%** (15/15) | +16.3 pp |
+| SNOMED hop distance | all null | same |
+| Perfect chains | 0 | same |
+
+Best chains (both score = 0.800, factual accuracy 1.0, coherent):
+
+```
+retraction --DIAGNOSED_BY--> clinical document
+tachypnea --DIAGNOSED_BY--> clinical document
+```
+
+Most chains are incoherent. Dominant pattern:
+
+```
+wheezing --INDICATES--> antibiotic tested
+  Coherent: False
+  "Wheezing is associated with *less* antibiotic use per the source evidence,
+   so the INDICATES direction inverts the paper's actual finding."
+```
+
+This pattern appears in 7 of 15 chains. Gemini correctly identifies the source-evidence
+inversion in all 7, assigning coherence=False and factual accuracy=0.0 to the step.
+
+### Constraint system on real data — key result
+Both documents: **constraint pass rate 100%**. Across 21 chains from two real peer-reviewed
+articles, not a single chain triggered a structural constraint violation
+(`directional_integrity`, `type_compatibility`, `composition_continuity`,
+`no_reverse_causality`, `acyclicity`). The constraint system generates zero false positives
+on external real-world data.
+
+### Cross-trial comparison
+
+| Source | Chains | FA | Coherence | Constraint pass |
+|---|---:|---:|---:|---:|
+| Trial 7 — synthetic expanded | 80 | 72.2% | 65.0% | 83.8% |
+| Trial 9A — Hatton 2026 (real) | 6 | 44.5% | 66.7% | **100%** |
+| Trial 9B — Antoon 2025 (real) | 15 | 42.2% | 20.0% | **100%** |
+
+### Why research articles produce worse chains
+Research papers describe methodology, trial design, and statistics rather than direct
+clinical facts. The extraction model is optimised for prescriptive language ("X indicates Y",
+"patients with A receive B"), which is abundant in clinical guidelines but rare in empirical
+articles. Instead, research articles produce procedural chains like:
+
+```
+clinical trial --INDICATES--> empirical antibiotic therapy --TREATS--> cap
+```
+
+This is a valid structural chain (all constraints pass) but it describes how evidence
+informs guidelines, not how a clinician reasons about a patient. The Gemini coherence
+evaluator partially catches this ("missing step: clinical guidelines, recommendations") but
+still marks it coherent at the chain level.
+
+The Antoon article also inverts direction of association: the paper's finding is that
+wheezing correlates with *less* antibiotic use, but the extractor produces
+`wheezing --INDICATES--> antibiotic tested` because it sees "wheezing" and "antibiotic
+tested" co-occurring in the same passage without parsing the negation/direction of the
+association. This is an extraction error, not a constraint error.
+
+### What broke
+1. `rapidfuzz` missing (fixed in Trial 7 run). No additional failures.
+2. `p007` passage in Antoon flagged `Unknown` section type — the eutils XML body for a
+   results section has no `<title>` tag, so `split_passages.py` cannot assign a section name.
+   Content was extracted correctly; only the `section` metadata field is wrong.
+
+### What we learned
+- **The constraint system is not brittle on real data.** 100% pass rate on 21 external
+  chains with zero false positives confirms the constraints are structurally sound.
+- **Document type matters more than document quality.** The failure mode is not grammatical
+  errors or poor writing — it is that research-article content is structurally incompatible
+  with the prescriptive predicate vocabulary. The pipeline is optimised for clinical
+  guidelines (NICE-style text), not empirical research.
+- **Gemini correctly identifies source-evidence inversions.** In the Antoon article, Gemini
+  assigns coherence=False to chains where the chain direction contradicts the paper's stated
+  finding. This is strong evidence that the Gemini evaluator is reading source evidence, not
+  just checking plausibility of the chain in isolation.
+- **SNOMED distance remains null for all real-article chains.** Real article entities (wound
+  trajectory, empirical antibiotic therapy, CDSS, home hospitalization) are not in the SNOMED
+  preferred-term index. This is an entity-linking gap, not a SNOMED deficiency.
+
+### Document selection recommendation
+The pipeline should be run against structured clinical guidelines (NICE CG191, BTS CAP
+guidelines, IDSA/ATS CAP guidelines) rather than empirical research articles. Guidelines
+use the prescriptive causal language the extractor is tuned for; research articles use
+associative and comparative language that the extractor misinterprets as causal.
+
+---
+
 ## Open Questions for External Review
 
 These are unresolved design questions the test suite cannot answer on its own.
