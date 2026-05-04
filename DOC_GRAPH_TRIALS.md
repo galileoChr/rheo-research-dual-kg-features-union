@@ -609,26 +609,27 @@ License: NIHPA (open access). Fetched via same eutils path.
 | Factual accuracy | 44.45% | −27.8 pp |
 | Clinical coherence | 66.67% | +1.7 pp |
 | Constraint pass rate | **100%** (6/6) | +16.3 pp |
+| Chains with missing steps | 5/6 (83%) | — |
 | SNOMED hop distance | all null | same |
 | Perfect chains | 0 | same |
 
-Best chain (score = 0.800):
+Quality score distribution (all 6 chains):
 
-```
-trajectory at wound entry --INDICATES--> discharge
-  Factual accuracy: 1.0  Coherent: True
-  "The trajectory of a patient's condition, including wound healing or progression,
-   is a critical factor when making discharge decisions."
-```
+| Chain path | Quality | FA | Coherent |
+|---|---:|---:|---|
+| trajectory at wound entry → discharge | **0.800** | 1.0 | True |
+| clinical trial → therapy → cap → moderate | 0.667 | 0.667 | True |
+| clinical trial → therapy → cap | 0.600 | 0.500 | True |
+| clinical trial → therapy | 0.400 | 0.000 | True |
+| clinical trial → therapy → cap → complication → discharge | 0.300 | 0.500 | False |
+| complication → discharge | 0.100 | 0.000 | False |
 
-Second-best (score = 0.667):
-
-```
-clinical trial --INDICATES--> empirical antibiotic therapy
-                           --TREATS--> cap --SEVERITY--> moderate
-  Factual accuracy: 0.667  Coherent: True
-  Missing step: clinical guidelines / recommendations
-```
+Systematic missing-step pattern: the `clinical trial --INDICATES--> empirical antibiotic therapy`
+step appears in 4 of 6 chains and fails factual accuracy in every case (FA=0.0 on that step).
+Gemini consistently identifies the missing intermediary: "clinical guidelines / recommendations."
+The paper's causal chain is `clinical trial → guidelines → empirical antibiotic therapy`, but the
+extractor collapses the two-hop path to one edge. This is a systematic extraction artefact, not
+a constraint failure.
 
 ### Pipeline output — Antoon 2025
 
@@ -650,27 +651,38 @@ clinical trial --INDICATES--> empirical antibiotic therapy
 | Factual accuracy | 42.22% | −30.0 pp |
 | Clinical coherence | **20.0%** | −45.0 pp |
 | Constraint pass rate | **100%** (15/15) | +16.3 pp |
+| Chains with missing steps | 3/15 (20%) | — |
 | SNOMED hop distance | all null | same |
 | Perfect chains | 0 | same |
 
-Best chains (both score = 0.800, factual accuracy 1.0, coherent):
+Quality score distribution (abbreviated, worst → best):
 
-```
-retraction --DIAGNOSED_BY--> clinical document
-tachypnea --DIAGNOSED_BY--> clinical document
-```
+| Chain path | Quality | FA | Coherent |
+|---|---:|---:|---|
+| wheezing → antibiotic tested → adverse reaction | 0.100 | 0.000 | False |
+| wheezing → antibiotic tested → home hosp. → study | 0.233 | 0.333 | False |
+| wheezing → antibiotic tested → bact. pneumonia → adverse reaction | 0.233 | 0.333 | False |
+| wheezing → antibiotic tested → bacterial pneumonia → pneumonia | 0.367 | 0.667 | False |
+| wheezing → antibiotic tested | **0.500** | **1.0** | False |
+| retraction → clinical document | **0.800** | 1.0 | True |
+| tachypnea → clinical document | **0.800** | 1.0 | True |
 
-Most chains are incoherent. Dominant pattern:
+**Key finding — FA vs. coherence measure different things.** The chain
+`wheezing --INDICATES--> antibiotic tested` has factual_accuracy=1.0 (both entities exist, and
+the two concepts co-occur in the study) but coherent=False ("the source evidence explicitly links
+wheezing with *less* antibiotic use, directly contradicting the proposed indication"). FA measures
+whether each step's entities and predicate are factually real; coherence measures whether the
+chain's causal direction is correct. The two metrics are orthogonal: you can have FA=1.0 and
+coherent=False when the extractor builds a structurally valid but directionally inverted chain.
 
-```
-wheezing --INDICATES--> antibiotic tested
-  Coherent: False
-  "Wheezing is associated with *less* antibiotic use per the source evidence,
-   so the INDICATES direction inverts the paper's actual finding."
-```
+This pattern (`wheezing --INDICATES--> antibiotic tested`) appears as the first step in 8 of 15
+chains (dominating the quality distribution). Gemini correctly identifies the source-evidence
+inversion in all 8 cases.
 
-This pattern appears in 7 of 15 chains. Gemini correctly identifies the source-evidence
-inversion in all 7, assigning coherence=False and factual accuracy=0.0 to the step.
+Entity-linking artifact: three chains pass through "history and physical examination, insurance" —
+a single entity that the extractor created by merging two co-occurring concepts from the same
+sentence into one node. This is an extraction-level error, not a constraint error. All three chains
+fail coherence because "insurance" is not a diagnostic method.
 
 ### Constraint system on real data — key result
 Both documents: **constraint pass rate 100%**. Across 21 chains from two real peer-reviewed
@@ -721,10 +733,13 @@ association. This is an extraction error, not a constraint error.
   errors or poor writing — it is that research-article content is structurally incompatible
   with the prescriptive predicate vocabulary. The pipeline is optimised for clinical
   guidelines (NICE-style text), not empirical research.
+- **FA and coherence are orthogonal metrics.** The wheezing→antibiotic chain (Antoon) has
+  FA=1.0 (entities and predicate are real) but coherent=False (direction inverts the evidence).
+  A chain can be factually grounded but causally wrong. Both metrics are needed; neither subsumes
+  the other.
 - **Gemini correctly identifies source-evidence inversions.** In the Antoon article, Gemini
-  assigns coherence=False to chains where the chain direction contradicts the paper's stated
-  finding. This is strong evidence that the Gemini evaluator is reading source evidence, not
-  just checking plausibility of the chain in isolation.
+  assigns coherence=False to all 8 chains where the direction contradicts the paper's stated
+  finding. The evaluator is reading source evidence, not checking isolated plausibility.
 - **SNOMED distance remains null for all real-article chains.** Real article entities (wound
   trajectory, empirical antibiotic therapy, CDSS, home hospitalization) are not in the SNOMED
   preferred-term index. This is an entity-linking gap, not a SNOMED deficiency.
