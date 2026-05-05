@@ -1,0 +1,380 @@
+[
+  {
+    "chain": [
+      "chest drain",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "A chest drain is a medical procedure, not a finding or condition that can be diagnosed, and clinical documentation is a record where procedures and findings are noted, not a diagnostic method itself.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "chest drain",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "A chest drain is a medical procedure, not a condition that can be 'diagnosed'. History and physical examination are used to diagnose underlying conditions requiring a chest drain, and insurance has no role in diagnosis.",
+      "factual_accuracy": [
+        false,
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "Tachypnea",
+        "chest indrawing",
+        "retractions",
+        "pneumothorax",
+        "pleural effusion"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "retraction",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "A clinical finding like retraction is formally identified and recorded in clinical documentation, making the document a means by which the finding is determined or 'diagnosed'.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "retraction",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "While retractions are identified during a physical examination, insurance is not a diagnostic procedure for a clinical finding.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "tachypnea",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "Tachypnea, a clinical finding, can be identified or confirmed for a patient's record by reviewing clinical documentation, especially in retrospective analyses or data extraction from records.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "tachypnea",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The first step, linking tachypnea to diagnosis by physical examination, is clinically sound and supported by evidence, but the subsequent step claiming a physical examination diagnoses insurance is clinically nonsensical.",
+      "factual_accuracy": [
+        true,
+        false
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "Wheezing is commonly associated with conditions like viral infections or asthma that do not typically warrant antibiotic use, and the source evidence explicitly links wheezing with less antibiotic use, directly contradicting the proposed indication.",
+      "factual_accuracy": [
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.5,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The first step incorrectly infers that wheezing indicates antibiotic testing, which directly contradicts the source evidence stating wheezing is associated with less antibiotic use, thus making the overall chain clinically incoherent.",
+      "factual_accuracy": [
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia",
+      "pneumonia"
+    ],
+    "chain_length": 3,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The initial step incorrectly asserts that wheezing indicates antibiotic testing, directly contradicting the evidence that wheezing is associated with less antibiotic use, which invalidates the clinical reasoning path.",
+      "factual_accuracy": [
+        false,
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 0.6667,
+      "missing_steps": [
+        "wheezing --IS_A_SYMPTOM_OF--> bacterial pneumonia"
+      ]
+    },
+    "motif_coverage": 0.333,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3667,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "pneumonia"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "Wheezing is often associated with conditions (like viral infections or asthma) where antibiotics are not indicated, meaning it typically does not directly indicate antibiotic testing or use for pneumonia.",
+      "factual_accuracy": [
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "home hospitalization",
+      "study"
+    ],
+    "chain_length": 3,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The initial step states that wheezing indicates antibiotic testing, which directly contradicts the source evidence indicating wheezing is associated with less antibiotic use, rendering the entire clinical reasoning path incoherent.",
+      "factual_accuracy": [
+        false,
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.3333,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.2333,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "home hospitalization"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The first step, `wheezing --INDICATES--> antibiotic tested`, directly contradicts the source evidence which states that wheezing was associated with *less* antibiotic use, making the entire reasoning path incoherent.",
+      "factual_accuracy": [
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia",
+      "adverse reaction caused by antineoplastic antibiotics"
+    ],
+    "chain_length": 3,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The chain is clinically incoherent because the first step contradicts the source evidence (wheezing was associated with less antibiotic use), and the final step introduces a highly specific and unsupported link between bacterial pneumonia and adverse reactions from antineoplastic antibiotics.",
+      "factual_accuracy": [
+        false,
+        true,
+        false
+      ],
+      "factual_accuracy_rate": 0.3333,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.2333,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "adverse reaction caused by antineoplastic antibiotics"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The chain incorrectly implies that wheezing indicates antibiotic testing, and then makes an unsupported and clinically unrelated jump from general antibiotic testing to adverse reactions caused by antineoplastic antibiotics, using an inappropriate relationship type.",
+      "factual_accuracy": [
+        false,
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "wheezing",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "A clinical finding like wheezing can be identified or confirmed by reviewing information recorded in a patient's clinical documentation.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "review of clinical documentation"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.4,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

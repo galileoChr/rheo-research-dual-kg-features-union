@@ -1,0 +1,696 @@
+[
+  {
+    "chain": [
+      "chest drain",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Chest indrawing or retractions, tachypnea, and wheezing were determined by review of ED clinical documentation.",
+        "passage_id": "p005",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "258643002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "chest drain",
+        "target": "423876004",
+        "target_tag": "procedure",
+        "target_term": "clinical document"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "258643002",
+      "423876004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "chest drain",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Tachypnea chest indrawing or retractions were the most frequent findings on physical exam",
+        "passage_id": "p007",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "258643002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "chest drain",
+        "target": "1640009",
+        "target_tag": "procedure",
+        "target_term": "history and physical examination, insurance"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "258643002",
+      "1640009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "retraction",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Chest indrawing or retractions, tachypnea, and wheezing were determined by review of ED clinical documentation.",
+        "passage_id": "p005",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "37794007",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "retraction",
+        "target": "423876004",
+        "target_tag": "procedure",
+        "target_term": "clinical document"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "37794007",
+      "423876004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "retraction",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Tachypnea chest indrawing or retractions were the most frequent findings on physical exam",
+        "passage_id": "p007",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "37794007",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "retraction",
+        "target": "1640009",
+        "target_tag": "procedure",
+        "target_term": "history and physical examination, insurance"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "37794007",
+      "1640009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "tachypnea",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Chest indrawing or retractions, tachypnea, and wheezing were determined by review of ED clinical documentation.",
+        "passage_id": "p005",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "271823003",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "tachypnea",
+        "target": "423876004",
+        "target_tag": "procedure",
+        "target_term": "clinical document"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "271823003",
+      "423876004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "tachypnea",
+      "history and physical examination, insurance"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Tachypnea chest indrawing or retractions were the most frequent findings on physical exam",
+        "passage_id": "p007",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "271823003",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "tachypnea",
+        "target": "1640009",
+        "target_tag": "procedure",
+        "target_term": "history and physical examination, insurance"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "271823003",
+      "1640009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "Antibiotic use in those with bacterial pneumonia is essential",
+        "passage_id": "p002",
+        "rel_type": "TREATS",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "53084003",
+        "target_tag": "disorder",
+        "target_term": "bacterial pneumonia"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "53084003"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --TREATS--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia",
+      "pneumonia"
+    ],
+    "chain_length": 3,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "Antibiotic use in those with bacterial pneumonia is essential",
+        "passage_id": "p002",
+        "rel_type": "TREATS",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "53084003",
+        "target_tag": "disorder",
+        "target_term": "bacterial pneumonia"
+      },
+      {
+        "evidence": "bacterial pneumonia",
+        "passage_id": "p002",
+        "rel_type": "IS_A",
+        "source": "53084003",
+        "source_db": "document",
+        "source_tag": "disorder",
+        "source_term": "bacterial pneumonia",
+        "target": "233604007",
+        "target_tag": "disorder",
+        "target_term": "pneumonia"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          2
+        ],
+        "motif_id": "m097",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 0.333,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "53084003",
+      "233604007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --TREATS--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "pneumonia"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "appropriate antibiotic use in children with pneumonia",
+        "passage_id": "p011",
+        "rel_type": "TREATS",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "233604007",
+        "target_tag": "disorder",
+        "target_term": "pneumonia"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "233604007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --TREATS--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "home hospitalization",
+      "study"
+    ],
+    "chain_length": 3,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "initiation of any antibiotic during ED or hospitalization",
+        "passage_id": "p004",
+        "rel_type": "OCCURS_IN",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "1256098007",
+        "target_tag": "procedure",
+        "target_term": "home hospitalization"
+      },
+      {
+        "evidence": "The study excluded children if they had ... hospitalization within the preceding 7 days",
+        "passage_id": "p003",
+        "rel_type": "CONTRAINDICATES",
+        "source": "1256098007",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "home hospitalization",
+        "target": "224699009",
+        "target_tag": "procedure",
+        "target_term": "study"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "1256098007",
+      "224699009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --OCCURS_IN--> procedure"
+      },
+      {
+        "edge_index": 2,
+        "pattern": "procedure --CONTRAINDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "home hospitalization"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "initiation of any antibiotic during ED or hospitalization",
+        "passage_id": "p004",
+        "rel_type": "OCCURS_IN",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "1256098007",
+        "target_tag": "procedure",
+        "target_term": "home hospitalization"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "1256098007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --OCCURS_IN--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "bacterial pneumonia",
+      "adverse reaction caused by antineoplastic antibiotics"
+    ],
+    "chain_length": 3,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "Antibiotic use in those with bacterial pneumonia is essential",
+        "passage_id": "p002",
+        "rel_type": "TREATS",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "53084003",
+        "target_tag": "disorder",
+        "target_term": "bacterial pneumonia"
+      },
+      {
+        "evidence": "provider suspicious for a bacterial pneumonia or those that felt a panel would not alter the decision to initiation antibiotics",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "53084003",
+        "source_db": "document",
+        "source_tag": "disorder",
+        "source_term": "bacterial pneumonia",
+        "target": "218326006",
+        "target_tag": "substance",
+        "target_term": "adverse reaction caused by antineoplastic antibiotics"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "53084003",
+      "218326006"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --TREATS--> disorder"
+      },
+      {
+        "edge_index": 2,
+        "pattern": "disorder --INDICATES--> substance"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "antibiotic tested",
+      "adverse reaction caused by antineoplastic antibiotics"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "wheezing was associated with less antibiotic use",
+        "passage_id": "p011",
+        "rel_type": "INDICATES",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "263542000",
+        "target_tag": "procedure",
+        "target_term": "antibiotic tested"
+      },
+      {
+        "evidence": "guideline-concordant antibiotic use among individuals receiving antibiotics",
+        "passage_id": "p006",
+        "rel_type": "HAS_ACTIVE_INGREDIENT",
+        "source": "263542000",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "antibiotic tested",
+        "target": "218326006",
+        "target_tag": "substance",
+        "target_term": "adverse reaction caused by antineoplastic antibiotics"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "263542000",
+      "218326006"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --HAS_ACTIVE_INGREDIENT--> substance"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "wheezing",
+      "clinical document"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Chest indrawing or retractions, tachypnea, and wheezing were determined by review of ED clinical documentation.",
+        "passage_id": "p005",
+        "rel_type": "DIAGNOSED_BY",
+        "source": "56018004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "wheezing",
+        "target": "423876004",
+        "target_tag": "procedure",
+        "target_term": "clinical document"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "56018004",
+      "423876004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --DIAGNOSED_BY--> procedure"
+      }
+    ]
+  }
+]

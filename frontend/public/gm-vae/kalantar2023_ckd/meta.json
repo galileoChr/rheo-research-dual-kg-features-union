@@ -1,0 +1,29 @@
+{
+  "id": "kalantar2023_ckd",
+  "title": "Comprehensive review of current management guidelines of chr",
+  "subtitle": "Kalantar-Zadeh K et al. \u00b7 Medicine (Baltimore)",
+  "pmcid": "PMC10256423",
+  "license": "Open Access",
+  "year": "2023",
+  "domain": "Kidney Disease",
+  "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10256423/",
+  "passages": 12,
+  "triples": 94,
+  "entities_extracted": 116,
+  "entities_linked": 57,
+  "link_rate": 0.695,
+  "graph_nodes": 35,
+  "graph_edges": 39,
+  "snomed_edges": 0,
+  "predicate_distribution": {
+    "TREATS": 30,
+    "INDICATES": 17,
+    "METHOD": 15,
+    "IS_A": 11,
+    "FINDING_SITE": 2,
+    "OCCURS_IN": 3,
+    "HAS_CLINICAL_FINDING": 10,
+    "SEVERITY": 2,
+    "RISK_FACTOR_FOR": 4
+  }
+}

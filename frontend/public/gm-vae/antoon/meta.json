@@ -1,0 +1,21 @@
+{
+  "id": "antoon",
+  "title": "Antoon 2025",
+  "subtitle": "Guideline-Concordant Antibiotic Use in Children · Hospital Pediatrics",
+  "pmcid": "PMC11957931",
+  "license": "NIHPA open access",
+  "passages": 12,
+  "triples": 286,
+  "entities_extracted": 346,
+  "entities_linked": 116,
+  "link_rate": 0.477,
+  "graph_nodes": 70,
+  "graph_edges": 71,
+  "snomed_edges": 4,
+  "predicate_distribution": {
+    "OCCURS_IN": 21, "TREATS": 17, "RISK_FACTOR_FOR": 25, "CAUSATIVE_AGENT": 7,
+    "HAS_ACTIVE_INGREDIENT": 7, "IS_A": 73, "INDICATES": 42, "SEVERITY": 13,
+    "HAS_CLINICAL_FINDING": 25, "DIAGNOSED_BY": 15, "CONTRAINDICATES": 12,
+    "METHOD": 28, "ASSOCIATED_MORPHOLOGY": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "weiss2020_pediatric_sepsis",
+  "title": "Surviving Sepsis Campaign: Pediatric Sepsis in the Era of Co",
+  "subtitle": "Weiss SL et al. \u00b7 Pediatr Crit Care Med",
+  "pmcid": "PMC7597755",
+  "license": "Open Access",
+  "year": "2020",
+  "domain": "Sepsis",
+  "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7597755/",
+  "passages": 8,
+  "triples": 30,
+  "entities_extracted": 31,
+  "entities_linked": 13,
+  "link_rate": 0.565,
+  "graph_nodes": 9,
+  "graph_edges": 14,
+  "snomed_edges": 1,
+  "predicate_distribution": {
+    "TREATS": 4,
+    "INDICATES": 7,
+    "OCCURS_IN": 8,
+    "HAS_CLINICAL_FINDING": 4,
+    "IS_A": 2,
+    "CAUSATIVE_AGENT": 5
+  }
+}

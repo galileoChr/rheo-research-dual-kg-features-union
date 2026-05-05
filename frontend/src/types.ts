@@ -1,5 +1,34 @@
 // ── GM-VAE Document Graph types ───────────────────────────────────────────────
 
+export type DatasetId =
+  | "synthetic"
+  | "hatton"
+  | "antoon"
+  | "levy2008_sepsis_guidelines"
+  | "weiss2020_pediatric_sepsis"
+  | "reddy2024_hfpef"
+  | "kalantar2023_ckd"
+  | "pastori2022_afib"
+  | "saha2025_cardiovascular";
+
+export interface DatasetMeta {
+  id: DatasetId;
+  title: string;
+  subtitle: string;
+  pmcid?: string;
+  license?: string;
+  source_url?: string;
+  passages: number;
+  triples: number;
+  entities_extracted: number;
+  entities_linked: number;
+  link_rate: number;
+  graph_nodes: number;
+  graph_edges: number;
+  snomed_edges: number;
+  predicate_distribution: Record<string, number>;
+}
+
 export interface LinkedTriple {
   subject: string;
   subject_type: string;
@@ -47,6 +76,25 @@ export interface ReasoningChain {
   provenance_completeness: number;
 }
 
+export interface ChainEvalDetail {
+  chain: string[];
+  chain_length: number;
+  constraint_passed: boolean;
+  constraint_violations: string[];
+  evaluation: {
+    clinical_coherence: boolean;
+    coherence_explanation: string;
+    factual_accuracy: boolean[];
+    factual_accuracy_rate: number;
+    missing_steps: string[];
+  };
+  motif_coverage: number;
+  provenance_completeness: number;
+  quality_score: number;
+  snomed_distance: number | null;
+  snomed_within_3_hops: boolean;
+}
+
 export interface ExtractionStats {
   total_passages: number;
   total_entities: number;
@@ -78,14 +126,16 @@ export interface ChainStats {
 
 export interface DocGraphStats {
   doc_graph: { nodes: number; edges: number; document_edges: number; weakly_connected_components: number };
-  merged_graph: { nodes: number; edges: number; document_edges: number; snomed_edges: number; weakly_connected_components: number };
+  merged_graph: { nodes: number; edges: number; document_edges: number; snomed_edges: number; weakly_connected_components?: number };
 }
 
 export interface PipelineData {
   triples: LinkedTriple[];
   chains: ReasoningChain[];
+  chainDetails?: ChainEvalDetail[];
   extraction: ExtractionStats;
   linking: LinkingStats;
   chainStats: ChainStats;
   docGraph: DocGraphStats;
+  meta?: DatasetMeta;
 }

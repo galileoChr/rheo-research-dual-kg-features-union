@@ -1,0 +1,29 @@
+{
+  "id": "levy2008_sepsis_guidelines",
+  "title": "Surviving Sepsis Campaign: international guidelines for mana",
+  "subtitle": "Dellinger RP et al. \u00b7 Intensive Care Med",
+  "pmcid": "PMC2249616",
+  "license": "Open Access",
+  "year": "2008",
+  "domain": "Sepsis",
+  "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2249616/",
+  "passages": 12,
+  "triples": 110,
+  "entities_extracted": 160,
+  "entities_linked": 67,
+  "link_rate": 0.536,
+  "graph_nodes": 37,
+  "graph_edges": 31,
+  "snomed_edges": 1,
+  "predicate_distribution": {
+    "INDICATES": 20,
+    "TREATS": 27,
+    "IS_A": 17,
+    "METHOD": 18,
+    "HAS_CLINICAL_FINDING": 13,
+    "SEVERITY": 6,
+    "DIAGNOSED_BY": 1,
+    "OCCURS_IN": 3,
+    "CONTRAINDICATES": 5
+  }
+}

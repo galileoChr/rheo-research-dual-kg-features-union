@@ -1,0 +1,11 @@
+{
+  "chains_above_0.7_coverage": 0,
+  "fully_covered_chains": 0,
+  "mean_chain_length": 1.0,
+  "mean_motif_coverage": 0.0,
+  "total_chains": 1,
+  "unique_motifs_used": 0,
+  "unmatched_edge_types": {
+    "finding --HAS_CLINICAL_FINDING--> procedure": 1
+  }
+}

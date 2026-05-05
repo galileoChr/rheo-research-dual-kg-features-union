@@ -90,6 +90,7 @@ def main() -> None:
     args = parser.parse_args()
 
     out = Path(args.output_dir)
+    out.mkdir(parents=True, exist_ok=True)
     linked_triples = json.loads(Path(args.input).read_text())
 
     print("Building document graph...", flush=True)

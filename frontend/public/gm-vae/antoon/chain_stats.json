@@ -1,0 +1,17 @@
+{
+  "chains_above_0.7_coverage": 0,
+  "fully_covered_chains": 0,
+  "mean_chain_length": 1.67,
+  "mean_motif_coverage": 0.022,
+  "total_chains": 15,
+  "unique_motifs_used": 1,
+  "unmatched_edge_types": {
+    "disorder --INDICATES--> substance": 1,
+    "finding --DIAGNOSED_BY--> procedure": 7,
+    "finding --INDICATES--> procedure": 8,
+    "procedure --CONTRAINDICATES--> procedure": 1,
+    "procedure --HAS_ACTIVE_INGREDIENT--> substance": 1,
+    "procedure --OCCURS_IN--> procedure": 2,
+    "procedure --TREATS--> disorder": 4
+  }
+}

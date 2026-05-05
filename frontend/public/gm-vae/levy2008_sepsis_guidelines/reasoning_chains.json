@@ -1,0 +1,36 @@
+[
+  {
+    "chain": [
+      "early psychological support for critically ill",
+      "general farmer"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "general care of the critically ill patient",
+        "passage_id": "p006",
+        "rel_type": "INDICATES",
+        "source": "865967000",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "early psychological support for critically ill",
+        "target": "77916007",
+        "target_tag": "procedure",
+        "target_term": "general farmer"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "865967000",
+      "77916007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  }
+]

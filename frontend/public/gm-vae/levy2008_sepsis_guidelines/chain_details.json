@@ -1,0 +1,26 @@
+[
+  {
+    "chain": [
+      "early psychological support for critically ill",
+      "general farmer"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "Early psychological support is an intervention for critically ill patients, which does not logically or clinically indicate that the patient is a general farmer.",
+      "factual_accuracy": [
+        true,
+        false
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

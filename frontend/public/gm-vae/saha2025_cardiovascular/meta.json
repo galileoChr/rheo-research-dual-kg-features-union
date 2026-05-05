@@ -1,0 +1,28 @@
+{
+  "id": "saha2025_cardiovascular",
+  "title": "National Heart Center/Saudi Heart Association 2025 Guideline",
+  "subtitle": "Al-Shehri A et al. \u00b7 Saudi Med J",
+  "pmcid": "PMC12971116",
+  "license": "Open Access",
+  "year": "2025",
+  "domain": "Cardiovascular",
+  "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12971116/",
+  "passages": 12,
+  "triples": 90,
+  "entities_extracted": 107,
+  "entities_linked": 41,
+  "link_rate": 0.539,
+  "graph_nodes": 17,
+  "graph_edges": 17,
+  "snomed_edges": 0,
+  "predicate_distribution": {
+    "INDICATES": 11,
+    "TREATS": 30,
+    "IS_A": 17,
+    "METHOD": 22,
+    "DIAGNOSED_BY": 2,
+    "OCCURS_IN": 2,
+    "HAS_CLINICAL_FINDING": 3,
+    "RISK_FACTOR_FOR": 3
+  }
+}

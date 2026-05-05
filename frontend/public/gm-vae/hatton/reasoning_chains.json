@@ -1,0 +1,314 @@
+[
+  {
+    "chain": [
+      "complication",
+      "discharge"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "the likelihood of complications",
+        "passage_id": "p006",
+        "rel_type": "INDICATES",
+        "source": "263718001",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "complication",
+        "target": "75823008",
+        "target_tag": "procedure",
+        "target_term": "discharge"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "263718001",
+      "75823008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "These recommendations are based on clinical risk; the most unwell patients are prescribed the broadest coverage",
+        "passage_id": "p005",
+        "rel_type": "INDICATES",
+        "source": "110465008",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "clinical trial",
+        "target": "371070000",
+        "target_tag": "substance",
+        "target_term": "empirical antibiotic therapy"
+      },
+      {
+        "evidence": "Which empirical antibiotics to prescribe for patients with CAP",
+        "passage_id": "p005",
+        "rel_type": "TREATS",
+        "source": "371070000",
+        "source_db": "document",
+        "source_tag": "substance",
+        "source_term": "empirical antibiotic therapy",
+        "target": "228254002",
+        "target_tag": "disorder",
+        "target_term": "cap"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "110465008",
+      "371070000",
+      "228254002"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> substance"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "substance --TREATS--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "These recommendations are based on clinical risk; the most unwell patients are prescribed the broadest coverage",
+        "passage_id": "p005",
+        "rel_type": "INDICATES",
+        "source": "110465008",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "clinical trial",
+        "target": "371070000",
+        "target_tag": "substance",
+        "target_term": "empirical antibiotic therapy"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "110465008",
+      "371070000"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> substance"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap",
+      "moderate"
+    ],
+    "chain_length": 3,
+    "edges": [
+      {
+        "evidence": "These recommendations are based on clinical risk; the most unwell patients are prescribed the broadest coverage",
+        "passage_id": "p005",
+        "rel_type": "INDICATES",
+        "source": "110465008",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "clinical trial",
+        "target": "371070000",
+        "target_tag": "substance",
+        "target_term": "empirical antibiotic therapy"
+      },
+      {
+        "evidence": "Which empirical antibiotics to prescribe for patients with CAP",
+        "passage_id": "p005",
+        "rel_type": "TREATS",
+        "source": "371070000",
+        "source_db": "document",
+        "source_tag": "substance",
+        "source_term": "empirical antibiotic therapy",
+        "target": "228254002",
+        "target_tag": "disorder",
+        "target_term": "cap"
+      },
+      {
+        "evidence": "patients with moderate and severe CAP",
+        "passage_id": "p005",
+        "rel_type": "SEVERITY",
+        "source": "228254002",
+        "source_db": "document",
+        "source_tag": "disorder",
+        "source_term": "cap",
+        "target": "1255665007",
+        "target_tag": "disorder",
+        "target_term": "moderate"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "110465008",
+      "371070000",
+      "228254002",
+      "1255665007"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> substance"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "substance --TREATS--> disorder"
+      },
+      {
+        "edge_index": 2,
+        "pattern": "disorder --SEVERITY--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap",
+      "complication",
+      "discharge"
+    ],
+    "chain_length": 4,
+    "edges": [
+      {
+        "evidence": "These recommendations are based on clinical risk; the most unwell patients are prescribed the broadest coverage",
+        "passage_id": "p005",
+        "rel_type": "INDICATES",
+        "source": "110465008",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "clinical trial",
+        "target": "371070000",
+        "target_tag": "substance",
+        "target_term": "empirical antibiotic therapy"
+      },
+      {
+        "evidence": "Which empirical antibiotics to prescribe for patients with CAP",
+        "passage_id": "p005",
+        "rel_type": "TREATS",
+        "source": "371070000",
+        "source_db": "document",
+        "source_tag": "substance",
+        "source_term": "empirical antibiotic therapy",
+        "target": "228254002",
+        "target_tag": "disorder",
+        "target_term": "cap"
+      },
+      {
+        "evidence": "development of complications",
+        "passage_id": "p004",
+        "rel_type": "HAS_CLINICAL_FINDING",
+        "source": "228254002",
+        "source_db": "document",
+        "source_tag": "disorder",
+        "source_term": "cap",
+        "target": "263718001",
+        "target_tag": "finding",
+        "target_term": "complication"
+      },
+      {
+        "evidence": "the likelihood of complications",
+        "passage_id": "p006",
+        "rel_type": "INDICATES",
+        "source": "263718001",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "complication",
+        "target": "75823008",
+        "target_tag": "procedure",
+        "target_term": "discharge"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "110465008",
+      "371070000",
+      "228254002",
+      "263718001",
+      "75823008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> substance"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "substance --TREATS--> disorder"
+      },
+      {
+        "edge_index": 2,
+        "pattern": "disorder --HAS_CLINICAL_FINDING--> finding"
+      },
+      {
+        "edge_index": 3,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "trajectory at wound entry",
+      "discharge"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Such decisions depend on disease severity and trajectory",
+        "passage_id": "p006",
+        "rel_type": "INDICATES",
+        "source": "1162559008",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "trajectory at wound entry",
+        "target": "75823008",
+        "target_tag": "procedure",
+        "target_term": "discharge"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "1162559008",
+      "75823008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  }
+]

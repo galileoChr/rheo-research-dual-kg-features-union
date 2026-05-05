@@ -1,0 +1,21 @@
+{
+  "id": "hatton",
+  "title": "Hatton 2026",
+  "subtitle": "Personalised management of CAP · BMJ Open Respir Res",
+  "pmcid": "PMC13084861",
+  "license": "CC BY 4.0",
+  "passages": 10,
+  "triples": 252,
+  "entities_extracted": 317,
+  "entities_linked": 92,
+  "link_rate": 0.428,
+  "graph_nodes": 44,
+  "graph_edges": 36,
+  "snomed_edges": 0,
+  "predicate_distribution": {
+    "TREATS": 26, "METHOD": 52, "INDICATES": 34, "HAS_CLINICAL_FINDING": 45,
+    "RISK_FACTOR_FOR": 22, "OCCURS_IN": 18, "IS_A": 18, "DIAGNOSED_BY": 10,
+    "ASSOCIATED_MORPHOLOGY": 1, "CAUSATIVE_AGENT": 14, "SEVERITY": 6,
+    "CONTRAINDICATES": 3, "HAS_ACTIVE_INGREDIENT": 3
+  }
+}

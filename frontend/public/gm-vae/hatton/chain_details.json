@@ -1,0 +1,165 @@
+[
+  {
+    "chain": [
+      "complication",
+      "discharge"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "Complications typically delay or prevent patient discharge, as they necessitate further treatment or extended hospital stays rather than directly indicating discharge.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "resolution of complication"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "Clinical guidelines, often informed by clinical trials, provide recommendations for empirical antibiotic therapy, which is then used to treat conditions like Community-Acquired Pneumonia (CAP).",
+      "factual_accuracy": [
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": [
+        "recommendations"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.6,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "Clinical trials provide the essential evidence base that informs and indicates appropriate guidelines and choices for empirical antibiotic therapy.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "clinical guideline",
+        "clinical risk assessment"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.4,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap",
+      "moderate"
+    ],
+    "chain_length": 3,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The chain describes a logical progression from the evidence base for clinical decisions (clinical trials), to the specific therapeutic intervention (empirical antibiotic therapy), the condition it addresses (CAP), and a relevant severity classification of that condition (moderate).",
+      "factual_accuracy": [
+        false,
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 0.6667,
+      "missing_steps": [
+        "clinical guidelines",
+        "recommendations"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.6667,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "clinical trial",
+      "empirical antibiotic therapy",
+      "cap",
+      "complication",
+      "discharge"
+    ],
+    "chain_length": 4,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The chain is clinically incoherent because complications typically necessitate continued care or prolonged hospitalization rather than indicating discharge, and the initial link lacks precision regarding how clinical trials directly indicate therapy without intermediate steps.",
+      "factual_accuracy": [
+        false,
+        true,
+        true,
+        false
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": [
+        "guideline",
+        "resolution of complication"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "trajectory at wound entry",
+      "discharge"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The trajectory of a patient's condition, including wound healing or progression, is a critical factor clinicians evaluate when making decisions about discharge.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

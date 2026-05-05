@@ -1,0 +1,29 @@
+{
+  "id": "reddy2024_hfpef",
+  "title": "Heart failure with preserved ejection fraction management: a",
+  "subtitle": "Reddy YNV et al. \u00b7 Eur Heart J Qual Care Clin Outcomes",
+  "pmcid": "PMC11537231",
+  "license": "Open Access",
+  "year": "2024",
+  "domain": "Heart Failure",
+  "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11537231/",
+  "passages": 12,
+  "triples": 82,
+  "entities_extracted": 90,
+  "entities_linked": 31,
+  "link_rate": 0.477,
+  "graph_nodes": 18,
+  "graph_edges": 19,
+  "snomed_edges": 0,
+  "predicate_distribution": {
+    "TREATS": 19,
+    "METHOD": 8,
+    "IS_A": 16,
+    "DIAGNOSED_BY": 6,
+    "OCCURS_IN": 1,
+    "INDICATES": 9,
+    "HAS_CLINICAL_FINDING": 16,
+    "FINDING_SITE": 2,
+    "RISK_FACTOR_FOR": 5
+  }
+}

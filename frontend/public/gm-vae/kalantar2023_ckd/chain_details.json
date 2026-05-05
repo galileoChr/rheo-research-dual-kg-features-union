@@ -1,0 +1,27 @@
+[
+  {
+    "chain": [
+      "medical outcomes study short form general health survey",
+      "sleep and rest interventions"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "A medical survey identifies findings or assesses outcomes that inform the need for interventions, but interventions themselves are not clinical findings of a survey.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "sleep disturbance"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

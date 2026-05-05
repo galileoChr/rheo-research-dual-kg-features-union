@@ -1,0 +1,15 @@
+{
+  "chains_above_0.7_coverage": 0,
+  "fully_covered_chains": 0,
+  "mean_chain_length": 2.0,
+  "mean_motif_coverage": 0.0,
+  "total_chains": 6,
+  "unique_motifs_used": 0,
+  "unmatched_edge_types": {
+    "disorder --HAS_CLINICAL_FINDING--> finding": 1,
+    "disorder --SEVERITY--> disorder": 1,
+    "finding --INDICATES--> procedure": 3,
+    "finding --INDICATES--> substance": 4,
+    "substance --TREATS--> disorder": 3
+  }
+}
