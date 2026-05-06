@@ -1,35 +1,35 @@
 [
   {
     "chain": [
-      "early psychological support for critically ill",
-      "general farmer"
+      "hyperextension",
+      "for resuscitation"
     ],
     "chain_length": 1,
     "edges": [
       {
-        "evidence": "general care of the critically ill patient",
-        "passage_id": "p006",
-        "rel_type": "INDICATES",
-        "source": "865967000",
+        "evidence": "fluid resuscitation",
+        "passage_id": "p001",
+        "rel_type": "TREATS",
+        "source": "89620005",
         "source_db": "document",
         "source_tag": "finding",
-        "source_term": "early psychological support for critically ill",
-        "target": "77916007",
+        "source_term": "hyperextension",
+        "target": "304252001",
         "target_tag": "procedure",
-        "target_term": "general farmer"
+        "target_term": "for resuscitation"
       }
     ],
     "matched_motifs": [],
     "motif_coverage": 0.0,
     "node_ids": [
-      "865967000",
-      "77916007"
+      "89620005",
+      "304252001"
     ],
     "provenance_completeness": 1.0,
     "unmatched_edges": [
       {
         "edge_index": 0,
-        "pattern": "finding --INDICATES--> procedure"
+        "pattern": "finding --TREATS--> procedure"
       }
     ]
   }

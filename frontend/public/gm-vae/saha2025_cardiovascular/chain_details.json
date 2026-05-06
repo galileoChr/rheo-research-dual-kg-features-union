@@ -1,1 +1,149 @@
-[]
+[
+  {
+    "chain": [
+      "risk factor",
+      "cardiovascular renal disease"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "It is clinically well-established that various risk factors contribute to the development and progression of cardiovascular renal disease, which is a specific manifestation often covered under general cardiovascular disease risk factors.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "risk factor",
+      "ineffective protection"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The source evidence states that risk factors are fundamental to effective prevention; therefore, the presence of risk factors can indicate that current protective measures are ineffective or insufficient if prevention is not successfully achieved.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "culture and susceptibility",
+      "ineffective protection"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "A culture and susceptibility test is typically performed when an infection is suspected or confirmed, which inherently implies that previous protective mechanisms or preventive measures have been ineffective.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": [
+        "acquired susceptibility to the disease"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "culture and susceptibility",
+      "disease"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "A diagnostic test like culture and susceptibility identifies or characterizes a disease, but it does not act as a risk factor for developing the disease itself.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "factory",
+      "culture and susceptibility",
+      "ineffective protection"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The chain is not clinically coherent because a 'factory' (causative agent) does not directly cause a 'culture and susceptibility' test; it would cause a condition requiring the test.",
+      "factual_accuracy": [
+        false,
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "acquired susceptibility",
+        "infection"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "factory",
+      "culture and susceptibility",
+      "disease"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The chain logically progresses from an environmental factor causing acquired susceptibility (represented by a culture and susceptibility finding) to that susceptibility being a risk factor for developing a disease.",
+      "factual_accuracy": [
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

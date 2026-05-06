@@ -1,9 +1,16 @@
 {
-  "chains_above_0.7_coverage": 0,
-  "fully_covered_chains": 0,
-  "mean_chain_length": 0.0,
-  "mean_motif_coverage": 0.0,
-  "total_chains": 0,
-  "unique_motifs_used": 0,
-  "unmatched_edge_types": {}
+  "chains_above_0.7_coverage": 2,
+  "fully_covered_chains": 2,
+  "mean_chain_length": 1.33,
+  "mean_motif_coverage": 0.278,
+  "total_chains": 9,
+  "unique_motifs_used": 2,
+  "unmatched_edge_types": {
+    "finding --CONTRAINDICATES--> substance": 1,
+    "finding --INDICATES--> procedure": 3,
+    "finding --RISK_FACTOR_FOR--> disorder": 1,
+    "morphologic_abnormality --ASSOCIATED_MORPHOLOGY--> disorder": 1,
+    "procedure --HAS_ACTIVE_INGREDIENT--> substance": 1,
+    "substance --METHOD--> procedure": 1
+  }
 }

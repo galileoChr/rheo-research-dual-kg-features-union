@@ -1,15 +1,9 @@
 {
   "chains_above_0.7_coverage": 0,
   "fully_covered_chains": 0,
-  "mean_chain_length": 1.9,
-  "mean_motif_coverage": 0.175,
-  "total_chains": 10,
-  "unique_motifs_used": 2,
-  "unmatched_edge_types": {
-    "disorder --DIAGNOSED_BY--> procedure": 1,
-    "disorder --HAS_CLINICAL_FINDING--> finding": 1,
-    "disorder --RISK_FACTOR_FOR--> disorder": 1,
-    "finding --HAS_CLINICAL_FINDING--> disorder": 6,
-    "finding --RISK_FACTOR_FOR--> disorder": 5
-  }
+  "mean_chain_length": 0.0,
+  "mean_motif_coverage": 0.0,
+  "total_chains": 0,
+  "unique_motifs_used": 0,
+  "unmatched_edge_types": {}
 }

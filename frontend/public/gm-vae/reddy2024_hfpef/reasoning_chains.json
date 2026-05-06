@@ -1,1 +1,369 @@
-[]
+[
+  {
+    "chain": [
+      "vertebral abnormalities, anal atresia, cardiac abnormalities, tracheo-esophageal fistula, renal anomalies, limb defects syndrome",
+      "diastolic dysfunction"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "cardiac abnormalities consistent with LV diastolic dysfunction",
+        "passage_id": "p013",
+        "rel_type": "ASSOCIATED_MORPHOLOGY",
+        "source": "431395004",
+        "source_db": "document",
+        "source_tag": "morphologic_abnormality",
+        "source_term": "vertebral abnormalities, anal atresia, cardiac abnormalities, tracheo-esophageal fistula, renal anomalies, limb defects syndrome",
+        "target": "3545003",
+        "target_tag": "disorder",
+        "target_term": "diastolic dysfunction"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "431395004",
+      "3545003"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "morphologic_abnormality --ASSOCIATED_MORPHOLOGY--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "risk of cardiovascular disease",
+      "cardiovascular renal disease"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "high risk of cardiovascular disease (CVD)",
+        "passage_id": "p016",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "827181004",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "risk of cardiovascular disease",
+        "target": "31881008",
+        "target_tag": "disorder",
+        "target_term": "cardiovascular renal disease"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "827181004",
+      "31881008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic",
+      "diuretic"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "CAUSATIVE_AGENT",
+        "source": "297016000",
+        "source_db": "snomed_ct",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "372691009",
+        "target_tag": "substance",
+        "target_term": "loop diuretic"
+      },
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "IS_A",
+        "source": "372691009",
+        "source_db": "snomed_ct",
+        "source_tag": "substance",
+        "source_term": "loop diuretic",
+        "target": "372695000",
+        "target_tag": "substance",
+        "target_term": "diuretic"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          0,
+          1
+        ],
+        "motif_id": "m854",
+        "size": 3
+      }
+    ],
+    "motif_coverage": 1.0,
+    "node_ids": [
+      "297016000",
+      "372691009",
+      "372695000"
+    ],
+    "provenance_completeness": 0.0,
+    "unmatched_edges": []
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "CAUSATIVE_AGENT",
+        "source": "297016000",
+        "source_db": "snomed_ct",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "372691009",
+        "target_tag": "substance",
+        "target_term": "loop diuretic"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          0
+        ],
+        "motif_id": "m1137",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 1.0,
+    "node_ids": [
+      "297016000",
+      "372691009"
+    ],
+    "provenance_completeness": 0.0,
+    "unmatched_edges": []
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic",
+      "continuous infusion"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "SNOMED CT ontology",
+        "passage_id": "snomed",
+        "rel_type": "CAUSATIVE_AGENT",
+        "source": "297016000",
+        "source_db": "snomed_ct",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "372691009",
+        "target_tag": "substance",
+        "target_term": "loop diuretic"
+      },
+      {
+        "evidence": "use of a continuous infusion",
+        "passage_id": "p018",
+        "rel_type": "METHOD",
+        "source": "372691009",
+        "source_db": "document",
+        "source_tag": "substance",
+        "source_term": "loop diuretic",
+        "target": "261754007",
+        "target_tag": "procedure",
+        "target_term": "continuous infusion"
+      }
+    ],
+    "matched_motifs": [
+      {
+        "edge_indices": [
+          0
+        ],
+        "motif_id": "m1137",
+        "size": 2
+      }
+    ],
+    "motif_coverage": 0.5,
+    "node_ids": [
+      "297016000",
+      "372691009",
+      "261754007"
+    ],
+    "provenance_completeness": 0.5,
+    "unmatched_edges": [
+      {
+        "edge_index": 1,
+        "pattern": "substance --METHOD--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "combinations"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Should loop diuretic response prove inadequate ... six guidelines recommended combination with a thiazide",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "297016000",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "228166004",
+        "target_tag": "procedure",
+        "target_term": "combinations"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "297016000",
+      "228166004"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "combinations",
+      "thiazide"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "Should loop diuretic response prove inadequate ... six guidelines recommended combination with a thiazide",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "297016000",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "228166004",
+        "target_tag": "procedure",
+        "target_term": "combinations"
+      },
+      {
+        "evidence": "recommended combination with a thiazide",
+        "passage_id": "p018",
+        "rel_type": "HAS_ACTIVE_INGREDIENT",
+        "source": "228166004",
+        "source_db": "document",
+        "source_tag": "procedure",
+        "source_term": "combinations",
+        "target": "860766002",
+        "target_tag": "substance",
+        "target_term": "thiazide"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "297016000",
+      "228166004",
+      "860766002"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "procedure --HAS_ACTIVE_INGREDIENT--> substance"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "padding"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "Should loop diuretic response prove inadequate ... four advised consideration of adding an MRA",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "297016000",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "loop diuretic overdose",
+        "target": "257889009",
+        "target_tag": "procedure",
+        "target_term": "padding"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "297016000",
+      "257889009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "systolic blood pressure",
+      "vasodilator"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "there was minor disparity in the systolic blood pressure threshold for withholding vasodilators, varying between <90 and 110 mmHg.",
+        "passage_id": "p019",
+        "rel_type": "CONTRAINDICATES",
+        "source": "271649006",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "systolic blood pressure",
+        "target": "372787008",
+        "target_tag": "substance",
+        "target_term": "vasodilator"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "271649006",
+      "372787008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --CONTRAINDICATES--> substance"
+      }
+    ]
+  }
+]

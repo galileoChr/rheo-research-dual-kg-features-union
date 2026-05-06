@@ -1,25 +1,27 @@
 [
   {
     "chain": [
-      "early psychological support for critically ill",
-      "general farmer"
+      "hyperextension",
+      "for resuscitation"
     ],
     "chain_length": 1,
     "constraint_passed": true,
     "constraint_violations": [],
     "evaluation": {
       "clinical_coherence": false,
-      "coherence_explanation": "Early psychological support is an intervention for critically ill patients, which does not logically or clinically indicate that the patient is a general farmer.",
+      "coherence_explanation": "Hyperextension is a maneuver to open the airway during resuscitation efforts, not a treatment for the act of 'resuscitation' itself, making the 'TREATS for resuscitation' relationship clinically incoherent.",
       "factual_accuracy": [
-        true,
         false
       ],
-      "factual_accuracy_rate": 0.5,
-      "missing_steps": []
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "airway opening",
+        "airway obstruction"
+      ]
     },
     "motif_coverage": 0.0,
     "provenance_completeness": 1.0,
-    "quality_score": 0.3,
+    "quality_score": 0.1,
     "snomed_distance": null,
     "snomed_within_3_hops": false
   }

@@ -1,1 +1,242 @@
-[]
+[
+  {
+    "chain": [
+      "risk factor",
+      "cardiovascular renal disease"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "cardiovascular disease risk factors",
+        "passage_id": "p019",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "80943009",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "risk factor",
+        "target": "31881008",
+        "target_tag": "disorder",
+        "target_term": "cardiovascular renal disease"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "80943009",
+      "31881008"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "risk factor",
+      "ineffective protection"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "the interactions among its risk factors... is fundamental to effective prevention",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "80943009",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "risk factor",
+        "target": "129837009",
+        "target_tag": "procedure",
+        "target_term": "ineffective protection"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "80943009",
+      "129837009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "culture and susceptibility",
+      "ineffective protection"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "the acquired susceptibility to the disease is fundamental to effective prevention",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "252390002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "culture and susceptibility",
+        "target": "129837009",
+        "target_tag": "procedure",
+        "target_term": "ineffective protection"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "252390002",
+      "129837009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "culture and susceptibility",
+      "disease"
+    ],
+    "chain_length": 1,
+    "edges": [
+      {
+        "evidence": "acquired susceptibility to disease",
+        "passage_id": "p019",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "252390002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "culture and susceptibility",
+        "target": "64572001",
+        "target_tag": "disorder",
+        "target_term": "disease"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "252390002",
+      "64572001"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "factory",
+      "culture and susceptibility",
+      "ineffective protection"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "factors that induce acquired susceptibility",
+        "passage_id": "p019",
+        "rel_type": "CAUSATIVE_AGENT",
+        "source": "257605002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "factory",
+        "target": "252390002",
+        "target_tag": "finding",
+        "target_term": "culture and susceptibility"
+      },
+      {
+        "evidence": "the acquired susceptibility to the disease is fundamental to effective prevention",
+        "passage_id": "p018",
+        "rel_type": "INDICATES",
+        "source": "252390002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "culture and susceptibility",
+        "target": "129837009",
+        "target_tag": "procedure",
+        "target_term": "ineffective protection"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "257605002",
+      "252390002",
+      "129837009"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --CAUSATIVE_AGENT--> finding"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "finding --INDICATES--> procedure"
+      }
+    ]
+  },
+  {
+    "chain": [
+      "factory",
+      "culture and susceptibility",
+      "disease"
+    ],
+    "chain_length": 2,
+    "edges": [
+      {
+        "evidence": "factors that induce acquired susceptibility",
+        "passage_id": "p019",
+        "rel_type": "CAUSATIVE_AGENT",
+        "source": "257605002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "factory",
+        "target": "252390002",
+        "target_tag": "finding",
+        "target_term": "culture and susceptibility"
+      },
+      {
+        "evidence": "acquired susceptibility to disease",
+        "passage_id": "p019",
+        "rel_type": "RISK_FACTOR_FOR",
+        "source": "252390002",
+        "source_db": "document",
+        "source_tag": "finding",
+        "source_term": "culture and susceptibility",
+        "target": "64572001",
+        "target_tag": "disorder",
+        "target_term": "disease"
+      }
+    ],
+    "matched_motifs": [],
+    "motif_coverage": 0.0,
+    "node_ids": [
+      "257605002",
+      "252390002",
+      "64572001"
+    ],
+    "provenance_completeness": 1.0,
+    "unmatched_edges": [
+      {
+        "edge_index": 0,
+        "pattern": "finding --CAUSATIVE_AGENT--> finding"
+      },
+      {
+        "edge_index": 1,
+        "pattern": "finding --RISK_FACTOR_FOR--> disorder"
+      }
+    ]
+  }
+]

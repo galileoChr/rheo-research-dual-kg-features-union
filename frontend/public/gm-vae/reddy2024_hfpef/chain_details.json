@@ -1,1 +1,217 @@
-[]
+[
+  {
+    "chain": [
+      "vertebral abnormalities, anal atresia, cardiac abnormalities, tracheo-esophageal fistula, renal anomalies, limb defects syndrome",
+      "diastolic dysfunction"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The listed conditions represent components of VACTERL association, which includes cardiac abnormalities that are known to be associated with and can contribute to diastolic dysfunction.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": [
+        "vertebral abnormalities, anal atresia, cardiac abnormalities, tracheo-esophageal fistula, renal anomalies, limb defects syndrome --INCLUDES--> cardiac abnormalities"
+      ]
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.4,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "risk of cardiovascular disease",
+      "cardiovascular renal disease"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "Patients identified as being at risk for broader cardiovascular disease are clinically understood to be susceptible to its specific manifestations and complications, including cardiorenal disease.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.4,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic",
+      "diuretic"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The chain accurately identifies the causative agent of an overdose and then correctly classifies that agent into its broader pharmacological category, representing a valid clinical reasoning path.",
+      "factual_accuracy": [
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 1.0,
+    "provenance_completeness": 0.0,
+    "quality_score": 1.0,
+    "snomed_distance": 2,
+    "snomed_within_3_hops": true
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "An overdose of a substance is directly caused by that substance.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 1.0,
+    "provenance_completeness": 0.0,
+    "quality_score": 1.0,
+    "snomed_distance": 1,
+    "snomed_within_3_hops": true
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "loop diuretic",
+      "continuous infusion"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "The chain coherently identifies the causative agent of an overdose and then a common method of administering that agent, which can be relevant for understanding the circumstances of the overdose.",
+      "factual_accuracy": [
+        true,
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.5,
+    "provenance_completeness": 0.5,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "combinations"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "An overdose of a loop diuretic necessitates discontinuing the drug and managing its adverse effects, rather than combining it with other diuretics.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "combinations",
+      "thiazide"
+    ],
+    "chain_length": 2,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "Loop diuretic overdose typically requires management of toxicity and discontinuation of the diuretic, rather than the addition of combination diuretic therapy to address an inadequate response.",
+      "factual_accuracy": [
+        false,
+        true
+      ],
+      "factual_accuracy_rate": 0.5,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.3,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "loop diuretic overdose",
+      "padding"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": false,
+      "coherence_explanation": "The term 'padding' is not a recognized medical concept or intervention for a loop diuretic overdose.",
+      "factual_accuracy": [
+        false
+      ],
+      "factual_accuracy_rate": 0.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.1,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  },
+  {
+    "chain": [
+      "systolic blood pressure",
+      "vasodilator"
+    ],
+    "chain_length": 1,
+    "constraint_passed": true,
+    "constraint_violations": [],
+    "evaluation": {
+      "clinical_coherence": true,
+      "coherence_explanation": "Low systolic blood pressure (hypotension) is a known contraindication for vasodilators, as these medications further lower blood pressure and can worsen hypoperfusion.",
+      "factual_accuracy": [
+        true
+      ],
+      "factual_accuracy_rate": 1.0,
+      "missing_steps": []
+    },
+    "motif_coverage": 0.0,
+    "provenance_completeness": 1.0,
+    "quality_score": 0.8,
+    "snomed_distance": null,
+    "snomed_within_3_hops": false
+  }
+]

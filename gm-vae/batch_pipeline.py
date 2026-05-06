@@ -3,6 +3,7 @@ Batch pipeline: fetch PMC articles, run full pipeline in parallel, evaluate chai
 Usage: python3 batch_pipeline.py
 """
 import os, sys, json, time, subprocess, urllib.request, re, concurrent.futures
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).parent
@@ -80,8 +81,20 @@ ARTICLES = [
 ]
 
 
+def _iter_text(elem) -> str:
+    """Recursively collect text from an XML element, ignoring nested tags."""
+    parts = []
+    if elem.text:
+        parts.append(elem.text.strip())
+    for child in elem:
+        parts.append(_iter_text(child))
+        if child.tail:
+            parts.append(child.tail.strip())
+    return " ".join(p for p in parts if p)
+
+
 def fetch_pmc_text(pmcid: str, tag: str) -> Path:
-    """Fetch full-text XML from PMC and extract plain text."""
+    """Fetch full-text XML from PMC and extract clean body paragraphs only."""
     out_path = DATA_DIR / f"{tag}.txt"
     if out_path.exists() and out_path.stat().st_size > 500:
         print(f"  [fetch] {tag}: already exists, skipping")
@@ -91,42 +104,55 @@ def fetch_pmc_text(pmcid: str, tag: str) -> Path:
     print(f"  [fetch] {tag}: downloading PMC{pmcid}...")
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
-            xml = r.read().decode("utf-8", errors="replace")
+            raw = r.read().decode("utf-8", errors="replace")
     except Exception as e:
         print(f"  [fetch] {tag}: ERROR {e}")
         return None
 
-    # Strip XML tags, collapse whitespace
-    text = re.sub(r"<[^>]+>", " ", xml)
-    text = re.sub(r"&[a-z]+;", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-
-    # Split into rough sections on common heading patterns
-    sections = re.split(r"\b(Abstract|Introduction|Background|Methods?|Results?|Discussion|Conclusion|Recommendations?|Management|Treatment|Diagnosis|Summary)\b", text)
-    # Rebuild into labelled paragraphs of ~800 chars each
+    # Parse XML and walk only <body> sections — skip <front>, <back>, <ref-list>
     paragraphs = []
-    current_section = "Introduction"
-    for chunk in sections:
-        chunk = chunk.strip()
-        if not chunk:
-            continue
-        if len(chunk) < 40:
-            current_section = chunk
-            continue
-        # break into ~800-char paragraphs
-        while len(chunk) > 800:
-            paragraphs.append(f"== {current_section} ==\n{chunk[:800]}")
-            chunk = chunk[800:]
-        if chunk:
-            paragraphs.append(f"== {current_section} ==\n{chunk}")
+    try:
+        root = ET.fromstring(raw)
+        body = root.find(".//body")
+        if body is None:
+            raise ValueError("no <body> element")
 
-    if not paragraphs:
+        def walk_sections(node, section_name="Body"):
+            title_el = node.find("title")
+            if title_el is not None and title_el.text:
+                section_name = title_el.text.strip()
+
+            # Collect <p> elements directly in this section
+            for p in node.findall("p"):
+                text = re.sub(r"\s+", " ", _iter_text(p)).strip()
+                if len(text) > 60:
+                    # Chunk into ≤800 char passages
+                    while len(text) > 800:
+                        paragraphs.append(f"== {section_name} ==\n{text[:800]}")
+                        text = text[800:]
+                    paragraphs.append(f"== {section_name} ==\n{text}")
+
+            # Recurse into sub-sections
+            for sec in node.findall("sec"):
+                walk_sections(sec, section_name)
+
+        walk_sections(body)
+
+    except Exception as e:
+        print(f"  [fetch] {tag}: XML parse failed ({e}), falling back to text strip")
+        text = re.sub(r"<[^>]+>", " ", raw)
+        text = re.sub(r"&[a-z]+;", " ", text)
+        text = re.sub(r"\s+", " ", text).strip()
         paragraphs = [f"== Full Text ==\n{text[i:i+800]}" for i in range(0, min(len(text), 8000), 800)]
 
-    # Limit to 12 sections for pipeline speed
-    final = "\n\n".join(paragraphs[:12])
+    if not paragraphs:
+        print(f"  [fetch] {tag}: no paragraphs extracted from XML body")
+        return None
+
+    # Cap at 14 sections — Gemini extraction does 1 API call/section + 1s sleep → ~14s minimum, stays within 480s timeout
+    final = "\n\n".join(paragraphs[:14])
     out_path.write_text(final, encoding="utf-8")
-    print(f"  [fetch] {tag}: saved {len(paragraphs[:12])} sections, {len(final)} chars")
+    print(f"  [fetch] {tag}: saved {len(paragraphs[:14])} sections, {len(final)} chars")
     return out_path
 
 
@@ -147,7 +173,7 @@ def run_pipeline(article: dict) -> dict:
           "--input",        f"data/docs/{tag}_passages.json",
           "--output",       f"data/extracted_triples_{tag}.json",
           "--stats-output", f"data/extraction_stats_{tag}.json"],
-         "extract", 480, SCRIPT_DIR / f"data/extracted_triples_{tag}.json"),
+         "extract", 720, SCRIPT_DIR / f"data/extracted_triples_{tag}.json"),
         (["python3", "link_entities.py",
           "--input",        f"data/extracted_triples_{tag}.json",
           "--snomed-graph", "data/snomed_graph.gpickle",
@@ -171,8 +197,12 @@ def run_pipeline(article: dict) -> dict:
             print(f"  [{tag}] {step_name}: already done, skipping")
             continue
         print(f"  [{tag}] running {step_name}...")
-        result = subprocess.run(cmd, cwd=str(SCRIPT_DIR), env=env,
-                                capture_output=True, text=True, timeout=timeout_s)
+        try:
+            result = subprocess.run(cmd, cwd=str(SCRIPT_DIR), env=env,
+                                    capture_output=True, text=True, timeout=timeout_s)
+        except subprocess.TimeoutExpired:
+            print(f"  [{tag}] {step_name} TIMED OUT after {timeout_s}s")
+            return {"tag": tag, "error": f"{step_name} timeout"}
         if result.returncode != 0:
             print(f"  [{tag}] {step_name} FAILED:\n{result.stderr[-600:]}")
             return {"tag": tag, "error": f"{step_name} failed"}
