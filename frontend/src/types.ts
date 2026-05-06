@@ -143,7 +143,8 @@ export interface PipelineData {
 // ── Logic-from-text document graph types ─────────────────────────────────────
 
 export interface LogicFrame {
-  frame_id: string;
+  frame_id?: string;
+  id?: string;
   role: string;
   section: string;
   text: string;

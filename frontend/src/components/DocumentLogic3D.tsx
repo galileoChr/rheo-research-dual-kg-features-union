@@ -49,6 +49,10 @@ function nodeId(node: string | LogicNode3D): string {
   return typeof node === "string" ? node : node.id;
 }
 
+function frameId(frame: Pick<LogicFrame, "frame_id" | "id">): string {
+  return frame.frame_id ?? frame.id ?? "";
+}
+
 function truncate(text: string, max = 88): string {
   return text.length > max ? `${text.slice(0, max - 1)}...` : text;
 }
@@ -89,7 +93,12 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
 
   const chainFrameIds = useMemo(() => {
     const ids = new Set<string>();
-    for (const chain of chains) for (const frame of chain.frames) ids.add(frame.frame_id);
+    for (const chain of chains) {
+      for (const frame of chain.frames) {
+        const id = frameId(frame);
+        if (id) ids.add(id);
+      }
+    }
     return ids;
   }, [chains]);
 
@@ -101,12 +110,16 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
 
   const nodes = useMemo<LogicNode3D[]>(
     () =>
-      graph.nodes.map((frame) => ({
-        ...frame,
-        id: frame.frame_id,
-        label: `${frame.role}: ${truncate(frame.text, 70)}`,
-        in_chain: chainFrameIds.has(frame.frame_id),
-      })),
+      graph.nodes.map((frame) => {
+        const id = frameId(frame);
+        return {
+          ...frame,
+          frame_id: frame.frame_id ?? id,
+          id,
+          label: `${frame.role}: ${truncate(frame.text, 70)}`,
+          in_chain: chainFrameIds.has(id),
+        };
+      }),
     [graph.nodes, chainFrameIds]
   );
 
