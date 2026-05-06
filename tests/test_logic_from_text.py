@@ -49,3 +49,63 @@ def test_logic_graph_finds_chain() -> None:
 
     assert graph["edges"]
     assert chains
+
+
+def test_anchor_specificity_downweights_generic_topic_links() -> None:
+    graph_mod = load_module("logic_graph", Path("logic-from-text/logic_from_text/graph.py"))
+
+    assert graph_mod.anchor_specificity("af") < graph_mod.anchor_specificity("stroke risk assessment tools")
+    assert graph_mod.anchor_specificity("clinical guidelines") < graph_mod.anchor_specificity("cha 2 ds 2 vasc")
+
+
+def test_anchor_extraction_filters_sentence_initial_stopwords() -> None:
+    frames_mod = load_module("frames", Path("logic-from-text/logic_from_text/frames.py"))
+
+    anchors = frames_mod.extract_anchors("The stroke risk assessment tools were used to guide decisions.")
+
+    assert "the" not in anchors
+    assert "stroke risk assessment tools" in anchors
+
+
+def test_specific_shared_anchor_beats_generic_shared_anchor() -> None:
+    frames_mod = load_module("frames", Path("logic-from-text/logic_from_text/frames.py"))
+    graph_mod = load_module("logic_graph", Path("logic-from-text/logic_from_text/graph.py"))
+    passages = [
+        {
+            "passage_id": "p001",
+            "section": "Intro",
+            "text": "Atrial fibrillation is associated with increased stroke risk. A survey reported limited use of stroke risk assessment tools in AF. The stroke risk assessment tools were used to guide thromboprophylaxis decisions.",
+        }
+    ]
+
+    frames = frames_mod.frames_to_json(frames_mod.extract_frames(passages))
+    graph = graph_mod.build_logic_graph(frames)
+    shared = [edge for edge in graph["edges"] if edge["type"] == "shared_anchor"]
+    generic = [edge for edge in shared if edge["reason"] == "risk"]
+    specific = [edge for edge in shared if edge["reason"] == "stroke risk assessment tools"]
+
+    assert generic
+    assert specific
+    assert max(edge["weight"] for edge in specific) > max(edge["weight"] for edge in generic)
+
+
+def test_chain_ranking_prefers_multi_step_role_chain() -> None:
+    frames_mod = load_module("frames", Path("logic-from-text/logic_from_text/frames.py"))
+    graph_mod = load_module("logic_graph", Path("logic-from-text/logic_from_text/graph.py"))
+    chains_mod = load_module("logic_chains", Path("logic-from-text/logic_from_text/chains.py"))
+    passages = [
+        {
+            "passage_id": "p001",
+            "section": "Intro",
+            "text": "Atrial fibrillation is associated with increased stroke risk. We conducted a survey of GPs about stroke risk assessment tools. Respondents reported limited use of stroke risk assessment tools. This limited use indicates an implementation gap in thromboprophylaxis decision making.",
+        }
+    ]
+
+    frames = frames_mod.frames_to_json(frames_mod.extract_frames(passages))
+    graph = graph_mod.build_logic_graph(frames)
+    chains = chains_mod.find_logic_chains(graph, max_depth=4, max_chains=10)
+
+    assert chains
+    assert chains[0]["length"] >= 2
+    assert chains[0]["score"] >= chains[-1]["score"]
+    assert chains[0]["chain_type"] in {"method_result_chain", "implementation_gap_chain", "background_gap_chain"}

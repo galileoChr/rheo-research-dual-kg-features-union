@@ -1,0 +1,772 @@
+{
+  "chain_types": {
+    "document_logic_chain": 100
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 8,
+    "shared_anchor": 46,
+    "text_adjacency": 35
+  },
+  "edges": 89,
+  "frames": 45,
+  "roles": {
+    "background": 4,
+    "definition": 1,
+    "recommendation": 6,
+    "result": 5,
+    "statement": 29
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0009",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "result",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0009",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0009",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "result",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "result",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0009",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "result",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0008",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "result",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0008",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "background",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0008",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0008",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0008",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "result",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "document_logic_chain",
+      "edges": [
+        {
+          "reason": "risk",
+          "source": "f0009",
+          "target": "f0030",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0030",
+          "target": "f0041",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "risk",
+          "source": "f0041",
+          "target": "f0044",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "smoking",
+          "source": "f0044",
+          "target": "f0035",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0009",
+          "role": "background",
+          "section": "Risk Factors",
+          "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+        },
+        {
+          "frame_id": "f0030",
+          "role": "result",
+          "section": "Supportive Care",
+          "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+        },
+        {
+          "frame_id": "f0041",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+        },
+        {
+          "frame_id": "f0044",
+          "role": "background",
+          "section": "Prevention",
+          "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+        },
+        {
+          "frame_id": "f0035",
+          "role": "recommendation",
+          "section": "Supportive Care",
+          "text": "Smoking cessation advice should be offered to all current smokers."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "result",
+        "background",
+        "background",
+        "recommendation"
+      ],
+      "score": 0.9246
+    }
+  ]
+}

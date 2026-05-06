@@ -1,0 +1,781 @@
+{
+  "chain_types": {
+    "background_gap_chain": 2,
+    "evidence_recommendation_chain": 98
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 82,
+    "role_contrasted_by": 15,
+    "role_indicates": 3,
+    "role_motivates": 59,
+    "role_reveals": 2,
+    "role_sets_context_for": 9,
+    "role_supports": 38,
+    "shared_anchor": 1784,
+    "text_adjacency": 137
+  },
+  "edges": 2129,
+  "frames": 146,
+  "roles": {
+    "background": 8,
+    "definition": 7,
+    "evidence": 8,
+    "gap": 4,
+    "recommendation": 31,
+    "result": 10,
+    "statement": 78
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0001",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "af",
+          "source": "f0058",
+          "target": "f0078",
+          "type": "role_motivates",
+          "weight": 0.8524
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "evidence",
+          "section": "Unknown",
+          "text": "Abstract Community-acquired pneumonia (CAP) is one of the most common causes of hospital admission and is associated with significant morbidity and mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0078",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "For example, fluoroquinolones are subject to a Medicines and Healthcare products Regulatory Agency Drug Safety Update recommending their prescription only when other commonly recommended antibiotics are inappropriate."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0487
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0023",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "af",
+          "source": "f0058",
+          "target": "f0078",
+          "type": "role_motivates",
+          "weight": 0.8524
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0023",
+          "role": "evidence",
+          "section": "Introduction",
+          "text": "CDSSs have the potential to influence the management of CAP across the entire patient journey from initial presentation to follow-up, as shown in ."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0078",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "For example, fluoroquinolones are subject to a Medicines and Healthcare products Regulatory Agency Drug Safety Update recommending their prescription only when other commonly recommended antibiotics are inappropriate."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0487
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0093",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "af",
+          "source": "f0058",
+          "target": "f0078",
+          "type": "role_motivates",
+          "weight": 0.8524
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0093",
+          "role": "evidence",
+          "section": "Supporting prescribing decisions in CAP with clinical decision support",
+          "text": "The implementation of CDSS has been associated with substantial improvements in adherence to guidelines for the initial choice of empiric antibiotics in CAP."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0078",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "For example, fluoroquinolones are subject to a Medicines and Healthcare products Regulatory Agency Drug Safety Update recommending their prescription only when other commonly recommended antibiotics are inappropriate."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0487
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0118",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "af",
+          "source": "f0058",
+          "target": "f0078",
+          "type": "role_motivates",
+          "weight": 0.8524
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0118",
+          "role": "evidence",
+          "section": "Discussion",
+          "text": "There are other potential benefits of CDSS for CAP management; implementation has been associated with improvements in process outcomes such as guideline adherent antibiotic prescribing, setting of care and clinical outcomes including mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0078",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "For example, fluoroquinolones are subject to a Medicines and Healthcare products Regulatory Agency Drug Safety Update recommending their prescription only when other commonly recommended antibiotics are inappropriate."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0487
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0001",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0060",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "evidence",
+          "section": "Unknown",
+          "text": "Abstract Community-acquired pneumonia (CAP) is one of the most common causes of hospital admission and is associated with significant morbidity and mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0060",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "In the USA, empirical antibiotics are also recommended on the basis of pneumonia severity, although IDSA/ATS criteria are used rather than CURB-65."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0001",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0061",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "evidence",
+          "section": "Unknown",
+          "text": "Abstract Community-acquired pneumonia (CAP) is one of the most common causes of hospital admission and is associated with significant morbidity and mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "There is also an element of personalisation recommended."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0001",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0074",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "evidence",
+          "section": "Unknown",
+          "text": "Abstract Community-acquired pneumonia (CAP) is one of the most common causes of hospital admission and is associated with significant morbidity and mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0074",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "All recommendations related to choice of empirical antibiotics for patients in hospital with CAP in the BTS guidelines are based on a formal combination of expert views, at best."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0001",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0075",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "evidence",
+          "section": "Unknown",
+          "text": "Abstract Community-acquired pneumonia (CAP) is one of the most common causes of hospital admission and is associated with significant morbidity and mortality."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0075",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "More recently published NICE guidelines in the UK and ATS/IDSA guidelines in the USA do make recommendations based on high-quality evidence, but there are significant limitations and the recommendations of these guidelines differ despite similar publication time."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0023",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0060",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0023",
+          "role": "evidence",
+          "section": "Introduction",
+          "text": "CDSSs have the potential to influence the management of CAP across the entire patient journey from initial presentation to follow-up, as shown in ."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0060",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "In the USA, empirical antibiotics are also recommended on the basis of pneumonia severity, although IDSA/ATS criteria are used rather than CURB-65."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "evidence_recommendation_chain",
+      "edges": [
+        {
+          "reason": "cap",
+          "source": "f0023",
+          "target": "f0145",
+          "type": "role_supports",
+          "weight": 0.923
+        },
+        {
+          "reason": "af",
+          "source": "f0145",
+          "target": "f0013",
+          "type": "shared_anchor",
+          "weight": 0.367
+        },
+        {
+          "reason": "af",
+          "source": "f0013",
+          "target": "f0058",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "same section",
+          "source": "f0058",
+          "target": "f0061",
+          "type": "role_motivates",
+          "weight": 0.82
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0023",
+          "role": "evidence",
+          "section": "Introduction",
+          "text": "CDSSs have the potential to influence the management of CAP across the entire patient journey from initial presentation to follow-up, as shown in ."
+        },
+        {
+          "frame_id": "f0145",
+          "role": "recommendation",
+          "section": "Conclusion",
+          "text": "Future research should aim to establish their clinical effectiveness and safety across a wider range of outcomes relevant to the management of CAP."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "result",
+          "section": "Introduction",
+          "text": "Harms secondary to the use of antibiotics include adverse side effects which affect around 20% of hospitalised patients treated with antibiotics, increased susceptibility to hospital-acquired infections and increasing antimicrobial resistance at the individual and population level."
+        },
+        {
+          "frame_id": "f0058",
+          "role": "gap",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "The logic of this stance is reasonable, but strong evidence of clinical effectiveness and safety is limited."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "recommendation",
+          "section": "Which empirical antibiotics to prescribe for patients with CAP?",
+          "text": "There is also an element of personalisation recommended."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "evidence",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 2.0406
+    }
+  ]
+}

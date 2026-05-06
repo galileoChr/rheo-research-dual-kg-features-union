@@ -1,0 +1,3808 @@
+{
+  "edges": [
+    {
+      "reason": "adjacent in section",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0002",
+      "target": "f0003",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0003",
+      "target": "f0004",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0004",
+      "target": "f0005",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0005",
+      "target": "f0006",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0006",
+      "target": "f0007",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0007",
+      "target": "f0008",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0009",
+      "target": "f0010",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0012",
+      "target": "f0013",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0013",
+      "target": "f0014",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0014",
+      "target": "f0015",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0015",
+      "target": "f0016",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0017",
+      "target": "f0018",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0018",
+      "target": "f0019",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0019",
+      "target": "f0020",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0020",
+      "target": "f0021",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0022",
+      "target": "f0023",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0023",
+      "target": "f0024",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0024",
+      "target": "f0025",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0025",
+      "target": "f0026",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0027",
+      "target": "f0028",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0028",
+      "target": "f0029",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0029",
+      "target": "f0030",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0030",
+      "target": "f0031",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0031",
+      "target": "f0032",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0032",
+      "target": "f0033",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0033",
+      "target": "f0034",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0034",
+      "target": "f0035",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0035",
+      "target": "f0036",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0036",
+      "target": "f0037",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0037",
+      "target": "f0038",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0038",
+      "target": "f0039",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0039",
+      "target": "f0040",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0040",
+      "target": "f0041",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0041",
+      "target": "f0042",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0042",
+      "target": "f0043",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0043",
+      "target": "f0044",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0044",
+      "target": "f0045",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0045",
+      "target": "f0046",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0046",
+      "target": "f0047",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0047",
+      "target": "f0048",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0048",
+      "target": "f0049",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0049",
+      "target": "f0050",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0050",
+      "target": "f0051",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0051",
+      "target": "f0052",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0052",
+      "target": "f0053",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0053",
+      "target": "f0054",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0054",
+      "target": "f0055",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0055",
+      "target": "f0056",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0056",
+      "target": "f0057",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0057",
+      "target": "f0058",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0058",
+      "target": "f0059",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0059",
+      "target": "f0060",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0060",
+      "target": "f0061",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0061",
+      "target": "f0062",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0062",
+      "target": "f0063",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0063",
+      "target": "f0064",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0064",
+      "target": "f0065",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "af",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0001",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0000",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0055",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0001",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0055",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "severe",
+      "source": "f0000",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "severe",
+      "source": "f0012",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0003",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0033",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0003",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0035",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0003",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0036",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0003",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0064",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0033",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0035",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0033",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0036",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0033",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0064",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0035",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0036",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0035",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0064",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0036",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ssc",
+      "source": "f0064",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0003",
+      "target": "f0034",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0034",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0003",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0038",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0034",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "surviving sepsis campaign",
+      "source": "f0038",
+      "target": "f0034",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0004",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0005",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0006",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0007",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0010",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0041",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0047",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0057",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0058",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0059",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0062",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0063",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "decision making",
+      "source": "f0006",
+      "target": "f0043",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "decision making",
+      "source": "f0043",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "icu",
+      "source": "f0007",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "icu",
+      "source": "f0008",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0011",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0015",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0011",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0017",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0015",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis",
+      "source": "f0017",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "quality",
+      "source": "f0018",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "quality",
+      "source": "f0052",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "rct",
+      "source": "f0018",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "rct",
+      "source": "f0025",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0025",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0026",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0025",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0026",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "methods",
+      "source": "f0024",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0027",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0024",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0045",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0024",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0051",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0024",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0057",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0024",
+      "target": "f0061",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0061",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0027",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0045",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0027",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0051",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0027",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0057",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0027",
+      "target": "f0061",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0061",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0045",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0051",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0045",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0057",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0045",
+      "target": "f0061",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0061",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0051",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0057",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0051",
+      "target": "f0061",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0061",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0057",
+      "target": "f0061",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "methods",
+      "source": "f0061",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0027",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0026",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0052",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0026",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0063",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0027",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0052",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0027",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0063",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0052",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0063",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "critical care medicine",
+      "source": "f0032",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "critical care medicine",
+      "source": "f0036",
+      "target": "f0032",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "esicm",
+      "source": "f0032",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "esicm",
+      "source": "f0033",
+      "target": "f0032",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sccm",
+      "source": "f0032",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sccm",
+      "source": "f0058",
+      "target": "f0032",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sccm",
+      "source": "f0033",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sccm",
+      "source": "f0058",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "eli lilly",
+      "source": "f0035",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "eli lilly",
+      "source": "f0037",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "guideline",
+      "source": "f0042",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0062",
+      "target": "f0042",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "subgroups",
+      "source": "f0047",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "subgroups",
+      "source": "f0055",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0052",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0053",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0052",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0054",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0052",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0064",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0052",
+      "target": "f0065",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0065",
+      "target": "f0052",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0053",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0054",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0053",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0063",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0053",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0064",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0053",
+      "target": "f0065",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0065",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0054",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0063",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0054",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0064",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0054",
+      "target": "f0065",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0065",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0063",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0064",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0063",
+      "target": "f0065",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0065",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0064",
+      "target": "f0065",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0065",
+      "target": "f0064",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0004",
+      "target": "f0063",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0063",
+      "target": "f0004",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0005",
+      "target": "f0007",
+      "type": "lexical_attention",
+      "weight": 0.2273
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0007",
+      "target": "f0005",
+      "type": "lexical_attention",
+      "weight": 0.2273
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "lexical_attention",
+      "weight": 0.2308
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0012",
+      "target": "f0011",
+      "type": "lexical_attention",
+      "weight": 0.2308
+    },
+    {
+      "reason": "same section",
+      "source": "f0011",
+      "target": "f0020",
+      "type": "role_defines_input_for",
+      "weight": 0.74
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0012",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0012",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "same section",
+      "source": "f0012",
+      "target": "f0020",
+      "type": "role_defines_input_for",
+      "weight": 0.74
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0028",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0032",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0034",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0039",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0040",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0041",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0042",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0046",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0047",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0051",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0057",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0058",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0059",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0062",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0063",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0014",
+      "target": "f0064",
+      "type": "role_supports",
+      "weight": 0.86
+    },
+    {
+      "reason": "same section",
+      "source": "f0015",
+      "target": "f0020",
+      "type": "role_defines_input_for",
+      "weight": 0.74
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.25
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0016",
+      "type": "lexical_attention",
+      "weight": 0.25
+    },
+    {
+      "reason": "same section",
+      "source": "f0016",
+      "target": "f0020",
+      "type": "role_defines_input_for",
+      "weight": 0.74
+    },
+    {
+      "reason": "same section",
+      "source": "f0017",
+      "target": "f0020",
+      "type": "role_defines_input_for",
+      "weight": 0.74
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0028",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0032",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0034",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0039",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0040",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0041",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0042",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0046",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0047",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0051",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0057",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0058",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0059",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0062",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0063",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0023",
+      "target": "f0064",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0028",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0032",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0034",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0039",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0040",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0041",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0042",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0046",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0047",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0051",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0057",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0058",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0059",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0062",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0063",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0025",
+      "target": "f0064",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0028",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0032",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0034",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0039",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0040",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0041",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0042",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0046",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0047",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0051",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0057",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0058",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0059",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0062",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0026",
+      "target": "f0063",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "same section",
+      "source": "f0026",
+      "target": "f0064",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0039",
+      "target": "f0064",
+      "type": "lexical_attention",
+      "weight": 0.1875
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0064",
+      "target": "f0039",
+      "type": "lexical_attention",
+      "weight": 0.1875
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0052",
+      "target": "f0063",
+      "type": "lexical_attention",
+      "weight": 0.32
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0063",
+      "target": "f0052",
+      "type": "lexical_attention",
+      "weight": 0.32
+    }
+  ],
+  "nodes": [
+    {
+      "anchors": [
+        "af",
+        "severe"
+      ],
+      "id": "f0000",
+      "numbers": [
+        "1",
+        "5"
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Introduction",
+      "text": "Severe sepsis (acute organ dysfunction secondary to infection) and septic shock (severe sepsis plus hypotension not reversed with fluid resuscitation) are major healthcare problems, affecting millions of individuals around the world each year, killing one in four (and often more), and increasing in incidence [ 1 \u2013 5 ]."
+    },
+    {
+      "anchors": [
+        "af",
+        "similar",
+        "stroke"
+      ],
+      "id": "f0001",
+      "numbers": [],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Introduction",
+      "text": "Similar to polytrauma, acute myocardial infarction, or stroke, the speed and appropriateness of therapy administered in the initial hours after severe sepsis develops are likely to influence outcome."
+    },
+    {
+      "anchors": [],
+      "id": "f0002",
+      "numbers": [
+        "2004",
+        "11 "
+      ],
+      "passage_id": "p001",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "In 2004, an international group of experts in the diagnosis and management of infection and sepsis, representing 11 organizations, published the first internationally accepted guidelines that the bedside clinician could use to improve outcomes in severe sepsis and septic shock ["
+    },
+    {
+      "anchors": [
+        "phase ii",
+        "ssc",
+        "surviving sepsis campaign"
+      ],
+      "id": "f0003",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "These guidelines represented Phase II of the Surviving Sepsis Campaign (SSC), an international effort to increase awareness and improve outcomes in severe sepsis."
+    },
+    {
+      "anchors": [
+        "joined",
+        "recommendations"
+      ],
+      "id": "f0004",
+      "numbers": [
+        "2006 ",
+        "2007 ",
+        "8",
+        "11"
+      ],
+      "passage_id": "p002",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "Joined by additional organizations, the group met again in 2006 and 2007 to update the guidelines document using a new evidence-based methodology system for assessing quality of evidence and strength of recommendations [ 8 \u2013 11 ]."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0005",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "These recommendations are intended to provide guidance for the clinician caring for a patient with severe sepsis or septic shock."
+    },
+    {
+      "anchors": [
+        "decision making",
+        "recommendations"
+      ],
+      "id": "f0006",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "Recommendations from these guidelines cannot replace the clinician's decision-making capability when he or she is provided with a patient's unique set of clinical variables."
+    },
+    {
+      "anchors": [
+        "icu",
+        "most",
+        "recommendations"
+      ],
+      "id": "f0007",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "Most of these recommendations are appropriate for the severe sepsis patient in both the intensive care unit (ICU) and non-ICU settings."
+    },
+    {
+      "anchors": [
+        "icu"
+      ],
+      "id": "f0008",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Introduction",
+      "text": "In fact the committee believes that, currently, the greatest outcome improvement can be made through education and process change for those caring for severe sepsis patients in the non-ICU setting and across the spectrum of acute care."
+    },
+    {
+      "anchors": [],
+      "id": "f0009",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "It should also be noted that resource limitations in some institutions and countries may prevent physicians from accomplishi"
+    },
+    {
+      "anchors": [
+        "introduction",
+        "recommendations"
+      ],
+      "id": "f0010",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "recommendation",
+      "section": "Introduction",
+      "text": "Introduction . ng particular recommendations."
+    },
+    {
+      "anchors": [
+        "sepsis"
+      ],
+      "id": "f0011",
+      "numbers": [
+        "1",
+        "12"
+      ],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Sepsis is defined as infection plus systemic manifestations of infection (Table 1 ) [ 12 ]."
+    },
+    {
+      "anchors": [
+        "severe"
+      ],
+      "id": "f0012",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Severe sepsis is defined as sepsis plus sepsis-induced organ dysfunction or tissue hypoperfusion."
+    },
+    {
+      "anchors": [],
+      "id": "f0013",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The threshold for this dysfunction has varied somewhat from one severe sepsis research study to another."
+    },
+    {
+      "anchors": [],
+      "id": "f0014",
+      "numbers": [
+        "2",
+        "13"
+      ],
+      "passage_id": "p005",
+      "role": "evidence",
+      "section": "Methods",
+      "text": "An example of typical thresholds identification of severe sepsis is shown in Table 2 [ 13 ]."
+    },
+    {
+      "anchors": [
+        "sbp",
+        "sepsis"
+      ],
+      "id": "f0015",
+      "numbers": [
+        "90 ",
+        "70 ",
+        "40 ",
+        "2 "
+      ],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Sepsis induced hypotension is defined as a systolic blood pressure(SBP) of < 90 mm Hg or mean arterial pressure < 70 mm Hg or a SBP decrease > 40 mm Hg or < 2 SD below normal for age in the absence of other causes of hypotension."
+    },
+    {
+      "anchors": [
+        "septic"
+      ],
+      "id": "f0016",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Septic shock is defined as sepsis induced hypotension persisting despite adequate fluid resuscitation."
+    },
+    {
+      "anchors": [
+        "sepsis"
+      ],
+      "id": "f0017",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Sepsis induced tissue hypoperfusion is defined as either septic shock, an eleva"
+    },
+    {
+      "anchors": [
+        "case",
+        "determination",
+        "downgraded rct",
+        "evidence",
+        "factors",
+        "quality",
+        "rct",
+        "underlying",
+        "well done"
+      ],
+      "id": "f0018",
+      "numbers": [
+        "1 ",
+        "1"
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Table 1 Determination of the Quality of Evidence \u2022 Underlying methodology A RCT B Downgraded RCT or upgraded observational studies C Well-done observational studies D Case series or expert opinion \u2022 Factors that may decrease the strength of evidence 1."
+    },
+    {
+      "anchors": [
+        "poor",
+        "rcts"
+      ],
+      "id": "f0019",
+      "numbers": [
+        "2"
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Poor quality of planning and implementation of available RCTs suggesting high likelihood of bias 2."
+    },
+    {
+      "anchors": [
+        "inconsistency"
+      ],
+      "id": "f0020",
+      "numbers": [
+        "3"
+      ],
+      "passage_id": "p006",
+      "role": "method",
+      "section": "Methods",
+      "text": "Inconsistency of results (including problems with subgroup analyses) 3."
+    },
+    {
+      "anchors": [
+        "indirectness"
+      ],
+      "id": "f0021",
+      "numbers": [
+        "4"
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Indirectness of evidence (differing population, intervention, control, outcomes, comparison) 4."
+    },
+    {
+      "anchors": [
+        "high",
+        "main"
+      ],
+      "id": "f0022",
+      "numbers": [
+        "1"
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Methods",
+      "text": "High likelihood of reporting bias \u2022 Main factors that may increase the strength of evidence 1."
+    },
+    {
+      "anchors": [
+        "large",
+        "risk"
+      ],
+      "id": "f0023",
+      "numbers": [
+        "2 ",
+        "2"
+      ],
+      "passage_id": "p006",
+      "role": "background",
+      "section": "Methods",
+      "text": "Large magnitude of effect (direct evidence, relative risk (RR) > 2 with no plausible confounders) 2."
+    },
+    {
+      "anchors": [
+        "methods"
+      ],
+      "id": "f0024",
+      "numbers": [
+        "5 ",
+        "3"
+      ],
+      "passage_id": "p007",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Methods . ith RR > 5 and no threats to validity (by two levels) 3."
+    },
+    {
+      "anchors": [
+        "dose",
+        "factors determining strong",
+        "rct",
+        "risk"
+      ],
+      "id": "f0025",
+      "numbers": [
+        "2 "
+      ],
+      "passage_id": "p007",
+      "role": "background",
+      "section": "Methods",
+      "text": "Dose response gradient RCT , randomized controlled trial; RR , relative risk Table 2 Factors Determining Strong vs."
+    },
+    {
+      "anchors": [
+        "absolute",
+        "baseline",
+        "larger",
+        "magnitude",
+        "recommendation",
+        "recommended process quality",
+        "relative",
+        "risk",
+        "risks",
+        "weak recommendation what"
+      ],
+      "id": "f0026",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "background",
+      "section": "Methods",
+      "text": "Weak Recommendation What should be considered Recommended Process Quality of evidence The lower the quality of evidence the less likely a strong recommendation Relative importance of the outcomes If values and preferences vary widely, a strong recommendation becomes less likely Baseline risks of outcomes The higher the risk, the greater the magnitude of benefit Magnitude of relative risk including benefits, harms, and burden Larger relative risk reductions or larger increases in relative risk of harm make a strong recommendation more or less likely respectively Absolute magnitude of the effect The larger the absolute be"
+    },
+    {
+      "anchors": [
+        "costs the",
+        "methods",
+        "precision",
+        "recommendation"
+      ],
+      "id": "f0027",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Methods . nefits and harms, the greater or lesser likelihood respectively of a strong recommendation Precision of the estimates of the effects The greater the precision the more likely is a strong recommendation Costs The higher the cost of treatment, the less likely a strong recommendation"
+    },
+    {
+      "anchors": [],
+      "id": "f0028",
+      "numbers": [
+        "2001",
+        "2004",
+        "6",
+        "7",
+        "14"
+      ],
+      "passage_id": "p009",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The current clinical practice guidelines build on the first and second editions from 2001 (see below) and 2004 [ 6 , 7 , 14 ]."
+    },
+    {
+      "anchors": [
+        "medline"
+      ],
+      "id": "f0029",
+      "numbers": [
+        "2001 ",
+        "10 ",
+        "14"
+      ],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The 2001 publication incorporated a MEDLINE search for clinical trials in the preceding 10 years, supplemented by a manual search of other relevant journals [ 14 ]."
+    },
+    {
+      "anchors": [],
+      "id": "f0030",
+      "numbers": [
+        "2004 ",
+        "2003"
+      ],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The 2004 publication incorporated the evidence available through the end of 2003."
+    },
+    {
+      "anchors": [],
+      "id": "f0031",
+      "numbers": [
+        "2007"
+      ],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The current publication is based on an updated search into 2007 (see methods and rules below)."
+    },
+    {
+      "anchors": [
+        "critical care medicine",
+        "esicm",
+        "european society",
+        "intensive care medicine",
+        "international sepsis forum",
+        "isf",
+        "sccm",
+        "society"
+      ],
+      "id": "f0032",
+      "numbers": [
+        "2001 ",
+        "2004 "
+      ],
+      "passage_id": "p010",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The 2001 guidelines were coordinated by the International Sepsis Forum (ISF); the 2004 guidelines were funded by unrestricted educational grants from industry and administered through the Society of Critical Care Medicine (SCCM), the European Society of Intensive Care Medicine (ESICM), and ISF."
+    },
+    {
+      "anchors": [
+        "esicm",
+        "sccm",
+        "ssc",
+        "two"
+      ],
+      "id": "f0033",
+      "numbers": [
+        "2006",
+        "2007 "
+      ],
+      "passage_id": "p010",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Two of the SSC administering organizations receive unrestricted industry funding to support SSC activities (ESICM and SCCM), but none of this funding was used to support the 2006\u20132007 committee meetings."
+    },
+    {
+      "anchors": [
+        "surviving sepsis campaign"
+      ],
+      "id": "f0034",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "It is important to distinguish between the process of guidelines revision and the Surviving Sepsis Campaign."
+    },
+    {
+      "anchors": [
+        "company",
+        "edwards lifesciences",
+        "eli lilly",
+        "philips medical systems",
+        "ssc",
+        "the surviving sepsis campaign"
+      ],
+      "id": "f0035",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The Surviving Sepsis Campaign (SSC) is partially funded by unrestricted educational industry grants, including those from Edwards LifeSciences, Eli Lilly and Company, and Philips Medical Systems."
+    },
+    {
+      "anchors": [
+        "coalition",
+        "critical care excellence",
+        "critical care medicine",
+        "society",
+        "ssc"
+      ],
+      "id": "f0036",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "statement",
+      "section": "Methods",
+      "text": "SSC also received funding from the Coalition for Critical Care Excellence of the Society of Critical Care Medicine."
+    },
+    {
+      "anchors": [
+        "company",
+        "eli lilly"
+      ],
+      "id": "f0037",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The great majority of industry funding has come from Eli Lilly and Company."
+    },
+    {
+      "anchors": [
+        "current",
+        "surviving sepsis campaign"
+      ],
+      "id": "f0038",
+      "numbers": [],
+      "passage_id": "p012",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Current industry funding for the Surviving Sepsis Campaign is directed to the performance improvement initiative."
+    },
+    {
+      "anchors": [],
+      "id": "f0039",
+      "numbers": [],
+      "passage_id": "p012",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "No industry funding was used in the guidelines revision process."
+    },
+    {
+      "anchors": [
+        "for"
+      ],
+      "id": "f0040",
+      "numbers": [
+        "2004 ",
+        "2006/2007"
+      ],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "For both the 2004 and the 2006/2007 efforts there were no members of the committee from industry, no industry input into guidelines development, and no industry presence at any of the meetings."
+    },
+    {
+      "anchors": [
+        "industry",
+        "recommendations"
+      ],
+      "id": "f0041",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Industry awareness or comment on the recommendations was not allowed."
+    },
+    {
+      "anchors": [
+        "guideline"
+      ],
+      "id": "f0042",
+      "numbers": [
+        "2004 ",
+        "2006/2007"
+      ],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "No member of the guideline committee received any honoraria for any role in the 2004 or 2006/2007 guidelines process."
+    },
+    {
+      "anchors": [
+        "decision making"
+      ],
+      "id": "f0043",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The committee considered the issue of recusement of individual committee members during deliberation and decision making in areas where committee members had either financial or academic competing interests; however, consensus as to threshold for exclusion could not be reached."
+    },
+    {
+      "anchors": [
+        "alternatively"
+      ],
+      "id": "f0044",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Alternatively, the committee agreed to ensure full disclosure and transparency of all committee members' potential conflicts at time of pub"
+    },
+    {
+      "anchors": [
+        "methods"
+      ],
+      "id": "f0045",
+      "numbers": [],
+      "passage_id": "p014",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Methods . lication (see disclosures at the end of this document)."
+    },
+    {
+      "anchors": [
+        "delphi"
+      ],
+      "id": "f0046",
+      "numbers": [
+        "2007"
+      ],
+      "passage_id": "p015",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The guidelines process included a modified Delphi method, a consensus conference, several subsequent meetings of subgroups and key individuals, teleconferences and electronically based discussions among subgroups and members of the entire committee and two follow-up nominal group meetings in 2007."
+    },
+    {
+      "anchors": [
+        "recommendations",
+        "subgroups"
+      ],
+      "id": "f0047",
+      "numbers": [],
+      "passage_id": "p016",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Subgroups were formed, each charged with updating recommendations in specific areas, including corticosteroids, blood products, activated protein C, renal replacement therapy, antibiotics, source control, and glucose control, etc."
+    },
+    {
+      "anchors": [
+        "each"
+      ],
+      "id": "f0048",
+      "numbers": [
+        "2007",
+        "2006 ",
+        "2007"
+      ],
+      "passage_id": "p016",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Each subgroup was responsible for updating the evidence (into 2007, with major additional elements of information incorporated into the evolving manuscript throughout 2006 and 2007)."
+    },
+    {
+      "anchors": [],
+      "id": "f0049",
+      "numbers": [],
+      "passage_id": "p016",
+      "role": "definition",
+      "section": "Methods",
+      "text": "A separate search was performed for each clearly defined question."
+    },
+    {
+      "anchors": [],
+      "id": "f0050",
+      "numbers": [],
+      "passage_id": "p016",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The committee chair worked with subgroup heads to identify pertinent search terms that always included, at a minimum, sepsis, severe sepsis, septic shock and sepsis syndrome crossed against the general topic area of the subgroup as well as pertinent key words of the specific question posed."
+    },
+    {
+      "anchors": [
+        "methods"
+      ],
+      "id": "f0051",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Methods . us guidelines publications were searched, as were pertinent new questions generated by general topic related search or recent trials."
+    },
+    {
+      "anchors": [
+        "assessment",
+        "development",
+        "evaluation",
+        "grade",
+        "grades",
+        "quality",
+        "recommendation"
+      ],
+      "id": "f0052",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "definition",
+      "section": "Methods",
+      "text": "Quality of evidence was judged by pre-defined Grades of Recommendation, Assessment, Development and Evaluation (GRADE) criteria (see below)."
+    },
+    {
+      "anchors": [
+        "grade",
+        "significant"
+      ],
+      "id": "f0053",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Significant education of committee members on the GRADE approach was performed via email prior to the first committee meeting and at the first meeting."
+    },
+    {
+      "anchors": [
+        "grade",
+        "rules"
+      ],
+      "id": "f0054",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Rules were distributed concerning assessing the body of evidence and GRADE experts were available for questions throughout the process."
+    },
+    {
+      "anchors": [
+        "af",
+        "subgroups"
+      ],
+      "id": "f0055",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Subgroups agreed electronically on draft proposals that were presented to committee meetings for general discussion."
+    },
+    {
+      "anchors": [
+        "california",
+        "in january",
+        "san francisco",
+        "sccm critical care congress",
+        "usa"
+      ],
+      "id": "f0056",
+      "numbers": [
+        "2006"
+      ],
+      "passage_id": "p017",
+      "role": "statement",
+      "section": "Methods",
+      "text": "In January 2006, the entire group met during the 35th SCCM Critical Care Congress in San Francisco, California, USA."
+    },
+    {
+      "anchors": [
+        "methods",
+        "recommendations"
+      ],
+      "id": "f0057",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Methods . results of that discussion were incorporated into the next version of recommendations and again discussed using electronic mail."
+    },
+    {
+      "anchors": [
+        "brussels",
+        "emergency medicine",
+        "intensive care",
+        "international symposium",
+        "orlando",
+        "recommendations",
+        "sccm"
+      ],
+      "id": "f0058",
+      "numbers": [
+        "2007 ",
+        "2007 "
+      ],
+      "passage_id": "p018",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Recommendations were finalized during nominal group meetings (composed of a subset of the committee members) at the 2007 SCCM (Orlando) and 2007 International Symposium on Intensive Care and Emergency Medicine (Brussels) meetings with recirculation of deliberations and decisions to the entire group for comment or approval."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0059",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "At the discretion of the chair and following adequate discussion, competing proposals for wording of recommendations or assigning strength of evidence were resolved by formal voting."
+    },
+    {
+      "anchors": [],
+      "id": "f0060",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "statement",
+      "section": "Methods",
+      "text": "On occasions, voting was performed to give the committee a sense of distribution of opinions to facilitate additional discussion."
+    },
+    {
+      "anchors": [
+        "methods"
+      ],
+      "id": "f0061",
+      "numbers": [],
+      "passage_id": "p019",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Methods . yle and form by the writing committee with final approval by section leads for their respective group assignment and then by the entire committee."
+    },
+    {
+      "anchors": [
+        "accp",
+        "american college",
+        "chest physicians",
+        "guideline",
+        "recommendations",
+        "sackett"
+      ],
+      "id": "f0062",
+      "numbers": [
+        "2004 ",
+        "1989",
+        "15"
+      ],
+      "passage_id": "p020",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The development of guidelines and grading of recommendations for the 2004 guideline development process were based on a system proposed by Sackett in 1989, during one of the first American College of Chest Physicians (ACCP) conferences on the use of antithrombotic therapies [ 15 ]."
+    },
+    {
+      "anchors": [
+        "assessment",
+        "development",
+        "evaluation",
+        "grade",
+        "grades",
+        "recommendation",
+        "recommendations"
+      ],
+      "id": "f0063",
+      "numbers": [
+        "8",
+        "11"
+      ],
+      "passage_id": "p020",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The revised guidelines recommendations are based on the Grades of Recommendation, Assessment, Development and Evaluation (GRADE) system \u2013 a structured system for rating quality of evidence and grading strength of recommendation in clinical practice [ 8 \u2013 11 ]."
+    },
+    {
+      "anchors": [
+        "grade",
+        "ssc",
+        "the ssc steering committee"
+      ],
+      "id": "f0064",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The SSC Steering Committee and individual authors collaborated with GRADE representatives to apply the GRADE system to the SSC guidelines revision process."
+    },
+    {
+      "anchors": [
+        "grade"
+      ],
+      "id": "f0065",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The members of GRADE group were directly involved, either in person or via e-mail, in all discussion"
+    }
+  ]
+}

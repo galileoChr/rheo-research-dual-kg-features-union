@@ -974,3 +974,83 @@ The constraint system is the type-checker for a reasoning machine. The planned a
 
 This makes the constraint layer a **beam filter**, not a post-hoc checker. The 180 tests
 define exactly what the filter allows and blocks.
+
+---
+
+## Trial 11 — Logic-from-text bridge ranking and frontend inspection
+
+**Date:** 2026-05-06  
+**Script:** `logic-from-text/run_all_logic.py`  
+**Config:** non-LLM frame extraction; role-aware bridge graph; max 100 chains per article;
+macOS long run protected with `caffeinate -dimsu`.
+
+### Goal
+Test whether sparse clinical articles can expose document-level reasoning chains when we
+model rhetorical frames and bridge edges directly, instead of requiring connected SNOMED
+entity paths.
+
+### What changed
+- Added specificity scoring for anchors. Generic terms such as `af`, `risk`, `stroke`,
+  and `clinical guidelines` are downweighted; longer/tool/statistic anchors are stronger.
+- Changed duplicate bridge handling so the strongest explanation for a frame pair wins.
+  This prevents a generic bridge such as `risk` from masking a more specific bridge such
+  as `stroke risk assessment tools`.
+- Added chain scoring that favors multi-step role-compatible paths, especially
+  `method -> result`, `evidence -> recommendation`, and `result -> gap`.
+- Filtered weak one-hop shared-anchor chains so the system does not overclaim reasoning
+  from generic topic overlap.
+- Added frontend document-logic tab data for every article and displayed chain scores.
+- Added `caffeinate -dimsu` to the README for long macOS runs.
+
+### Tests
+```bash
+.venv/bin/python -m pytest tests/test_logic_from_text.py -v
+.venv/bin/python -m compileall logic-from-text tests/test_logic_from_text.py
+cd frontend && caffeinate -dimsu yarn build
+```
+
+All 6 logic-from-text tests passed. Frontend production build passed with the existing
+large chunk warning.
+
+### Raw numbers after rerun
+
+| Article | Frames | Bridge edges | Chains | Top chain types |
+|---|---:|---:|---:|---|
+| synthetic | 45 | 89 | 100 | document_logic_chain: 100 |
+| hatton | 146 | 2,129 | 100 | evidence_recommendation_chain: 98; background_gap_chain: 2 |
+| antoon | 108 | 1,227 | 100 | method_result_chain: 57; evidence_recommendation_chain: 43 |
+| levy2008_sepsis_guidelines | 66 | 417 | 100 | evidence_recommendation_chain: 100 |
+| weiss2020_pediatric_sepsis | 28 | 113 | 0 | none |
+| reddy2024_hfpef | 68 | 382 | 100 | evidence_recommendation_chain: 100 |
+| kalantar2023_ckd | 40 | 572 | 100 | definition_chain: 100 |
+| pastori2022_afib | 63 | 1,288 | 100 | method_result_chain: 100 |
+| saha2025_cardiovascular | 64 | 731 | 100 | background_gap_chain: 100 |
+
+### What broke
+- Pastori no longer has zero chains under the document-logic model, but many top chains
+  are near-duplicates around the same survey method/result/gap structure.
+- Some chain families are too broad: Kalantar collapses into definition chains and Saha
+  into background-gap chains. This is useful signal, but the frontend needs family-level
+  deduplication and diversity controls.
+- Sentence extraction still contains occasional PMC formatting fragments inside frames.
+  These are less damaging than metadata/reference artifacts, but they reduce readability.
+
+### What we learned
+- The original 0-chain result for Pastori was not because the article lacked logic; it was
+  because the older graph required exact entity-path connectivity. The survey article has
+  document logic: method -> measured GP behavior -> implementation gap.
+- Anchor specificity matters. A graph that treats `AF` and `stroke risk assessment tools`
+  equally will produce plausible-looking but shallow bridges.
+- Strict filtering is helpful. Weiss still has 0 chains, which is preferable to inventing
+  reasoning from abstract-only sparse text.
+- The frontend is now a useful inspection surface: selecting an article changes the
+  Document Logic tab to that article's exact generated chains.
+
+### What changed next
+- Next iteration should group chains into families by shared start/end frames and bridge
+  reasons, then display representative chains instead of 100 near-duplicates.
+- Add a diversity-aware ranking objective: top-N should include different chain types,
+  sections, and anchor families.
+- Add a richer frame taxonomy for non-clinical reasoning: citation/background,
+  measurement instrument, population/sample, statistical association, limitation,
+  implementation barrier, and policy recommendation.

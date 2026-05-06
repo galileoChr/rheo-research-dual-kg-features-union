@@ -1,0 +1,782 @@
+{
+  "chain_types": {
+    "method_result_chain": 100
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 36,
+    "role_contrasted_by": 9,
+    "role_indicates": 22,
+    "role_motivates": 19,
+    "role_produces": 20,
+    "role_reveals": 5,
+    "role_sets_context_for": 43,
+    "role_supports": 1,
+    "shared_anchor": 1078,
+    "text_adjacency": 55
+  },
+  "edges": 1288,
+  "frames": 63,
+  "roles": {
+    "background": 10,
+    "definition": 1,
+    "evidence": 1,
+    "gap": 7,
+    "method": 13,
+    "recommendation": 3,
+    "result": 16,
+    "statement": 12
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "af, risk, risk stratification tools, thromboprophylaxis, tools",
+          "source": "f0028",
+          "target": "f0056",
+          "type": "role_produces",
+          "weight": 0.98
+        },
+        {
+          "reason": "af",
+          "source": "f0056",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0056",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . dations supported by evidence (40.0%; 6/15) and online availability (33.3%; 5/15)."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2489
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0031",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "af, risk, risk stratification tools, thromboprophylaxis, tools",
+          "source": "f0028",
+          "target": "f0056",
+          "type": "role_produces",
+          "weight": 0.98
+        },
+        {
+          "reason": "af",
+          "source": "f0056",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0031",
+          "role": "method",
+          "section": "Procedures and data collection",
+          "text": "Before data collection, content validation for the survey tool was completed by four experts (three GPs and one cardiology clinical pharmacist)."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0056",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . dations supported by evidence (40.0%; 6/15) and online availability (33.3%; 5/15)."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2489
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines, thromboprophylaxis",
+          "source": "f0028",
+          "target": "f0052",
+          "type": "role_produces",
+          "weight": 0.968
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0052",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0052",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Fifteen (13.3%) respondents reported directly using clinical guidelines to guide thromboprophylaxis prescribing."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.246
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines, thromboprophylaxis",
+          "source": "f0028",
+          "target": "f0059",
+          "type": "role_produces",
+          "weight": 0.968
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0059",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0059",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Ninety\u2010eight respondents (86.7%) reported that their primary source of thromboprophylaxis\u2010related information was sources other than clinical guidelines."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.246
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0031",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines, thromboprophylaxis",
+          "source": "f0028",
+          "target": "f0052",
+          "type": "role_produces",
+          "weight": 0.968
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0052",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0031",
+          "role": "method",
+          "section": "Procedures and data collection",
+          "text": "Before data collection, content validation for the survey tool was completed by four experts (three GPs and one cardiology clinical pharmacist)."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0052",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Fifteen (13.3%) respondents reported directly using clinical guidelines to guide thromboprophylaxis prescribing."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.246
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0031",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines, thromboprophylaxis",
+          "source": "f0028",
+          "target": "f0059",
+          "type": "role_produces",
+          "weight": 0.968
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0059",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0031",
+          "role": "method",
+          "section": "Procedures and data collection",
+          "text": "Before data collection, content validation for the survey tool was completed by four experts (three GPs and one cardiology clinical pharmacist)."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0059",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Ninety\u2010eight respondents (86.7%) reported that their primary source of thromboprophylaxis\u2010related information was sources other than clinical guidelines."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.246
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "af, clinical guidelines",
+          "source": "f0028",
+          "target": "f0053",
+          "type": "role_produces",
+          "weight": 0.9374
+        },
+        {
+          "reason": "af, clinical guidelines",
+          "source": "f0053",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.9174
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0053",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "When asked about frequency of referring to clinical guidelines, one participant did not respond, while the remaining 14 participants reported using clinical guidelines when: managing patients newly diagnosed with AF (50%; 7/14); a clinical decision about anticoagulation is challenging or uncertain (42.9%; 6/14); or a new version of the clinical guideline is available (42.9%; 6/14) (Table 2 )."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2445
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0031",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "af, clinical guidelines",
+          "source": "f0028",
+          "target": "f0053",
+          "type": "role_produces",
+          "weight": 0.9374
+        },
+        {
+          "reason": "af, clinical guidelines",
+          "source": "f0053",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.9174
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0031",
+          "role": "method",
+          "section": "Procedures and data collection",
+          "text": "Before data collection, content validation for the survey tool was completed by four experts (three GPs and one cardiology clinical pharmacist)."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0053",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "When asked about frequency of referring to clinical guidelines, one participant did not respond, while the remaining 14 participants reported using clinical guidelines when: managing patients newly diagnosed with AF (50%; 7/14); a clinical decision about anticoagulation is challenging or uncertain (42.9%; 6/14); or a new version of the clinical guideline is available (42.9%; 6/14) (Table 2 )."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2445
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0028",
+          "target": "f0055",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0055",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0055",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "4 The most frequently identified strengths of respondents' preferred clinical guidelines were clear recommendations (60.0%; 9/15), easy to follow algorithms (40.0%; 6/15), detailed recommen"
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2321
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "gps",
+          "source": "f0026",
+          "target": "f0062",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "risk stratification tools",
+          "source": "f0062",
+          "target": "f0028",
+          "type": "shared_anchor",
+          "weight": 0.731
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0028",
+          "target": "f0057",
+          "type": "role_produces",
+          "weight": 0.9124
+        },
+        {
+          "reason": "clinical guidelines",
+          "source": "f0057",
+          "target": "f0061",
+          "type": "role_indicates",
+          "weight": 0.8924
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0026",
+          "role": "method",
+          "section": "Study design",
+          "text": "We conducted an online survey among GPs practising in general practices in Australia."
+        },
+        {
+          "frame_id": "f0062",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools . cal Benefits Scheme (PBS)] (17.5%; 17/97); and GPs' busy schedules (15.5%; 15/97) (Table 2 )."
+        },
+        {
+          "frame_id": "f0028",
+          "role": "method",
+          "section": "Study design",
+          "text": "16 The questionnaire contained 3 sections: A sociodemographic section; questions focused on GPs' self\u2010reported use of clinical guidelines and risk stratification tools in AF; and questions focused on the weight ascribed to different factors in GPs' decision\u2010making process in prescribing OACs (a scale of \u22125 to 5, where \u22125, 0 and 5 indicate highest weight against prescribing OACs, no weight in thromboprophylaxis decisions and highest weight towards prescribing OACs, respectively)."
+        },
+        {
+          "frame_id": "f0057",
+          "role": "result",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "Alternatively, the length of the clinical guidelines (20.0%; 3/15) was mentioned as the major limitation (Appendix 1 )."
+        },
+        {
+          "frame_id": "f0061",
+          "role": "gap",
+          "section": "Patterns of use of AF thromboprophylaxis guidelines and risk stratification tools",
+          "text": "25 The most common reasons against using clinical guidelines ( n = 97) were: too many AF clinical guidelines to choose from (34.0%; 33/97); too many clinical guidelines for different disease conditions (32.0%; 31/97); the very long and time\u2010consuming nature of reading the clinical guidelines (21.6%; 21/97); disagreements between different clinical guidelines (20.0%; 19/97); conflict with criteria for government subsidy [i.e., the Australian Pharmaceuti"
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "method",
+        "result",
+        "gap"
+      ],
+      "score": 2.2321
+    }
+  ]
+}

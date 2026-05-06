@@ -1,0 +1,1282 @@
+{
+  "edges": [
+    {
+      "reason": "adjacent in section",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0002",
+      "target": "f0003",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0003",
+      "target": "f0004",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0004",
+      "target": "f0005",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0005",
+      "target": "f0006",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0006",
+      "target": "f0007",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0007",
+      "target": "f0008",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0009",
+      "target": "f0010",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0010",
+      "target": "f0011",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0012",
+      "target": "f0013",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0013",
+      "target": "f0014",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0014",
+      "target": "f0015",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0015",
+      "target": "f0016",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0017",
+      "target": "f0018",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0018",
+      "target": "f0019",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0019",
+      "target": "f0020",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0020",
+      "target": "f0021",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0022",
+      "target": "f0023",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0023",
+      "target": "f0024",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0024",
+      "target": "f0025",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0025",
+      "target": "f0026",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "management",
+      "source": "f0000",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "management",
+      "source": "f0003",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "management",
+      "source": "f0000",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "management",
+      "source": "f0025",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "sepsis associated organ dysfunction",
+      "source": "f0003",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.822
+    },
+    {
+      "reason": "sepsis associated organ dysfunction",
+      "source": "f0025",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.822
+    },
+    {
+      "reason": "frcp c",
+      "source": "f0001",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "frcp c",
+      "source": "f0003",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "frcp",
+      "source": "f0002",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "frcp",
+      "source": "f0003",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0003",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0005",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0003",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0007",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0003",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0008",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0003",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0010",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0003",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0012",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0005",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0007",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0005",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0008",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0005",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0010",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0005",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0012",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0007",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0008",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0007",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0010",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0007",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0012",
+      "target": "f0007",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0008",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0010",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0008",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0012",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0010",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "hospital",
+      "source": "f0012",
+      "target": "f0010",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "child health",
+      "source": "f0004",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "child health",
+      "source": "f0018",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "united kingdom",
+      "source": "f0004",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "united kingdom",
+      "source": "f0008",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "canada",
+      "source": "f0006",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "canada",
+      "source": "f0012",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "mcmaster university",
+      "source": "f0006",
+      "target": "f0016",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "mcmaster university",
+      "source": "f0016",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0009",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0018",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0009",
+      "target": "f0022",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0022",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0009",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0026",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0018",
+      "target": "f0022",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0022",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0018",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0026",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0022",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "full text",
+      "source": "f0026",
+      "target": "f0022",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "flori",
+      "source": "f0015",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "flori",
+      "source": "f0017",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "critical care medicine",
+      "source": "f0018",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "critical care medicine",
+      "source": "f0020",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0003",
+      "target": "f0025",
+      "type": "lexical_attention",
+      "weight": 0.2727
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0025",
+      "target": "f0003",
+      "type": "lexical_attention",
+      "weight": 0.2727
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0007",
+      "target": "f0010",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0010",
+      "target": "f0007",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0007",
+      "target": "f0012",
+      "type": "lexical_attention",
+      "weight": 0.25
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0012",
+      "target": "f0007",
+      "type": "lexical_attention",
+      "weight": 0.25
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0009",
+      "target": "f0026",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0026",
+      "target": "f0009",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0010",
+      "target": "f0012",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0012",
+      "target": "f0010",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0014",
+      "target": "f0016",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0016",
+      "target": "f0014",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0014",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.3571
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0014",
+      "type": "lexical_attention",
+      "weight": 0.3571
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0014",
+      "target": "f0018",
+      "type": "lexical_attention",
+      "weight": 0.2083
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0018",
+      "target": "f0014",
+      "type": "lexical_attention",
+      "weight": 0.2083
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0015",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0015",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.2105
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0016",
+      "type": "lexical_attention",
+      "weight": 0.2105
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0017",
+      "target": "f0018",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0018",
+      "target": "f0017",
+      "type": "lexical_attention",
+      "weight": 0.1818
+    }
+  ],
+  "nodes": [
+    {
+      "anchors": [
+        "coronavirus disease",
+        "crit care med",
+        "era",
+        "management",
+        "online pccm perspectives perspective",
+        "pcc",
+        "pcc pediatric critical care medicine",
+        "pediatr crit care med pediatr",
+        "pediatric sepsis",
+        "pmc covid 19 collection pmc7597755 pmc7597755",
+        "surviving sepsis campaign",
+        "weiss scott",
+        "wolters kluwer"
+      ],
+      "id": "f0000",
+      "numbers": [
+        "3836 ",
+        "1529",
+        "7535 ",
+        "19 ",
+        "1 ",
+        "7597755 ",
+        "7597755 ",
+        "32886460 ",
+        "10.1097",
+        "0000000000002553 ",
+        "1 ",
+        "2019"
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Pediatr Crit Care Med Pediatr Crit Care Med 3836 phewolters PCC Pediatric Critical Care Medicine 1529-7535 pmc-is-collection-domain yes pmc-collection-title Wolters Kluwer - PMC COVID-19 Collection PMC7597755 PMC7597755.1 7597755 7597755 32886460 10.1097/PCC.0000000000002553 1 Online PCCM Perspectives Perspective of the Surviving Sepsis Campaign on the Management of Pediatric Sepsis in the Era of Coronavirus Disease 2019* Weiss Scott L."
+    },
+    {
+      "anchors": [
+        "alhazzani waleed md",
+        "bch",
+        "choong karen mb",
+        "faap",
+        "fccm",
+        "flori heidi",
+        "frcp c",
+        "frcpc",
+        "msc"
+      ],
+      "id": "f0001",
+      "numbers": [
+        "3 ",
+        "4 ",
+        "4 "
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "MD, FCCM, FAAP 3 Alhazzani Waleed MD, MSc, FRCPC 4 Choong Karen MB, BCh, MSc, FRCP(C) 4 Flori Heidi R."
+    },
+    {
+      "anchors": [
+        "bchir",
+        "fficm",
+        "frcp",
+        "frcpch",
+        "mrcp",
+        "nadel simon mbbs",
+        "nunnally mark",
+        "phd"
+      ],
+      "id": "f0002",
+      "numbers": [
+        "6 ",
+        "6 "
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "MB, BChir, FRCPCH, FFICM, PhD 6 Nadel Simon MBBS, MRCP, FRCP 6 Nunnally Mark E."
+    },
+    {
+      "anchors": [
+        "children",
+        "children taskforce",
+        "co chair",
+        "dsc",
+        "faap",
+        "facpe",
+        "frcp",
+        "frcp c",
+        "hospital",
+        "kissoon niranjan mb bs",
+        "management",
+        "mccm",
+        "medicine",
+        "pennsylvania perelman school",
+        "phc",
+        "philadelphia",
+        "sepsis associated organ dysfunction",
+        "septic shock",
+        "surviving sepsis campaign international guidelines",
+        "tissieres pierre md",
+        "university"
+      ],
+      "id": "f0003",
+      "numbers": [
+        "3 ",
+        "9 ",
+        "10 ",
+        "1 "
+      ],
+      "passage_id": "p002",
+      "role": "evidence",
+      "section": "Full Text",
+      "text": "PHC, FRCP 3 Tissieres Pierre MD, DSc (Co-Chair) 9 Kissoon Niranjan MB BS, MCCM, FRCP(C), FAAP, FACPE (Co-Chair) 10 for the Children\u2019s Surviving Sepsis Campaign International Guidelines for the Management of Septic Shock and Sepsis-Associated Organ Dysfunction in Children Taskforce 1 Children\u2019s Hospital of Philadelphia, University of Pennsylvania Perelman School of Medicine, Philadelphia, PA."
+    },
+    {
+      "anchors": [
+        "child health",
+        "great ormond street hospital",
+        "london",
+        "nihr biomedical research centre london",
+        "ucl great ormond street institute",
+        "united kingdom"
+      ],
+      "id": "f0004",
+      "numbers": [
+        "2 "
+      ],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "2 UCL Great Ormond Street Institute of Child Health, Great Ormond Street Hospital and NIHR Biomedical Research Centre London, London, United Kingdom."
+    },
+    {
+      "anchors": [
+        "boston",
+        "boston children",
+        "harvard medical school",
+        "hospital"
+      ],
+      "id": "f0005",
+      "numbers": [
+        "3 "
+      ],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "3 Boston Children\u2019s Hospital and Harvard Medical School, Boston, MA."
+    },
+    {
+      "anchors": [
+        "canada",
+        "hamilton",
+        "mcmaster university"
+      ],
+      "id": "f0006",
+      "numbers": [
+        "4 "
+      ],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "4 McMaster University, Hamilton, ON, Canada."
+    },
+    {
+      "anchors": [
+        "ann arbor",
+        "hospital",
+        "mott children"
+      ],
+      "id": "f0007",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Mott Children\u2019s Hospital, Ann Arbor, MI."
+    },
+    {
+      "anchors": [
+        "addenbrooke",
+        "cambridge",
+        "hospital",
+        "london",
+        "united kingdom"
+      ],
+      "id": "f0008",
+      "numbers": [
+        "6 "
+      ],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "6 Addenbrooke\u2019s Hospital, Cambridge, London, United Kingdom."
+    },
+    {
+      "anchors": [
+        "center",
+        "full text",
+        "new york"
+      ],
+      "id": "f0009",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Full Text . dical Center, New York, NY."
+    },
+    {
+      "anchors": [
+        "brisbane",
+        "hospital",
+        "qld",
+        "queensland",
+        "queensland children",
+        "the university"
+      ],
+      "id": "f0010",
+      "numbers": [
+        "8 "
+      ],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "8 The University of Queensland and Queensland Children\u2019s Hospital, Brisbane, QLD, Australia."
+    },
+    {
+      "anchors": [
+        "assistance publique hopitaux",
+        "france",
+        "paris",
+        "paris saclay university hospitals"
+      ],
+      "id": "f0011",
+      "numbers": [
+        "9 "
+      ],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "9 Paris Saclay University Hospitals, Assistance Publique Hopitaux de Paris, Paris, France."
+    },
+    {
+      "anchors": [
+        "british columbia children",
+        "canada",
+        "hospital",
+        "vancouver"
+      ],
+      "id": "f0012",
+      "numbers": [
+        "10 "
+      ],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "10 British Columbia Children\u2019s Hospital, Vancouver, BC, Canada."
+    },
+    {
+      "anchors": [
+        "e mail",
+        "for",
+        "weisss"
+      ],
+      "id": "f0013",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "For information regarding this article, E-mail: WeissS@email.chop.edu Dr."
+    },
+    {
+      "anchors": [
+        "general medical sciences k23gm110496",
+        "national institute",
+        "weiss"
+      ],
+      "id": "f0014",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Weiss\u2019s institution received funding from National Institute of General Medical Sciences K23GM110496."
+    },
+    {
+      "anchors": [
+        "agus",
+        "flori",
+        "health",
+        "national institutes"
+      ],
+      "id": "f0015",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Agus and Flori received support for article research from the National Institutes of Health."
+    },
+    {
+      "anchors": [
+        "academic health science centre alternative",
+        "choong",
+        "funding plan innovation fund",
+        "mcmaster university"
+      ],
+      "id": "f0016",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Choong\u2019s institution received funding from Academic Health Science Centre Alternative Funding Plan Innovation Fund; and she received funding from McMaster University."
+    },
+    {
+      "anchors": [
+        "blo",
+        "flori",
+        "lung",
+        "national heart"
+      ],
+      "id": "f0017",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Flori\u2019s institution received funding from the National Heart, Lung, and Blo"
+    },
+    {
+      "anchors": [
+        "child health",
+        "critical care medicine",
+        "eunice kennedy shriver national institute",
+        "full text",
+        "human development",
+        "institute",
+        "society"
+      ],
+      "id": "f0018",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Full Text . od Institute and Eunice Kennedy Shriver National Institute of Child Health and Human Development and she received funding from the Society of Critical Care Medicine."
+    },
+    {
+      "anchors": [],
+      "id": "f0019",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "The remaining authors have disclosed that they do not have any potential conflicts of interest."
+    },
+    {
+      "anchors": [
+        "copyright",
+        "critical care medicine",
+        "critical care societies",
+        "pediatric intensive",
+        "pmc open access subset",
+        "society",
+        "this",
+        "world federation"
+      ],
+      "id": "f0020",
+      "numbers": [
+        "27 ",
+        "7 ",
+        "2020 ",
+        "11 ",
+        "2020 ",
+        "21 ",
+        "11 ",
+        "367901 ",
+        "30 ",
+        "10 ",
+        "2020 ",
+        "30 ",
+        "10 ",
+        "2020 ",
+        "28 ",
+        "04 ",
+        "2024 ",
+        "2020 ",
+        "2020 "
+      ],
+      "passage_id": "p004",
+      "role": "method",
+      "section": "Full Text",
+      "text": "27 7 2020 11 2020 21 11 367901 e1031 e1037 30 10 2020 30 10 2020 28 04 2024 Copyright \u00a9 2020 by the Society of Critical Care Medicine and the World Federation of Pediatric Intensive and Critical Care Societies 2020 This article is made available via the PMC Open Access Subset for unrestricted re-use and analyses in any form or by any means with acknowledgement of the original source."
+    },
+    {
+      "anchors": [
+        "covid 19"
+      ],
+      "id": "f0021",
+      "numbers": [
+        "19 "
+      ],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "These permissions are granted for the duration of the COVID-19 pandemic or until permissions are revoked in writing."
+    },
+    {
+      "anchors": [
+        "europe pmc",
+        "full text",
+        "pmc"
+      ],
+      "id": "f0022",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Full Text . ns, PMC is granted a perpetual license to make this article available via PMC and Europe PMC, consistent with existing copyright protections."
+    },
+    {
+      "anchors": [
+        "severe"
+      ],
+      "id": "f0023",
+      "numbers": [
+        "2 ",
+        "2019 "
+      ],
+      "passage_id": "p005",
+      "role": "definition",
+      "section": "Full Text",
+      "text": "Severe acute respiratory syndrome coronavirus 2 is a novel cause of organ dysfunction in children, presenting as either coronavirus disease 2019 with sepsis and/or respiratory failure or a hyperinflammatory shock syndrome."
+    },
+    {
+      "anchors": [
+        "clinicians"
+      ],
+      "id": "f0024",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "evidence",
+      "section": "Full Text",
+      "text": "Clinicians must now consider these diagnoses when evaluating children for septic shock and sepsis-associated organ dysfunction."
+    },
+    {
+      "anchors": [
+        "children",
+        "management",
+        "sepsis associated organ dysfunction",
+        "septic shock",
+        "the surviving sepsis campaign international"
+      ],
+      "id": "f0025",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "evidence",
+      "section": "Full Text",
+      "text": "The Surviving Sepsis Campaign International Guidelines for the Management of Septic Shock and Sepsis-associated Organ Dysfunction in Children provide an appropriate framework for the early recognition and initial resuscitation of children with sepsis or septic shock caused by all pathogens, including sever"
+    },
+    {
+      "anchors": [
+        "full text"
+      ],
+      "id": "f0026",
+      "numbers": [
+        "2"
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "Full Text . e acute respiratory syndrome coronavirus 2."
+    },
+    {
+      "anchors": [
+        "status online only"
+      ],
+      "id": "f0027",
+      "numbers": [
+        "2019 ",
+        "2019 ",
+        "2 ",
+        "0 "
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Full Text",
+      "text": "However, the potential benefits of select adjunctive therapies may differ from non-coronavirus disease 2019 sepsis. children coronavirus disease 2019 sepsis septic shock severe acute respiratory syndrome coronavirus 2 pmc-status-qastatus 0 pmc-status-live yes pmc-status-embargo no pmc-status-released yes pmc-prop-open-access no pmc-prop-olf no pmc-prop-manuscript no pmc-prop-legally-suppressed no pmc-prop-has-pdf yes pmc-prop-has-supplement no pmc-prop-pdf-only no pmc-prop-suppress-copyright no pmc-prop-is-real-version no pmc-prop-is-scanned-article no pmc-prop-preprint no pmc-prop-in-epmc yes STATUS ONLINE-ONLY"
+    }
+  ]
+}

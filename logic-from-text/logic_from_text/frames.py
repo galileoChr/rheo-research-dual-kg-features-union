@@ -39,6 +39,7 @@ ANCHOR_STOPWORDS = {
     "section",
     "study",
     "table",
+    "the",
     "these",
     "those",
 }

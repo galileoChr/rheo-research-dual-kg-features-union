@@ -1,0 +1,5943 @@
+{
+  "edges": [
+    {
+      "reason": "adjacent in section",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0002",
+      "target": "f0003",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0003",
+      "target": "f0004",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0005",
+      "target": "f0006",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0006",
+      "target": "f0007",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0007",
+      "target": "f0008",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0010",
+      "target": "f0011",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0014",
+      "target": "f0015",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0015",
+      "target": "f0016",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0017",
+      "target": "f0018",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0019",
+      "target": "f0020",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0020",
+      "target": "f0021",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0022",
+      "target": "f0023",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0024",
+      "target": "f0025",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0025",
+      "target": "f0026",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0027",
+      "target": "f0028",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0028",
+      "target": "f0029",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0029",
+      "target": "f0030",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0030",
+      "target": "f0031",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0031",
+      "target": "f0032",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0032",
+      "target": "f0033",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0033",
+      "target": "f0034",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0034",
+      "target": "f0035",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0035",
+      "target": "f0036",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0036",
+      "target": "f0037",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0037",
+      "target": "f0038",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0038",
+      "target": "f0039",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0039",
+      "target": "f0040",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0040",
+      "target": "f0041",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0041",
+      "target": "f0042",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0042",
+      "target": "f0043",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0043",
+      "target": "f0044",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0045",
+      "target": "f0046",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0046",
+      "target": "f0047",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0047",
+      "target": "f0048",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0048",
+      "target": "f0049",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0049",
+      "target": "f0050",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0050",
+      "target": "f0051",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0051",
+      "target": "f0052",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0053",
+      "target": "f0054",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0054",
+      "target": "f0055",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0055",
+      "target": "f0056",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0056",
+      "target": "f0057",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0057",
+      "target": "f0058",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0058",
+      "target": "f0059",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0059",
+      "target": "f0060",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0060",
+      "target": "f0061",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0061",
+      "target": "f0062",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0062",
+      "target": "f0063",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0001",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0011",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0013",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0000",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0001",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0001",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0001",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0011",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0013",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0011",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0013",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0012",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0013",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0046",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "risk",
+      "source": "f0001",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvds",
+      "source": "f0002",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvds",
+      "source": "f0021",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0002",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0003",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0021",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0023",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "saudi",
+      "source": "f0030",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0049",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0033",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0049",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0053",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0053",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0055",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0057",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0057",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0059",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0059",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0060",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0062",
+      "target": "f0063",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0063",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0011",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0013",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0014",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0020",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0048",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0051",
+      "target": "f0062",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0062",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "cvds",
+      "source": "f0002",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvds",
+      "source": "f0019",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvds",
+      "source": "f0019",
+      "target": "f0021",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvds",
+      "source": "f0021",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "with",
+      "source": "f0002",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "with",
+      "source": "f0051",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0004",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0013",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0004",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0019",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0004",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0030",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0004",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0049",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0013",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0019",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0013",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0030",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0013",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0049",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0019",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0030",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0019",
+      "target": "f0049",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi",
+      "source": "f0049",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "development",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "development",
+      "source": "f0009",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0008",
+      "target": "f0031",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "grade",
+      "source": "f0031",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0008",
+      "target": "f0033",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendation",
+      "source": "f0033",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0008",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0015",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0015",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0020",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0026",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0027",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0035",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "recommendations",
+      "source": "f0044",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0013",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0025",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0013",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0037",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0013",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0038",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0013",
+      "target": "f0056",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0056",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0025",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0037",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0025",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0038",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0025",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0046",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0025",
+      "target": "f0056",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0056",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "task force",
+      "source": "f0037",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0038",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "af",
+      "source": "f0037",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0046",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0037",
+      "target": "f0056",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0056",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0038",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0046",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0038",
+      "target": "f0056",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0056",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0046",
+      "target": "f0056",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0056",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0013",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0013",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0014",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0014",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0017",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0017",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0020",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0020",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0023",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0046",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0046",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0048",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0051",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0054",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0055",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0055",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0058",
+      "target": "f0060",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cvd",
+      "source": "f0060",
+      "target": "f0058",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0026",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0028",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0037",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0019",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0026",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0028",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0037",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0024",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0024",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "task force",
+      "source": "f0026",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0028",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "guideline support team",
+      "source": "f0026",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "guideline support team",
+      "source": "f0037",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.731
+    },
+    {
+      "reason": "guideline",
+      "source": "f0026",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0026",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "task force",
+      "source": "f0028",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0037",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "guideline",
+      "source": "f0028",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0028",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0037",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0037",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0041",
+      "target": "f0054",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "guideline",
+      "source": "f0054",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "healthcare consultancy",
+      "source": "f0025",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "healthcare consultancy",
+      "source": "f0028",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0026",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0036",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0026",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0038",
+      "target": "f0026",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0028",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0036",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0028",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0038",
+      "target": "f0028",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0036",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0037",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0036",
+      "target": "f0038",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "task force",
+      "source": "f0038",
+      "target": "f0036",
+      "type": "shared_anchor",
+      "weight": 0.627
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0045",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0047",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0045",
+      "target": "f0050",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0050",
+      "target": "f0045",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0047",
+      "target": "f0050",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cardiovascular",
+      "source": "f0050",
+      "target": "f0047",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0006",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "ascvd, saudi arabia",
+      "source": "f0001",
+      "target": "f0013",
+      "type": "role_motivates",
+      "weight": 0.9494
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0014",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0020",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0024",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0001",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.7244
+    },
+    {
+      "reason": "with",
+      "source": "f0002",
+      "target": "f0051",
+      "type": "role_indicates",
+      "weight": 0.923
+    },
+    {
+      "reason": "ascvd",
+      "source": "f0003",
+      "target": "f0013",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0005",
+      "target": "f0025",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0025",
+      "target": "f0005",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0006",
+      "target": "f0051",
+      "type": "role_contrasted_by",
+      "weight": 0.8244
+    },
+    {
+      "reason": "ascvd, saudi arabia",
+      "source": "f0011",
+      "target": "f0013",
+      "type": "role_motivates",
+      "weight": 0.9494
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0014",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0020",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0024",
+      "type": "role_motivates",
+      "weight": 0.9244
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0011",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.7244
+    },
+    {
+      "reason": "cvd, saudi arabia",
+      "source": "f0013",
+      "target": "f0051",
+      "type": "role_contrasted_by",
+      "weight": 0.8494
+    },
+    {
+      "reason": "cvd, saudi arabia",
+      "source": "f0014",
+      "target": "f0051",
+      "type": "role_contrasted_by",
+      "weight": 0.8494
+    },
+    {
+      "reason": "cvd, saudi arabia",
+      "source": "f0020",
+      "target": "f0051",
+      "type": "role_contrasted_by",
+      "weight": 0.8494
+    },
+    {
+      "reason": "same section",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.683
+    },
+    {
+      "reason": "cvd",
+      "source": "f0023",
+      "target": "f0054",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "saudi arabia",
+      "source": "f0024",
+      "target": "f0051",
+      "type": "role_contrasted_by",
+      "weight": 0.8244
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "lexical_attention",
+      "weight": 0.1852
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0027",
+      "target": "f0026",
+      "type": "lexical_attention",
+      "weight": 0.1852
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0035",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0037",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0039",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0040",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0041",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0030",
+      "target": "f0044",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.683
+    },
+    {
+      "reason": "cvd",
+      "source": "f0030",
+      "target": "f0054",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0035",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0037",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0039",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0040",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0041",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "same section",
+      "source": "f0033",
+      "target": "f0044",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0045",
+      "target": "f0047",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0047",
+      "target": "f0045",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0045",
+      "target": "f0050",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0050",
+      "target": "f0045",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0047",
+      "target": "f0050",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0050",
+      "target": "f0047",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "cvd, saudi arabia",
+      "source": "f0048",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.7494
+    },
+    {
+      "reason": "cvd",
+      "source": "f0048",
+      "target": "f0054",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "same section",
+      "source": "f0049",
+      "target": "f0051",
+      "type": "role_sets_context_for",
+      "weight": 0.62
+    },
+    {
+      "reason": "cvd",
+      "source": "f0051",
+      "target": "f0054",
+      "type": "role_motivates",
+      "weight": 0.883
+    },
+    {
+      "reason": "same section",
+      "source": "f0053",
+      "target": "f0054",
+      "type": "role_motivates",
+      "weight": 0.82
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0053",
+      "target": "f0057",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0057",
+      "target": "f0053",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0053",
+      "target": "f0059",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0059",
+      "target": "f0053",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0053",
+      "target": "f0062",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0062",
+      "target": "f0053",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0057",
+      "target": "f0059",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0059",
+      "target": "f0057",
+      "type": "lexical_attention",
+      "weight": 1.0
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0057",
+      "target": "f0062",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0062",
+      "target": "f0057",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0059",
+      "target": "f0062",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0062",
+      "target": "f0059",
+      "type": "lexical_attention",
+      "weight": 0.2778
+    }
+  ],
+  "nodes": [
+    {
+      "anchors": [
+        "ascvd",
+        "atherosclerotic"
+      ],
+      "id": "f0000",
+      "numbers": [],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Deftnition and rationale",
+      "text": "Atherosclerotic cardiovascular disease (ASCVD) remains one of the most significant health challenges worldwide."
+    },
+    {
+      "anchors": [
+        "ascvd",
+        "risk",
+        "saudi arabia"
+      ],
+      "id": "f0001",
+      "numbers": [
+        "1"
+      ],
+      "passage_id": "p001",
+      "role": "background",
+      "section": "Deftnition and rationale",
+      "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+    },
+    {
+      "anchors": [
+        "cvds",
+        "risk",
+        "with"
+      ],
+      "id": "f0002",
+      "numbers": [
+        "45",
+        "2"
+      ],
+      "passage_id": "p001",
+      "role": "result",
+      "section": "Deftnition and rationale",
+      "text": "With cardiovascular diseases (CVDs) accounting for about 45% of all deaths in the country, it has become clear that preventive measures and effective risk management strategies are urgently needed [ 2 ]."
+    },
+    {
+      "anchors": [
+        "ascvd",
+        "cardiovascular diseases prevention",
+        "national heart center saudi heart association",
+        "risk",
+        "risk assessment"
+      ],
+      "id": "f0003",
+      "numbers": [
+        "2025 "
+      ],
+      "passage_id": "p001",
+      "role": "background",
+      "section": "Deftnition and rationale",
+      "text": "The rationale behind the National Heart Center/Saudi Heart Association 2025 Guidelines for Cardiovascular Diseases Prevention and Risk Assessment is to address this escalating health concern by providing a comprehensive framework for the prevention, early detection, and management of ASCVD, specifically tailored to t"
+    },
+    {
+      "anchors": [
+        "deftnition",
+        "saudi"
+      ],
+      "id": "f0004",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Deftnition and rationale",
+      "text": "Deftnition and rationale . he needs of the Saudi population."
+    },
+    {
+      "anchors": [
+        "the guidelines"
+      ],
+      "id": "f0005",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Development",
+      "text": "The Guidelines were developed by a multidisciplinary task force consisting of local and international experts from a variety of healthcare disciplines."
+    },
+    {
+      "anchors": [
+        "saudi arabia"
+      ],
+      "id": "f0006",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Development",
+      "text": "These experts integrated the most current evidence from global research with data specific to Saudi Arabia\u2019s population, ensuring that the guidelines would be culturally relevant and scientifically robust."
+    },
+    {
+      "anchors": [],
+      "id": "f0007",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Development",
+      "text": "The development process involved a rigorous evaluation of existing clinical practices, consultations with national healthcare leaders, and the incorporation of findings from national epidemiological studies."
+    },
+    {
+      "anchors": [
+        "development",
+        "evaluation",
+        "grade",
+        "grading",
+        "recommendation",
+        "recommendations",
+        "recommendations assessment"
+      ],
+      "id": "f0008",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "recommendation",
+      "section": "Development",
+      "text": "The task force utilized advanced methodologies, including GRADE (Grading of Recommendations Assessment, Development, and Evaluation), to ensure that the recommendations were based on high-quality evidence and that each recommendation"
+    },
+    {
+      "anchors": [
+        "development"
+      ],
+      "id": "f0009",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Development",
+      "text": "Development . was carefully graded according to its strength and relevance to clinical practice."
+    },
+    {
+      "anchors": [],
+      "id": "f0010",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "recommendation",
+      "section": "Cost-effectiveness",
+      "text": "The guidelines are designed to be cost-effective by emphasizing preventive measures and evidence-based interventions that can be widely implemented across healthcare systems."
+    },
+    {
+      "anchors": [
+        "ascvd",
+        "interventions",
+        "saudi arabia"
+      ],
+      "id": "f0011",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "background",
+      "section": "Cost-effectiveness",
+      "text": "Interventions such as lifestyle modification (e.g., smoking cessation, dietary changes, and increased physical activity) and the use of generic medications for managing dyslipidemia, hypertension, and diabetes mellitus are central to reducing the financial burden of ASCVD in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "ascvd"
+      ],
+      "id": "f0012",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Cost-effectiveness",
+      "text": "The focus on prevention and early detection helps to avoid costly treatments for advanced ASCVD stages and potentially reduces long-term healthcare expenditures."
+    },
+    {
+      "anchors": [
+        "af",
+        "ascvd",
+        "cvd",
+        "saudi",
+        "saudi arabia"
+      ],
+      "id": "f0013",
+      "numbers": [],
+      "passage_id": "p006",
+      "role": "recommendation",
+      "section": "Target Audience",
+      "text": "The target audience for these guidelines includes all healthcare professionals involved in the management of ASCVD patients (including cardiologists, non-cardiologists, nursing staff, and pharmacists), policymakers involved in developing Saudi national population health programs, and healthcare leaders planning for CVD prevention and management in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "cardiovascular prevention guidelines",
+        "cvd",
+        "nhc",
+        "saudi arabia",
+        "sha"
+      ],
+      "id": "f0014",
+      "numbers": [
+        "2025 "
+      ],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "What is New?",
+      "text": "The first edition of the NHC /SHA 2025 Cardiovascular Prevention Guidelines introduces significant advancements, establishing a new benchmark for CVD prevention and management in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0015",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "What is New?",
+      "text": "These guidelines reflect the latest global evidence while tailoring recommendations to the unique needs of the local population."
+    },
+    {
+      "anchors": [],
+      "id": "f0016",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "statement",
+      "section": "What is New?",
+      "text": "A major focus is on multidisciplinary care teams, highlighting the roles of the physicians, care coordinators, and patients in setting and collaboratively achieving treatment goals through medical and non-pharmacological interventions."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "this"
+      ],
+      "id": "f0017",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "statement",
+      "section": "What is New?",
+      "text": "This patient-centered strategy supports a comprehensive and effective CVD prevention and management approach."
+    },
+    {
+      "anchors": [
+        "key"
+      ],
+      "id": "f0018",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "What is New?",
+      "text": "Key updates in the guidelines include:"
+    },
+    {
+      "anchors": [
+        "cvds",
+        "guideline",
+        "hcps",
+        "saudi"
+      ],
+      "id": "f0019",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "recommendation",
+      "section": "Purpose and scope",
+      "text": "The primary aim of this guideline is to provide a structured, evidence-based framework for the prevention and management of CVDs tailored to the Saudi population and healthcare providers (HCPs)."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "recommendations",
+        "saudi arabia"
+      ],
+      "id": "f0020",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "recommendation",
+      "section": "Purpose and scope",
+      "text": "By incorporating insights from local research and addressing regional evidence gaps, the guidelines address both primary and secondary CVD prevention strategies, with recommendations designed to be implemented across various healthcare settings in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "cvds",
+        "risk"
+      ],
+      "id": "f0021",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "background",
+      "section": "Purpose and scope",
+      "text": "By targeting modifiable risk factors, enhancing screening and early detection, optimizing resource allocation and utilization, and providing structured management plans, these guidelines will help to reduce the prevalence and impact of CVDs."
+    },
+    {
+      "anchors": [
+        "additionally"
+      ],
+      "id": "f0022",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "recommendation",
+      "section": "Purpose and scope",
+      "text": "Additionally, these guidelines will help promote public health by emphasizing lifestyle modifications"
+    },
+    {
+      "anchors": [
+        "cvd",
+        "purpose",
+        "risk"
+      ],
+      "id": "f0023",
+      "numbers": [],
+      "passage_id": "p009",
+      "role": "background",
+      "section": "Purpose and scope",
+      "text": "Purpose and scope . , community health programs, and public awareness campaigns to tackle CVD risk factors."
+    },
+    {
+      "anchors": [
+        "guideline",
+        "saudi arabia"
+      ],
+      "id": "f0024",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The guideline was developed by a multidisciplinary group of experts, including cardiologists, public health specialists, and epidemiologists from various healthcare sectors in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "advocacy",
+        "af",
+        "healthcare consultancy",
+        "the task force"
+      ],
+      "id": "f0025",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The Task Force was supported by an international team contracted by Advocacy for HealthCare Consultancy, responsible for evidence searches, administrative support, and guidelines drafting."
+    },
+    {
+      "anchors": [
+        "communication",
+        "guideline",
+        "guideline support team",
+        "recommendations",
+        "task force",
+        "whatsapp"
+      ],
+      "id": "f0026",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Communication between the Task Force and the Guideline Support Team was primarily via email and WhatsApp, with remote working sessions held to define the scope, prioritize outcomes, and form recommendations."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0027",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "A series of working sessions was conducted to select clinical questions, prioritize outcomes, and formulate recommendations."
+    },
+    {
+      "anchors": [
+        "advocacy",
+        "funding",
+        "guideline",
+        "healthcare consultancy",
+        "task force"
+      ],
+      "id": "f0028",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Funding for the guideline development was provided through a contract between Advocacy for HealthCare Consultancy and another organization, and no financial incentives were provided to Task Force members."
+    },
+    {
+      "anchors": [
+        "all"
+      ],
+      "id": "f0029",
+      "numbers": [],
+      "passage_id": "p011",
+      "role": "statement",
+      "section": "Methods",
+      "text": "All participants declared potential conflicts of interest, which were reviewed to ensure impartiality in the development process."
+    },
+    {
+      "anchors": [
+        "cardiology",
+        "cvd",
+        "esc guidelines",
+        "european society",
+        "risk",
+        "saudi",
+        "the cvd task force"
+      ],
+      "id": "f0030",
+      "numbers": [
+        "2021 "
+      ],
+      "passage_id": "p011",
+      "role": "background",
+      "section": "Methods",
+      "text": "The CVD Task Force used the 2021 European Society of Cardiology (ESC) Guidelines on CVD prevention as the primary source for clinical questions due to their relevance to the Saudi healthcare setting, particularly in CVD burden and lifestyle-related risk factors."
+    },
+    {
+      "anchors": [
+        "grade",
+        "january",
+        "medline",
+        "october",
+        "pubmed"
+      ],
+      "id": "f0031",
+      "numbers": [
+        "2023 ",
+        "2025"
+      ],
+      "passage_id": "p011",
+      "role": "statement",
+      "section": "Methods",
+      "text": "A systematic search on the MEDLINE database through PubMed ( from October 2023 to January 2025 ) for local and international evidence was conducted, and studies were reviewed using the GRADE methodology"
+    },
+    {
+      "anchors": [
+        "methods"
+      ],
+      "id": "f0032",
+      "numbers": [],
+      "passage_id": "p012",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Methods . , ensuring a robust and comprehensive evidence synthesis."
+    },
+    {
+      "anchors": [
+        "recommendation",
+        "risk",
+        "the class"
+      ],
+      "id": "f0033",
+      "numbers": [
+        "1"
+      ],
+      "passage_id": "p012",
+      "role": "background",
+      "section": "Methods",
+      "text": "The Class of Recommendation indicates the strength of the recommendation, based on the estimated magnitude of the benefit-to-risk ratio ( Table 1 )."
+    },
+    {
+      "anchors": [
+        "evidence",
+        "the level"
+      ],
+      "id": "f0034",
+      "numbers": [
+        "2"
+      ],
+      "passage_id": "p012",
+      "role": "statement",
+      "section": "Methods",
+      "text": "The Level of Evidence rates and the quality of scientific evidence supporting the intervention were based on the type, quantity, and consistency of data from clinical trials and other sources ( Table 2 )."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0035",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Recommendations were formulated based on the evidence."
+    },
+    {
+      "anchors": [
+        "consensus",
+        "task force"
+      ],
+      "id": "f0036",
+      "numbers": [
+        "70"
+      ],
+      "passage_id": "p013",
+      "role": "result",
+      "section": "Methods",
+      "text": "Consensus for each clinical question was achieved when at least 70% of Task Force members were in agreement."
+    },
+    {
+      "anchors": [
+        "af",
+        "guideline",
+        "guideline support team",
+        "task force"
+      ],
+      "id": "f0037",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The guideline draft was created by the Guideline Support Team, incorporating the evidence and Task Force input."
+    },
+    {
+      "anchors": [
+        "af",
+        "after",
+        "task force"
+      ],
+      "id": "f0038",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "statement",
+      "section": "Methods",
+      "text": "After review by the Task Force, the draft was submitted to two external independent reviewers for further review and feedback."
+    },
+    {
+      "anchors": [
+        "decision making"
+      ],
+      "id": "f0039",
+      "numbers": [],
+      "passage_id": "p013",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The finalized guidelines are intended to assist healthcare professionals in decision-making, allowing for flexibility based on individual patient needs and the specific circumstances of clinical practice."
+    },
+    {
+      "anchors": [],
+      "id": "f0040",
+      "numbers": [],
+      "passage_id": "p014",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "The full description of our guidelines development methodology is presented in Appendix A ."
+    },
+    {
+      "anchors": [
+        "also",
+        "guideline"
+      ],
+      "id": "f0041",
+      "numbers": [],
+      "passage_id": "p014",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "Also, all data underlying the evidence syntheses presented in this guideline are provided as manuscript appendices."
+    },
+    {
+      "anchors": [
+        "chapter",
+        "chapter specific pico"
+      ],
+      "id": "f0042",
+      "numbers": [
+        "4",
+        "5",
+        "6"
+      ],
+      "passage_id": "p014",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Chapter-specific PICO frameworks used to guide literature identification and synthesis are available in Appendix B (Chapter 4), Appendix C ( Chapter 5 ), and Appendix D (Chapter 6)."
+    },
+    {
+      "anchors": [
+        "chapters",
+        "gradepro"
+      ],
+      "id": "f0043",
+      "numbers": [
+        "5 ",
+        "6"
+      ],
+      "passage_id": "p014",
+      "role": "statement",
+      "section": "Methods",
+      "text": "Appendix E contains the complete set of GRADEpro outputs, including evidence profiles, certainty assessments, and evidence-to-decision tables for Chapters 5 and 6."
+    },
+    {
+      "anchors": [
+        "recommendations"
+      ],
+      "id": "f0044",
+      "numbers": [],
+      "passage_id": "p014",
+      "role": "recommendation",
+      "section": "Methods",
+      "text": "These files provide full transparency into the review process, data extraction, and evidence grading methodology supporting the recommendations."
+    },
+    {
+      "anchors": [
+        "cardiovascular"
+      ],
+      "id": "f0045",
+      "numbers": [],
+      "passage_id": "p015",
+      "role": "statement",
+      "section": "Cardiovascular diseases in transition",
+      "text": "Cardiovascular diseases in transition ."
+    },
+    {
+      "anchors": [
+        "af",
+        "ascvd",
+        "cad",
+        "cvd",
+        "pad"
+      ],
+      "id": "f0046",
+      "numbers": [],
+      "passage_id": "p015",
+      "role": "statement",
+      "section": "Cardiovascular diseases in transition",
+      "text": "CVD is an umbrella term encompassing various conditions affecting the heart and blood vessels, while ASCVD specifically refers to a subset of CVD caused by atherosclerosis in the arteries, such as coronary artery disease (CAD), peripheral artery disease (PAD), and cerebrovascular disease."
+    },
+    {
+      "anchors": [
+        "cardiovascular"
+      ],
+      "id": "f0047",
+      "numbers": [],
+      "passage_id": "p016",
+      "role": "statement",
+      "section": "Cardiovascular diseases in transition",
+      "text": "Cardiovascular diseases in transition ."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "saudi arabia"
+      ],
+      "id": "f0048",
+      "numbers": [],
+      "passage_id": "p016",
+      "role": "background",
+      "section": "Cardiovascular diseases in transition",
+      "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+    },
+    {
+      "anchors": [
+        "both",
+        "risk",
+        "saudi"
+      ],
+      "id": "f0049",
+      "numbers": [
+        "1"
+      ],
+      "passage_id": "p016",
+      "role": "background",
+      "section": "Cardiovascular diseases in transition",
+      "text": "Both modifiable and non-modifiable cardiovascular risk factors are highly prevalent among Saudi nationals and foreign residents [ 1 ]."
+    },
+    {
+      "anchors": [
+        "cardiovascular"
+      ],
+      "id": "f0050",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "statement",
+      "section": "Cardiovascular diseases in transition",
+      "text": "Cardiovascular diseases in transition ."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "saudi arabia",
+        "with"
+      ],
+      "id": "f0051",
+      "numbers": [],
+      "passage_id": "p017",
+      "role": "gap",
+      "section": "Cardiovascular diseases in transition",
+      "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+    },
+    {
+      "anchors": [
+        "current"
+      ],
+      "id": "f0052",
+      "numbers": [
+        "15 "
+      ],
+      "passage_id": "p017",
+      "role": "method",
+      "section": "Cardiovascular diseases in transition",
+      "text": "Current insights are predominantly derived from observational research, including cohort and cross-sectional studies, as well as exploratory analyses and review articles that were published in the last 15 years."
+    },
+    {
+      "anchors": [
+        "risk"
+      ],
+      "id": "f0053",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "The causal pathways framework of cardiovascular disease risk factors ."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "guideline",
+        "this"
+      ],
+      "id": "f0054",
+      "numbers": [
+        "18 "
+      ],
+      "passage_id": "p018",
+      "role": "recommendation",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "risk",
+        "understanding"
+      ],
+      "id": "f0055",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "Understanding the epidemiology of CVD, the interactions among its risk factors, and the acquired susceptibility to the disease is fundamental to effective prevention and management."
+    },
+    {
+      "anchors": [
+        "af",
+        "utilizing"
+      ],
+      "id": "f0056",
+      "numbers": [],
+      "passage_id": "p018",
+      "role": "statement",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "Utilizing appropriate causal models is essential, as gaps in knowledge regarding causal pathways can hinder the identification of contributing factors and, consequently, affect the design of effective public health interventions."
+    },
+    {
+      "anchors": [
+        "risk"
+      ],
+      "id": "f0057",
+      "numbers": [],
+      "passage_id": "p019",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "The causal pathways framework of cardiovascular disease risk factors ."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "epidemiologists"
+      ],
+      "id": "f0058",
+      "numbers": [],
+      "passage_id": "p019",
+      "role": "statement",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "Epidemiologists and medical practitioners are encouraged to focus on factors that induce acquired susceptibility to disease, highlight the role of multiple exposures and their sequence in determining CVD, and examine their interaction through models of biological causation."
+    },
+    {
+      "anchors": [
+        "risk"
+      ],
+      "id": "f0059",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "The causal pathways framework of cardiovascular disease risk factors ."
+    },
+    {
+      "anchors": [
+        "cvd",
+        "for",
+        "risk"
+      ],
+      "id": "f0060",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "For complex chronic diseases like CVD, adopting a framework that incorporates multiple causative risk factors is crucial for understanding etiology."
+    },
+    {
+      "anchors": [
+        "such"
+      ],
+      "id": "f0061",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "statement",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "Such a framework can link social determinants and metabolic, behavioral, and psychosocial factors with biomedical causes, enabling the identification of key determinants and guiding the development of targeted interventional programs."
+    },
+    {
+      "anchors": [
+        "figure",
+        "risk",
+        "saudi arabia"
+      ],
+      "id": "f0062",
+      "numbers": [
+        "3"
+      ],
+      "passage_id": "p020",
+      "role": "background",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "Figure 3 , illustrates an adapted \u201cweb of causation\u201d framework tailored to classify cardiovascular (CV) risk factors and their pathways in Saudi Arabia."
+    },
+    {
+      "anchors": [
+        "risk"
+      ],
+      "id": "f0063",
+      "numbers": [],
+      "passage_id": "p020",
+      "role": "evidence",
+      "section": "The causal pathways framework of cardiovascular disease risk factors",
+      "text": "In this model, the distal risk factors represent underlying vulnerability, while the proximal factors are the immediate triggers directly responsible for observed outcomes."
+    }
+  ]
+}

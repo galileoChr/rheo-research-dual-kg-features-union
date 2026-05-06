@@ -1,0 +1,1193 @@
+{
+  "edges": [
+    {
+      "reason": "adjacent in section",
+      "source": "f0000",
+      "target": "f0001",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0003",
+      "target": "f0004",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0004",
+      "target": "f0005",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0005",
+      "target": "f0006",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0006",
+      "target": "f0007",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0009",
+      "target": "f0010",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0011",
+      "target": "f0012",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0012",
+      "target": "f0013",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0013",
+      "target": "f0014",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0015",
+      "target": "f0016",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0016",
+      "target": "f0017",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0017",
+      "target": "f0018",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0018",
+      "target": "f0019",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0020",
+      "target": "f0021",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0022",
+      "target": "f0023",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0023",
+      "target": "f0024",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0025",
+      "target": "f0026",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0026",
+      "target": "f0027",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0027",
+      "target": "f0028",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0028",
+      "target": "f0029",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0030",
+      "target": "f0031",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0031",
+      "target": "f0032",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0032",
+      "target": "f0033",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0033",
+      "target": "f0034",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0034",
+      "target": "f0035",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0036",
+      "target": "f0037",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0037",
+      "target": "f0038",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0038",
+      "target": "f0039",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0039",
+      "target": "f0040",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0041",
+      "target": "f0042",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0042",
+      "target": "f0043",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "adjacent in section",
+      "source": "f0043",
+      "target": "f0044",
+      "type": "text_adjacency",
+      "weight": 0.25
+    },
+    {
+      "reason": "cap",
+      "source": "f0000",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "cap",
+      "source": "f0002",
+      "target": "f0000",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "af",
+      "source": "f0001",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0002",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0001",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0012",
+      "target": "f0001",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0002",
+      "target": "f0012",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "af",
+      "source": "f0012",
+      "target": "f0002",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "streptococcus",
+      "source": "f0003",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "streptococcus",
+      "source": "f0018",
+      "target": "f0003",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "legionella",
+      "source": "f0004",
+      "target": "f0018",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "legionella",
+      "source": "f0018",
+      "target": "f0004",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0005",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0019",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0005",
+      "target": "f0039",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0039",
+      "target": "f0005",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0019",
+      "target": "f0039",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "respiratory",
+      "source": "f0039",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "klebsiella",
+      "source": "f0006",
+      "target": "f0037",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "klebsiella",
+      "source": "f0037",
+      "target": "f0006",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "risk",
+      "source": "f0008",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0009",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0008",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0008",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0041",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0008",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0044",
+      "target": "f0008",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0009",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0009",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0041",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0009",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0044",
+      "target": "f0009",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0041",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0030",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0044",
+      "target": "f0030",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0041",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "risk",
+      "source": "f0044",
+      "target": "f0041",
+      "type": "shared_anchor",
+      "weight": 0.367
+    },
+    {
+      "reason": "blood",
+      "source": "f0016",
+      "target": "f0019",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "blood",
+      "source": "f0019",
+      "target": "f0016",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "for",
+      "source": "f0025",
+      "target": "f0027",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "for",
+      "source": "f0027",
+      "target": "f0025",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "smoking",
+      "source": "f0035",
+      "target": "f0044",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "smoking",
+      "source": "f0044",
+      "target": "f0035",
+      "type": "shared_anchor",
+      "weight": 0.4775
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0006",
+      "target": "f0033",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0033",
+      "target": "f0006",
+      "type": "lexical_attention",
+      "weight": 0.2222
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0021",
+      "target": "f0022",
+      "type": "lexical_attention",
+      "weight": 0.2857
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0022",
+      "target": "f0021",
+      "type": "lexical_attention",
+      "weight": 0.2857
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0028",
+      "target": "f0031",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0031",
+      "target": "f0028",
+      "type": "lexical_attention",
+      "weight": 0.2
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0035",
+      "target": "f0044",
+      "type": "lexical_attention",
+      "weight": 0.2308
+    },
+    {
+      "reason": "high lexical overlap",
+      "source": "f0044",
+      "target": "f0035",
+      "type": "lexical_attention",
+      "weight": 0.2308
+    }
+  ],
+  "nodes": [
+    {
+      "anchors": [
+        "cap",
+        "community acquired"
+      ],
+      "id": "f0000",
+      "numbers": [
+        "48 "
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Definition",
+      "text": "Community-acquired pneumonia (CAP) is an acute infection of the pulmonary parenchyma acquired outside of hospital settings or within 48 hours of hospital admission."
+    },
+    {
+      "anchors": [
+        "af"
+      ],
+      "id": "f0001",
+      "numbers": [
+        "48 "
+      ],
+      "passage_id": "p001",
+      "role": "statement",
+      "section": "Definition",
+      "text": "It is distinct from hospital-acquired pneumonia, which develops 48 hours or more after admission."
+    },
+    {
+      "anchors": [
+        "af",
+        "cap"
+      ],
+      "id": "f0002",
+      "numbers": [],
+      "passage_id": "p001",
+      "role": "definition",
+      "section": "Definition",
+      "text": "CAP is a leading cause of morbidity and mortality worldwide and is classified as a lower respiratory tract infection affecting the alveoli and distal airways."
+    },
+    {
+      "anchors": [
+        "streptococcus"
+      ],
+      "id": "f0003",
+      "numbers": [
+        "30",
+        "50"
+      ],
+      "passage_id": "p002",
+      "role": "result",
+      "section": "Etiology",
+      "text": "The most common causative organism of community-acquired pneumonia in adults is Streptococcus pneumoniae, accounting for approximately 30\u201350% of cases with an identified pathogen."
+    },
+    {
+      "anchors": [
+        "chlamydophila",
+        "haemophilus",
+        "legionella",
+        "mycoplasma",
+        "other"
+      ],
+      "id": "f0004",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Etiology",
+      "text": "Other frequent bacterial pathogens include Haemophilus influenzae, Mycoplasma pneumoniae, Chlamydophila pneumoniae, and Legionella pneumophila."
+    },
+    {
+      "anchors": [
+        "respiratory",
+        "sars cov 2"
+      ],
+      "id": "f0005",
+      "numbers": [
+        "2"
+      ],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Etiology",
+      "text": "Respiratory viruses, including influenza virus and SARS-CoV-2, are increasingly recognized as important causative agents of pneumonia."
+    },
+    {
+      "anchors": [
+        "gram negative",
+        "klebsiella"
+      ],
+      "id": "f0006",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Etiology",
+      "text": "Gram-negative organisms such as Klebsiella pneumoniae are implicated in immunocompromised patients and those with chronic lung disease."
+    },
+    {
+      "anchors": [
+        "aspiration"
+      ],
+      "id": "f0007",
+      "numbers": [],
+      "passage_id": "p002",
+      "role": "statement",
+      "section": "Etiology",
+      "text": "Aspiration pneumonia, caused by anaerobic organisms, occurs in patients with impaired swallowing or altered consciousness."
+    },
+    {
+      "anchors": [
+        "established",
+        "hiv",
+        "risk"
+      ],
+      "id": "f0008",
+      "numbers": [
+        "65 "
+      ],
+      "passage_id": "p003",
+      "role": "background",
+      "section": "Risk Factors",
+      "text": "Established risk factors for community-acquired pneumonia include advanced age (over 65 years), cigarette smoking, chronic obstructive pulmonary disease, congestive heart failure, diabetes mellitus, immunosuppression (including HIV infection and corticosteroid use), chronic kidney disease, alcohol use disorder, and prior influenza infection."
+    },
+    {
+      "anchors": [
+        "asplenia",
+        "risk"
+      ],
+      "id": "f0009",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "background",
+      "section": "Risk Factors",
+      "text": "Asplenia and functional hyposplenism increase the risk of invasive pneumococcal disease."
+    },
+    {
+      "anchors": [
+        "malnutrition"
+      ],
+      "id": "f0010",
+      "numbers": [],
+      "passage_id": "p003",
+      "role": "statement",
+      "section": "Risk Factors",
+      "text": "Malnutrition and poor oral hygiene are additional predisposing conditions."
+    },
+    {
+      "anchors": [],
+      "id": "f0011",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Clinical Presentation",
+      "text": "Patients with community-acquired pneumonia typically present with productive cough, fever, rigors, pleuritic chest pain, and dyspnoea."
+    },
+    {
+      "anchors": [
+        "af",
+        "physical"
+      ],
+      "id": "f0012",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Clinical Presentation",
+      "text": "Physical examination may reveal tachypnoea, tachycardia, decreased breath sounds, dullness to percussion, and bronchial breathing over the affected lung."
+    },
+    {
+      "anchors": [
+        "crackles"
+      ],
+      "id": "f0013",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Clinical Presentation",
+      "text": "Crackles and increased vocal fremitus are common findings on auscultation."
+    },
+    {
+      "anchors": [
+        "atypical"
+      ],
+      "id": "f0014",
+      "numbers": [],
+      "passage_id": "p004",
+      "role": "statement",
+      "section": "Clinical Presentation",
+      "text": "Atypical presentations are more frequent in elderly patients and immunocompromised individuals, who may present with confusion, falls, or non-specific deterioration without classical respiratory symptoms."
+    },
+    {
+      "anchors": [
+        "x ray"
+      ],
+      "id": "f0015",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Diagnosis",
+      "text": "The diagnosis of community-acquired pneumonia is confirmed by the presence of new radiological infiltrates on chest X-ray or CT scan in the appropriate clinical context."
+    },
+    {
+      "anchors": [
+        "blood",
+        "c reactive"
+      ],
+      "id": "f0016",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Diagnosis",
+      "text": "Blood tests including full blood count, C-reactive protein, urea, electrolytes, and liver function tests are performed at presentation."
+    },
+    {
+      "anchors": [
+        "sputum"
+      ],
+      "id": "f0017",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "recommendation",
+      "section": "Diagnosis",
+      "text": "Sputum culture and blood cultures should be obtained before antibiotic therapy is initiated, particularly in patients requiring hospital admission."
+    },
+    {
+      "anchors": [
+        "legionella",
+        "streptococcus",
+        "urinary"
+      ],
+      "id": "f0018",
+      "numbers": [],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Diagnosis",
+      "text": "Urinary antigen tests for Streptococcus pneumoniae and Legionella pneumophila are indicated in moderate to severe pneumonia."
+    },
+    {
+      "anchors": [
+        "age",
+        "blood",
+        "confusion",
+        "curb 65",
+        "respiratory",
+        "severity",
+        "urea"
+      ],
+      "id": "f0019",
+      "numbers": [
+        "65 ",
+        "7 ",
+        "30",
+        "90 ",
+        "60 ",
+        "65 "
+      ],
+      "passage_id": "p005",
+      "role": "statement",
+      "section": "Diagnosis",
+      "text": "Severity assessment using the CURB-65 score (Confusion, Urea >7 mmol/L, Respiratory rate \u226530/min, Blood pressure systolic <90 mmHg or diastolic \u226460 mmHg, Age \u226565 years) guides the decision to treat as outpatient or inpatient."
+    },
+    {
+      "anchors": [
+        "the curb 65"
+      ],
+      "id": "f0020",
+      "numbers": [
+        "65 "
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Severity Assessment",
+      "text": "The CURB-65 score assigns one point for each criterion met."
+    },
+    {
+      "anchors": [],
+      "id": "f0021",
+      "numbers": [
+        "0",
+        "1 "
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Severity Assessment",
+      "text": "A score of 0\u20131 indicates low severity, suitable for outpatient management."
+    },
+    {
+      "anchors": [],
+      "id": "f0022",
+      "numbers": [
+        "2 "
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Severity Assessment",
+      "text": "A score of 2 indicates moderate severity, warranting short-stay inpatient admission or closely supervised outpatient treatment."
+    },
+    {
+      "anchors": [],
+      "id": "f0023",
+      "numbers": [
+        "3",
+        "5 ",
+        "4",
+        "5 "
+      ],
+      "passage_id": "p006",
+      "role": "statement",
+      "section": "Severity Assessment",
+      "text": "A score of 3\u20135 indicates severe pneumonia requiring hospital admission, with scores of 4\u20135 indicating need for consideration of intensive care unit assessment."
+    },
+    {
+      "anchors": [
+        "oxygen",
+        "pa02"
+      ],
+      "id": "f0024",
+      "numbers": [
+        "94",
+        "8 "
+      ],
+      "passage_id": "p006",
+      "role": "result",
+      "section": "Severity Assessment",
+      "text": "Oxygen saturation below 94% on air or a Pa02 below 8 kPa is an additional indicator of disease severity."
+    },
+    {
+      "anchors": [
+        "for"
+      ],
+      "id": "f0025",
+      "numbers": [
+        "500 ",
+        "5 "
+      ],
+      "passage_id": "p007",
+      "role": "statement",
+      "section": "Treatment \u2014 Antibiotic Selection",
+      "text": "For low-severity community-acquired pneumonia managed in the community, amoxicillin 500 mg three times daily for 5 days is the first-line antibiotic treatment."
+    },
+    {
+      "anchors": [],
+      "id": "f0026",
+      "numbers": [
+        "200 ",
+        "100 ",
+        "500 "
+      ],
+      "passage_id": "p007",
+      "role": "statement",
+      "section": "Treatment \u2014 Antibiotic Selection",
+      "text": "In patients with penicillin allergy, doxycycline 200 mg on day one followed by 100 mg once daily, or clarithromycin 500 mg twice daily, are appropriate alternatives."
+    },
+    {
+      "anchors": [
+        "for"
+      ],
+      "id": "f0027",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "Treatment \u2014 Antibiotic Selection",
+      "text": "For moderate-severity pneumonia managed in hospital, co-amoxiclav combined with a macrolide antibiotic is recommended to cover both typical and atypical organisms."
+    },
+    {
+      "anchors": [],
+      "id": "f0028",
+      "numbers": [],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "Treatment \u2014 Antibiotic Selection",
+      "text": "Patients with severe pneumonia should receive intravenous co-amoxiclav and intravenous clarithromycin or azithromycin."
+    },
+    {
+      "anchors": [
+        "antibiotic"
+      ],
+      "id": "f0029",
+      "numbers": [
+        "48",
+        "72 "
+      ],
+      "passage_id": "p007",
+      "role": "recommendation",
+      "section": "Treatment \u2014 Antibiotic Selection",
+      "text": "Antibiotic therapy should be reviewed at 48\u201372 hours and de-escalated based on clinical response and microbiology results."
+    },
+    {
+      "anchors": [
+        "risk",
+        "supplemental"
+      ],
+      "id": "f0030",
+      "numbers": [
+        "94",
+        "98",
+        "88",
+        "92"
+      ],
+      "passage_id": "p008",
+      "role": "result",
+      "section": "Supportive Care",
+      "text": "Supplemental oxygen should be administered to maintain oxygen saturation of 94\u201398% in non-hypercapnic patients (88\u201392% in those at risk of hypercapnic respiratory failure)."
+    },
+    {
+      "anchors": [
+        "intravenous"
+      ],
+      "id": "f0031",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "statement",
+      "section": "Supportive Care",
+      "text": "Intravenous fluid resuscitation is indicated for patients with haemodynamic compromise."
+    },
+    {
+      "anchors": [
+        "antipyretics"
+      ],
+      "id": "f0032",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "statement",
+      "section": "Supportive Care",
+      "text": "Antipyretics and analgesia provide symptomatic relief."
+    },
+    {
+      "anchors": [
+        "physiotherapy"
+      ],
+      "id": "f0033",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "statement",
+      "section": "Supportive Care",
+      "text": "Physiotherapy may be required in patients with copious secretions or underlying lung disease."
+    },
+    {
+      "anchors": [
+        "venous"
+      ],
+      "id": "f0034",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "recommendation",
+      "section": "Supportive Care",
+      "text": "Venous thromboembolism prophylaxis with low molecular weight heparin should be prescribed for all hospitalised patients."
+    },
+    {
+      "anchors": [
+        "smoking"
+      ],
+      "id": "f0035",
+      "numbers": [],
+      "passage_id": "p008",
+      "role": "recommendation",
+      "section": "Supportive Care",
+      "text": "Smoking cessation advice should be offered to all current smokers."
+    },
+    {
+      "anchors": [
+        "complications"
+      ],
+      "id": "f0036",
+      "numbers": [
+        "40"
+      ],
+      "passage_id": "p009",
+      "role": "result",
+      "section": "Complications",
+      "text": "Complications of community-acquired pneumonia include parapneumonic effusion, which occurs in approximately 40% of hospitalised patients, and empyema thoracis, which requires drainage."
+    },
+    {
+      "anchors": [
+        "klebsiella",
+        "lung",
+        "staphylococcus"
+      ],
+      "id": "f0037",
+      "numbers": [],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Complications",
+      "text": "Lung abscess may develop following aspiration pneumonia or necrotising pneumonia caused by virulent organisms including Staphylococcus aureus and Klebsiella pneumoniae."
+    },
+    {
+      "anchors": [
+        "bacteraemia"
+      ],
+      "id": "f0038",
+      "numbers": [
+        "10",
+        "30"
+      ],
+      "passage_id": "p009",
+      "role": "result",
+      "section": "Complications",
+      "text": "Bacteraemia complicates 10\u201330% of pneumococcal pneumonia and is associated with increased mortality."
+    },
+    {
+      "anchors": [
+        "respiratory"
+      ],
+      "id": "f0039",
+      "numbers": [],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Complications",
+      "text": "Respiratory failure requiring mechanical ventilation occurs in severe cases."
+    },
+    {
+      "anchors": [
+        "post infectious"
+      ],
+      "id": "f0040",
+      "numbers": [],
+      "passage_id": "p009",
+      "role": "statement",
+      "section": "Complications",
+      "text": "Post-infectious bronchial hyperreactivity and reduced exercise tolerance are recognised long-term sequelae."
+    },
+    {
+      "anchors": [
+        "pneumococcal",
+        "risk"
+      ],
+      "id": "f0041",
+      "numbers": [
+        "23",
+        "65 "
+      ],
+      "passage_id": "p010",
+      "role": "background",
+      "section": "Prevention",
+      "text": "Pneumococcal vaccination with the 23-valent polysaccharide vaccine is recommended for adults aged 65 and over and for high-risk individuals including those with asplenia, chronic lung disease, chronic heart disease, diabetes mellitus, chronic kidney disease, and immunosuppression."
+    },
+    {
+      "anchors": [],
+      "id": "f0042",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "statement",
+      "section": "Prevention",
+      "text": "The conjugate pneumococcal vaccine provides improved immunogenicity in immunocompromised populations."
+    },
+    {
+      "anchors": [
+        "annual"
+      ],
+      "id": "f0043",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "statement",
+      "section": "Prevention",
+      "text": "Annual influenza vaccination reduces the incidence of secondary bacterial pneumonia."
+    },
+    {
+      "anchors": [
+        "risk",
+        "smoking"
+      ],
+      "id": "f0044",
+      "numbers": [],
+      "passage_id": "p010",
+      "role": "background",
+      "section": "Prevention",
+      "text": "Smoking cessation significantly reduces the risk of pneumonia and should be actively supported."
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import TableChartIcon from "@mui/icons-material/TableChart";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import ScatterPlotIcon from "@mui/icons-material/ScatterPlot";
 import ArticleIcon from "@mui/icons-material/Article";
+import SchemaIcon from "@mui/icons-material/Schema";
 import {
   Box,
   CircularProgress,
@@ -19,18 +20,20 @@ import {
 } from "@mui/material";
 import { useEffect, useState, lazy, Suspense } from "react";
 import type { PipelineData, DatasetId, DatasetMeta } from "./types";
+import type { LogicGraphData } from "./types";
 import ThemeSwitcher from "./components/ThemeSwitcher";
 import { StatCard } from "./components/StatCard";
 import { ChainFlow } from "./components/ChainFlow";
 import { TripleTable } from "./components/TripleTable";
 import { ConstraintPanel } from "./components/ConstraintPanel";
 import { PredicateChart } from "./components/PredicateChart";
+import { DocumentLogicPanel } from "./components/DocumentLogicPanel";
 
 const KnowledgeGraph3D = lazy(() =>
   import("./components/KnowledgeGraph3D").then((m) => ({ default: m.KnowledgeGraph3D }))
 );
 
-type TabId = "chains" | "triples" | "constraints" | "coverage" | "graph3d";
+type TabId = "chains" | "logic" | "triples" | "constraints" | "coverage" | "graph3d";
 
 const DATASETS: { id: DatasetId; label: string; badge?: string; domain?: string }[] = [
   { id: "synthetic",                  label: "Synthetic Guideline" },
@@ -118,9 +121,19 @@ async function loadPipelineData(id: DatasetId): Promise<PipelineData> {
   return loadRealDataset(id as Exclude<DatasetId, "synthetic">);
 }
 
+async function loadLogicData(id: DatasetId): Promise<LogicGraphData> {
+  const base = `/logic-from-text/${id}`;
+  const [summary, chains] = await Promise.all([
+    fetch(`${base}/logic_summary.json`).then((r) => r.json()),
+    fetch(`${base}/logic_chains.json`).then((r) => r.json()),
+  ]);
+  return { summary, chains };
+}
+
 export default function App() {
   const [dataset, setDataset] = useState<DatasetId>("synthetic");
   const [data, setData] = useState<PipelineData | null>(null);
+  const [logicData, setLogicData] = useState<LogicGraphData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<TabId>("chains");
   const theme = useTheme();
@@ -128,8 +141,10 @@ export default function App() {
 
   useEffect(() => {
     setData(null);
+    setLogicData(null);
     setError(null);
     loadPipelineData(dataset).then(setData).catch((e) => setError(e.message));
+    loadLogicData(dataset).then(setLogicData).catch(() => setLogicData(null));
   }, [dataset]);
 
   return (
@@ -184,6 +199,7 @@ export default function App() {
           }}
         >
           <Tab value="chains"      label="Reasoning Chains" icon={<AccountTreeIcon sx={{ fontSize: 15 }} />} iconPosition="start" />
+          <Tab value="logic"       label="Document Logic"   icon={<SchemaIcon sx={{ fontSize: 15 }} />}      iconPosition="start" />
           <Tab value="triples"     label="Triples"          icon={<TableChartIcon sx={{ fontSize: 15 }} />}  iconPosition="start" />
           <Tab value="constraints" label="Constraints"      icon={<VerifiedIcon sx={{ fontSize: 15 }} />}    iconPosition="start" />
           <Tab value="coverage"    label="Coverage Gap"     icon={<BarChartIcon sx={{ fontSize: 15 }} />}    iconPosition="start" />
@@ -377,6 +393,25 @@ export default function App() {
                     </Box>
                   ))}
                 </Box>
+              </Box>
+            )}
+
+            {/* ── DOCUMENT LOGIC TAB ────────────────────────────────── */}
+            {activeTab === "logic" && (
+              <Box>
+                <SectionHeader
+                  label="Document Logic Graph"
+                  description="A non-LLM layered reasoning view for the selected document. It connects sparse article sentences through rhetorical roles, shared anchors, adjacency, and attention-like bridge edges."
+                />
+                {logicData ? (
+                  <DocumentLogicPanel data={logicData} />
+                ) : (
+                  <Box sx={{ p: 3, borderRadius: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
+                    <Typography variant="body2" color="text.secondary">
+                      Document logic data is not available.
+                    </Typography>
+                  </Box>
+                )}
               </Box>
             )}
 

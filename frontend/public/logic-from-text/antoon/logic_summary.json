@@ -1,0 +1,783 @@
+{
+  "chain_types": {
+    "evidence_recommendation_chain": 43,
+    "method_result_chain": 57
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 92,
+    "role_contrasted_by": 49,
+    "role_indicates": 12,
+    "role_motivates": 56,
+    "role_produces": 4,
+    "role_reveals": 19,
+    "role_sets_context_for": 11,
+    "role_supports": 52,
+    "shared_anchor": 836,
+    "text_adjacency": 96
+  },
+  "edges": 1227,
+  "frames": 108,
+  "roles": {
+    "background": 5,
+    "definition": 1,
+    "evidence": 10,
+    "gap": 9,
+    "method": 8,
+    "recommendation": 26,
+    "result": 18,
+    "statement": 31
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0088",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0088",
+          "target": "f0089",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0088",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "This is not to suggest treatment that contradicts guideline recommendations is wholly unnecessary; indeed, in some instances, use of very broad-spectrum approaches are important and potentially lifesaving."
+        },
+        {
+          "frame_id": "f0089",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Nonetheless, addressing this important uncertainty and associated fears of inadequately treated disease, whether through improved bacterial diagnostics, enhanced risk stratification, or better implementation of these tools, are paramount to bending the curve towards optimizing care delivery, outcomes, and slowing development of antimicrobial resistance."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0088",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0088",
+          "target": "f0093",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0088",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "This is not to suggest treatment that contradicts guideline recommendations is wholly unnecessary; indeed, in some instances, use of very broad-spectrum approaches are important and potentially lifesaving."
+        },
+        {
+          "frame_id": "f0093",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Discouraging use of macrolides is of particular importance given the considerable phenotypic overlap between clinical presentations of viral and atypical bacterial pneumonia, the lack of robust efficacy data supporting its use, and its association with important adverse events and selecting for multidrug resistant pathogens, including S. pneumoniae . ,, For example, education and decision support interventions specifically designed to emphasize the importance of viral etiologies and reduce diagnostic uncertainty in these populations could be useful."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0088",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0088",
+          "target": "f0094",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0088",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "This is not to suggest treatment that contradicts guideline recommendations is wholly unnecessary; indeed, in some instances, use of very broad-spectrum approaches are important and potentially lifesaving."
+        },
+        {
+          "frame_id": "f0094",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A better understanding of risk for severe disease outcomes may further help to address diagnostic uncertainty and reduce inappropriate antibiotic use. , For example, a child with medical complexity but at low risk for poor outcomes could be targeted for antibiotic-sparing interventions."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0088",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0088",
+          "target": "f0100",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0088",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "This is not to suggest treatment that contradicts guideline recommendations is wholly unnecessary; indeed, in some instances, use of very broad-spectrum approaches are important and potentially lifesaving."
+        },
+        {
+          "frame_id": "f0100",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Important but difficult to measure determinants, such as clinician risk aversion and diagnostic uncertainty, however, were not included."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0092",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0092",
+          "target": "f0093",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0092",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "While this may be intuitive since each is noted in the 2011 national guideline and recommended in special circumstances, our findings highlight each as important targets for enhanced stewardship monitoring, education, and decision support."
+        },
+        {
+          "frame_id": "f0093",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Discouraging use of macrolides is of particular importance given the considerable phenotypic overlap between clinical presentations of viral and atypical bacterial pneumonia, the lack of robust efficacy data supporting its use, and its association with important adverse events and selecting for multidrug resistant pathogens, including S. pneumoniae . ,, For example, education and decision support interventions specifically designed to emphasize the importance of viral etiologies and reduce diagnostic uncertainty in these populations could be useful."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0092",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0092",
+          "target": "f0094",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0092",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "While this may be intuitive since each is noted in the 2011 national guideline and recommended in special circumstances, our findings highlight each as important targets for enhanced stewardship monitoring, education, and decision support."
+        },
+        {
+          "frame_id": "f0094",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A better understanding of risk for severe disease outcomes may further help to address diagnostic uncertainty and reduce inappropriate antibiotic use. , For example, a child with medical complexity but at low risk for poor outcomes could be targeted for antibiotic-sparing interventions."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0092",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0092",
+          "target": "f0100",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0092",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "While this may be intuitive since each is noted in the 2011 national guideline and recommended in special circumstances, our findings highlight each as important targets for enhanced stewardship monitoring, education, and decision support."
+        },
+        {
+          "frame_id": "f0100",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Important but difficult to measure determinants, such as clinician risk aversion and diagnostic uncertainty, however, were not included."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0105",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0105",
+          "target": "f0106",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0105",
+          "role": "recommendation",
+          "section": "CONCLUSIONS",
+          "text": "Among children with community-acquired pneumonia presenting for emergency care, one in four did not receive antibiotic treatment in accordance with guideline recommendations."
+        },
+        {
+          "frame_id": "f0106",
+          "role": "gap",
+          "section": "CONCLUSIONS",
+          "text": "Heightened diagnostic uncertainty\u2014stemming from medical complexity, pneumonia-related complications, and illness severity\u2014along with the potential consequences of fear of untreated disease, likely explain much of this variation."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "guideline",
+          "source": "f0082",
+          "target": "f0086",
+          "type": "role_indicates",
+          "weight": 0.8924
+        },
+        {
+          "reason": "guideline",
+          "source": "f0086",
+          "target": "f0105",
+          "type": "role_motivates",
+          "weight": 0.8524
+        },
+        {
+          "reason": "same section",
+          "source": "f0105",
+          "target": "f0107",
+          "type": "role_contrasted_by",
+          "weight": 0.72
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0086",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "A correlative (but non-significant) decrease in the odds of guideline concordance with increasing degrees of functional limitations, a proxy for medical complexity, suggests that enhanced diagnostic uncertainty in this population (e.g., risk for aspiration, resistant pathogens, and/or respiratory compromise) is a driver of guideline-discordant antibiotic use."
+        },
+        {
+          "frame_id": "f0105",
+          "role": "recommendation",
+          "section": "CONCLUSIONS",
+          "text": "Among children with community-acquired pneumonia presenting for emergency care, one in four did not receive antibiotic treatment in accordance with guideline recommendations."
+        },
+        {
+          "frame_id": "f0107",
+          "role": "gap",
+          "section": "CONCLUSIONS",
+          "text": "Interventions and implementation strategies focused on reducing diagnostic uncertainty are needed to enhance alignment with evidence-based care practices and optimize outcomes in childhood pneumonia."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "recommendation",
+        "gap"
+      ],
+      "score": 2.1362
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "method_result_chain",
+      "edges": [
+        {
+          "reason": "same section",
+          "source": "f0073",
+          "target": "f0082",
+          "type": "role_produces",
+          "weight": 0.88
+        },
+        {
+          "reason": "same section",
+          "source": "f0082",
+          "target": "f0089",
+          "type": "role_indicates",
+          "weight": 0.86
+        },
+        {
+          "reason": "nonetheless",
+          "source": "f0089",
+          "target": "f0099",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "same section",
+          "source": "f0099",
+          "target": "f0102",
+          "type": "role_supports",
+          "weight": 0.86
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0073",
+          "role": "method",
+          "section": "DISCUSSION",
+          "text": "In this secondary analysis of a prospective observational cohort evaluating antibiotic initiation and selection among children with community-acquired pneumonia presenting to the ED at two U.S. children\u2019s hospitals, we found that 3 out of 4 children received antibiotics, and, overall, 4 out of 10 received discordant treatment."
+        },
+        {
+          "frame_id": "f0082",
+          "role": "result",
+          "section": "DISCUSSION",
+          "text": "For example, a 2018 study found that the probability of guideline-concordant prescribing increased to 61% in 2015 across 51 US children\u2019s hospitals, followed by a plateau that persisted through the end of the study period in 2015."
+        },
+        {
+          "frame_id": "f0089",
+          "role": "gap",
+          "section": "DISCUSSION",
+          "text": "Nonetheless, addressing this important uncertainty and associated fears of inadequately treated disease, whether through improved bacterial diagnostics, enhanced risk stratification, or better implementation of these tools, are paramount to bending the curve towards optimizing care delivery, outcomes, and slowing development of antimicrobial resistance."
+        },
+        {
+          "frame_id": "f0099",
+          "role": "evidence",
+          "section": "DISCUSSION",
+          "text": "Nonetheless, the evaluable sample size was small for less prevalent characteristics (e.g., clinically significant effusion, severe functional limitations), limiting precision of observed associations."
+        },
+        {
+          "frame_id": "f0102",
+          "role": "recommendation",
+          "section": "DISCUSSION",
+          "text": "Finally, our outcome definition was somewhat conservative to appropriately reflect areas of uncertainty in guideline recommendations."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "method",
+        "result",
+        "gap",
+        "evidence",
+        "recommendation"
+      ],
+      "score": 2.1294
+    }
+  ]
+}

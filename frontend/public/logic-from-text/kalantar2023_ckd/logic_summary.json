@@ -1,0 +1,772 @@
+{
+  "chain_types": {
+    "definition_chain": 100
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 22,
+    "shared_anchor": 526,
+    "text_adjacency": 24
+  },
+  "edges": 572,
+  "frames": 40,
+  "roles": {
+    "background": 1,
+    "definition": 5,
+    "recommendation": 13,
+    "result": 2,
+    "statement": 19
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0000",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0018",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0018",
+          "target": "f0022",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0000",
+          "role": "definition",
+          "section": "1. Introduction",
+          "text": "Chronic kidney disease (CKD) is a significant public health problem globally, affecting millions of people worldwide. [ 1 ] The management of CKD is crucial to prevent the progression of the condition to end-stage renal disease (ESRD) and to reduce the risk of cardiovascular disease and other complications. [ 1 ] Various management guidelines are available for CKD, which different organizations and expert panels develop."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0000",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0022",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0022",
+          "target": "f0018",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0000",
+          "role": "definition",
+          "section": "1. Introduction",
+          "text": "Chronic kidney disease (CKD) is a significant public health problem globally, affecting millions of people worldwide. [ 1 ] The management of CKD is crucial to prevent the progression of the condition to end-stage renal disease (ESRD) and to reduce the risk of cardiovascular disease and other complications. [ 1 ] Various management guidelines are available for CKD, which different organizations and expert panels develop."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0007",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0018",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0018",
+          "target": "f0022",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0007",
+          "role": "definition",
+          "section": "2.1. Blood pressure control",
+          "text": "High blood pressure is a common complication of CKD, and controlling it is essential in slowing the progression of the disease."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0007",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0022",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0022",
+          "target": "f0018",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0007",
+          "role": "definition",
+          "section": "2.1. Blood pressure control",
+          "text": "High blood pressure is a common complication of CKD, and controlling it is essential in slowing the progression of the disease."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0015",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0018",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0018",
+          "target": "f0022",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0015",
+          "role": "definition",
+          "section": "3. Methodology",
+          "text": "Successfully managing CKD is a complex process requiring a collaborative, multidisciplinary approach."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0015",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0022",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0022",
+          "target": "f0018",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0015",
+          "role": "definition",
+          "section": "3. Methodology",
+          "text": "Successfully managing CKD is a complex process requiring a collaborative, multidisciplinary approach."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0032",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0018",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0018",
+          "target": "f0022",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0032",
+          "role": "definition",
+          "section": "3.6. Limitations",
+          "text": "Also, there is a need for more studies on the effectiveness of interventions and personalized management of CKD."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0032",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0022",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0022",
+          "target": "f0018",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0032",
+          "role": "definition",
+          "section": "3.6. Limitations",
+          "text": "Also, there is a need for more studies on the effectiveness of interventions and personalized management of CKD."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0036",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0018",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0018",
+          "target": "f0022",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0036",
+          "role": "definition",
+          "section": "4. Definition and epidemiology",
+          "text": "Chronic renal disease is a global health problem affecting millions worldwide. [ 1 ] The epidemiology of CKD is complex and influenced by various factors, including age, gender, race/ethnicity, and comorbidities."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "definition_chain",
+      "edges": [
+        {
+          "reason": "ckd",
+          "source": "f0036",
+          "target": "f0039",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "african americans",
+          "source": "f0039",
+          "target": "f0037",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "ckd",
+          "source": "f0037",
+          "target": "f0022",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "high lexical overlap",
+          "source": "f0022",
+          "target": "f0018",
+          "type": "lexical_attention",
+          "weight": 0.5294
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0036",
+          "role": "definition",
+          "section": "4. Definition and epidemiology",
+          "text": "Chronic renal disease is a global health problem affecting millions worldwide. [ 1 ] The epidemiology of CKD is complex and influenced by various factors, including age, gender, race/ethnicity, and comorbidities."
+        },
+        {
+          "frame_id": "f0039",
+          "role": "statement",
+          "section": "4. Definition and epidemiology",
+          "text": "In the United States, the incidence of ESRD due to CKD is highest among African Americans, followed by Hispanics, Native Americans, and Asians. [ 5 ] In Asian countries such as Japan and South Korea, the incidence of ESRD is higher among older adults. [ 6 ]"
+        },
+        {
+          "frame_id": "f0037",
+          "role": "background",
+          "section": "4. Definition and epidemiology",
+          "text": "The prevalence of CKD varies across different populations and is influenced by various factors such as age, gender, race/ethnicity, and comorbidities. [ 5 ] In the United States, CKD affects around 15% of the adult population, with higher rates observed in older adults, African Americans, and Hispanics. [ 5 ] In Asia, the prevalence of CKD is estimated to be around 10% to 15%, with a higher burden of disease in countries such as China and India. [ 1 ]"
+        },
+        {
+          "frame_id": "f0022",
+          "role": "recommendation",
+          "section": "3.2. Selection criteria",
+          "text": "The inclusion criteria were articles that provided management guidelines for CKD patients."
+        },
+        {
+          "frame_id": "f0018",
+          "role": "recommendation",
+          "section": "3.1. Search strategy",
+          "text": "The search terms used were \u201cchronic kidney disease,\u201d \u201cmanagement,\u201d and \u201cguidelines.\u201d The inclusion criteria were articles that provided management guidelines for CKD patients."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "definition",
+        "statement",
+        "background",
+        "recommendation",
+        "recommendation"
+      ],
+      "score": 1.0578
+    }
+  ]
+}

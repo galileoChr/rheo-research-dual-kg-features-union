@@ -40,6 +40,12 @@ python logic-from-text/run_logic_pipeline.py \
   --output-dir logic-from-text/results/pastori2022_afib
 ```
 
+For longer runs on macOS, keep the machine awake while the command is active:
+
+```bash
+caffeinate -dimsu python logic-from-text/run_all_logic.py
+```
+
 Outputs:
 
 - `frames.json`

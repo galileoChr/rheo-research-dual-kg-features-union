@@ -1,0 +1,778 @@
+{
+  "chain_types": {
+    "background_gap_chain": 100
+  },
+  "chains": 100,
+  "edge_types": {
+    "lexical_attention": 22,
+    "role_contrasted_by": 5,
+    "role_indicates": 1,
+    "role_motivates": 28,
+    "role_sets_context_for": 6,
+    "shared_anchor": 614,
+    "text_adjacency": 55
+  },
+  "edges": 731,
+  "frames": 64,
+  "roles": {
+    "background": 15,
+    "evidence": 1,
+    "gap": 1,
+    "method": 1,
+    "recommendation": 23,
+    "result": 2,
+    "statement": 21
+  },
+  "top_chains": [
+    {
+      "chain_id": "lc000",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "cvds",
+          "source": "f0021",
+          "target": "f0019",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "cvds",
+          "source": "f0019",
+          "target": "f0002",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "with",
+          "source": "f0002",
+          "target": "f0051",
+          "type": "role_indicates",
+          "weight": 0.923
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0021",
+          "role": "background",
+          "section": "Purpose and scope",
+          "text": "By targeting modifiable risk factors, enhancing screening and early detection, optimizing resource allocation and utilization, and providing structured management plans, these guidelines will help to reduce the prevalence and impact of CVDs."
+        },
+        {
+          "frame_id": "f0019",
+          "role": "recommendation",
+          "section": "Purpose and scope",
+          "text": "The primary aim of this guideline is to provide a structured, evidence-based framework for the prevention and management of CVDs tailored to the Saudi population and healthcare providers (HCPs)."
+        },
+        {
+          "frame_id": "f0002",
+          "role": "result",
+          "section": "Deftnition and rationale",
+          "text": "With cardiovascular diseases (CVDs) accounting for about 45% of all deaths in the country, it has become clear that preventive measures and effective risk management strategies are urgently needed [ 2 ]."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.8202
+    },
+    {
+      "chain_id": "lc001",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi",
+          "source": "f0030",
+          "target": "f0019",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "cvds",
+          "source": "f0019",
+          "target": "f0002",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "with",
+          "source": "f0002",
+          "target": "f0051",
+          "type": "role_indicates",
+          "weight": 0.923
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0030",
+          "role": "background",
+          "section": "Methods",
+          "text": "The CVD Task Force used the 2021 European Society of Cardiology (ESC) Guidelines on CVD prevention as the primary source for clinical questions due to their relevance to the Saudi healthcare setting, particularly in CVD burden and lifestyle-related risk factors."
+        },
+        {
+          "frame_id": "f0019",
+          "role": "recommendation",
+          "section": "Purpose and scope",
+          "text": "The primary aim of this guideline is to provide a structured, evidence-based framework for the prevention and management of CVDs tailored to the Saudi population and healthcare providers (HCPs)."
+        },
+        {
+          "frame_id": "f0002",
+          "role": "result",
+          "section": "Deftnition and rationale",
+          "text": "With cardiovascular diseases (CVDs) accounting for about 45% of all deaths in the country, it has become clear that preventive measures and effective risk management strategies are urgently needed [ 2 ]."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.8202
+    },
+    {
+      "chain_id": "lc002",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi",
+          "source": "f0049",
+          "target": "f0019",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "cvds",
+          "source": "f0019",
+          "target": "f0002",
+          "type": "shared_anchor",
+          "weight": 0.4775
+        },
+        {
+          "reason": "with",
+          "source": "f0002",
+          "target": "f0051",
+          "type": "role_indicates",
+          "weight": 0.923
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0049",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "Both modifiable and non-modifiable cardiovascular risk factors are highly prevalent among Saudi nationals and foreign residents [ 1 ]."
+        },
+        {
+          "frame_id": "f0019",
+          "role": "recommendation",
+          "section": "Purpose and scope",
+          "text": "The primary aim of this guideline is to provide a structured, evidence-based framework for the prevention and management of CVDs tailored to the Saudi population and healthcare providers (HCPs)."
+        },
+        {
+          "frame_id": "f0002",
+          "role": "result",
+          "section": "Deftnition and rationale",
+          "text": "With cardiovascular diseases (CVDs) accounting for about 45% of all deaths in the country, it has become clear that preventive measures and effective risk management strategies are urgently needed [ 2 ]."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "result",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.8202
+    },
+    {
+      "chain_id": "lc003",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "ascvd, saudi arabia",
+          "source": "f0001",
+          "target": "f0013",
+          "type": "role_motivates",
+          "weight": 0.9494
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0013",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "recommendation",
+          "section": "Target Audience",
+          "text": "The target audience for these guidelines includes all healthcare professionals involved in the management of ASCVD patients (including cardiologists, non-cardiologists, nursing staff, and pharmacists), policymakers involved in developing Saudi national population health programs, and healthcare leaders planning for CVD prevention and management in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.7922
+    },
+    {
+      "chain_id": "lc004",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "ascvd, saudi arabia",
+          "source": "f0011",
+          "target": "f0013",
+          "type": "role_motivates",
+          "weight": 0.9494
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0013",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0011",
+          "role": "background",
+          "section": "Cost-effectiveness",
+          "text": "Interventions such as lifestyle modification (e.g., smoking cessation, dietary changes, and increased physical activity) and the use of generic medications for managing dyslipidemia, hypertension, and diabetes mellitus are central to reducing the financial burden of ASCVD in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "recommendation",
+          "section": "Target Audience",
+          "text": "The target audience for these guidelines includes all healthcare professionals involved in the management of ASCVD patients (including cardiologists, non-cardiologists, nursing staff, and pharmacists), policymakers involved in developing Saudi national population health programs, and healthcare leaders planning for CVD prevention and management in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.7922
+    },
+    {
+      "chain_id": "lc005",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "ascvd, saudi arabia",
+          "source": "f0001",
+          "target": "f0013",
+          "type": "role_motivates",
+          "weight": 0.9494
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0013",
+          "target": "f0011",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0011",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7244
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0013",
+          "role": "recommendation",
+          "section": "Target Audience",
+          "text": "The target audience for these guidelines includes all healthcare professionals involved in the management of ASCVD patients (including cardiologists, non-cardiologists, nursing staff, and pharmacists), policymakers involved in developing Saudi national population health programs, and healthcare leaders planning for CVD prevention and management in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0011",
+          "role": "background",
+          "section": "Cost-effectiveness",
+          "text": "Interventions such as lifestyle modification (e.g., smoking cessation, dietary changes, and increased physical activity) and the use of generic medications for managing dyslipidemia, hypertension, and diabetes mellitus are central to reducing the financial burden of ASCVD in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.786
+    },
+    {
+      "chain_id": "lc006",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi arabia",
+          "source": "f0001",
+          "target": "f0006",
+          "type": "role_motivates",
+          "weight": 0.9244
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0006",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0006",
+          "role": "recommendation",
+          "section": "Development",
+          "text": "These experts integrated the most current evidence from global research with data specific to Saudi Arabia\u2019s population, ensuring that the guidelines would be culturally relevant and scientifically robust."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.786
+    },
+    {
+      "chain_id": "lc007",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi arabia",
+          "source": "f0001",
+          "target": "f0014",
+          "type": "role_motivates",
+          "weight": 0.9244
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0014",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0014",
+          "role": "recommendation",
+          "section": "What is New?",
+          "text": "The first edition of the NHC /SHA 2025 Cardiovascular Prevention Guidelines introduces significant advancements, establishing a new benchmark for CVD prevention and management in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.786
+    },
+    {
+      "chain_id": "lc008",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi arabia",
+          "source": "f0001",
+          "target": "f0020",
+          "type": "role_motivates",
+          "weight": 0.9244
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0020",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0020",
+          "role": "recommendation",
+          "section": "Purpose and scope",
+          "text": "By incorporating insights from local research and addressing regional evidence gaps, the guidelines address both primary and secondary CVD prevention strategies, with recommendations designed to be implemented across various healthcare settings in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.786
+    },
+    {
+      "chain_id": "lc009",
+      "chain_type": "background_gap_chain",
+      "edges": [
+        {
+          "reason": "saudi arabia",
+          "source": "f0001",
+          "target": "f0024",
+          "type": "role_motivates",
+          "weight": 0.9244
+        },
+        {
+          "reason": "saudi arabia",
+          "source": "f0024",
+          "target": "f0048",
+          "type": "shared_anchor",
+          "weight": 0.627
+        },
+        {
+          "reason": "cvd, saudi arabia",
+          "source": "f0048",
+          "target": "f0051",
+          "type": "role_sets_context_for",
+          "weight": 0.7494
+        },
+        {
+          "reason": "cvd",
+          "source": "f0051",
+          "target": "f0054",
+          "type": "role_motivates",
+          "weight": 0.883
+        }
+      ],
+      "frames": [
+        {
+          "frame_id": "f0001",
+          "role": "background",
+          "section": "Deftnition and rationale",
+          "text": "The rising prevalence of ASCVD risk factors such as obesity, diabetes mellitus, and hypertension in Saudi Arabia has led to an increased burden of the disease [ 1 ]."
+        },
+        {
+          "frame_id": "f0024",
+          "role": "recommendation",
+          "section": "Methods",
+          "text": "The guideline was developed by a multidisciplinary group of experts, including cardiologists, public health specialists, and epidemiologists from various healthcare sectors in Saudi Arabia."
+        },
+        {
+          "frame_id": "f0048",
+          "role": "background",
+          "section": "Cardiovascular diseases in transition",
+          "text": "The rapid economic development and urbanization in Saudi Arabia, accompanied by significant lifestyle changes, have contributed to the country\u2019s rising burden of CVD."
+        },
+        {
+          "frame_id": "f0051",
+          "role": "gap",
+          "section": "Cardiovascular diseases in transition",
+          "text": "With limited administrative health data in Saudi Arabia, the true burden of CVD is challenging to quantify."
+        },
+        {
+          "frame_id": "f0054",
+          "role": "recommendation",
+          "section": "The causal pathways framework of cardiovascular disease risk factors",
+          "text": "This guideline on the primary and secondary prevention of CVD aims to promote patient-centred care for adults aged 18 years and older, both with and without CVD."
+        }
+      ],
+      "length": 4,
+      "roles": [
+        "background",
+        "recommendation",
+        "background",
+        "gap",
+        "recommendation"
+      ],
+      "score": 1.786
+    }
+  ]
+}

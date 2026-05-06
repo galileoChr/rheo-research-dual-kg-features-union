@@ -139,3 +139,47 @@ export interface PipelineData {
   docGraph: DocGraphStats;
   meta?: DatasetMeta;
 }
+
+// ── Logic-from-text document graph types ─────────────────────────────────────
+
+export interface LogicFrame {
+  frame_id: string;
+  role: string;
+  section: string;
+  text: string;
+  anchors?: string[];
+  numbers?: string[];
+}
+
+export interface LogicEdge {
+  source: string;
+  target: string;
+  type: string;
+  reason: string;
+  weight: number;
+}
+
+export interface LogicChain {
+  chain_id: string;
+  chain_type: string;
+  length: number;
+  score?: number;
+  roles: string[];
+  frames: LogicFrame[];
+  edges: LogicEdge[];
+}
+
+export interface LogicSummary {
+  frames: number;
+  edges: number;
+  chains: number;
+  roles: Record<string, number>;
+  edge_types: Record<string, number>;
+  chain_types: Record<string, number>;
+  top_chains: LogicChain[];
+}
+
+export interface LogicGraphData {
+  summary: LogicSummary;
+  chains: LogicChain[];
+}
