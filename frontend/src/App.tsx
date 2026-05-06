@@ -123,11 +123,12 @@ async function loadPipelineData(id: DatasetId): Promise<PipelineData> {
 
 async function loadLogicData(id: DatasetId): Promise<LogicGraphData> {
   const base = `/logic-from-text/${id}`;
-  const [summary, chains] = await Promise.all([
+  const [summary, chains, graph] = await Promise.all([
     fetch(`${base}/logic_summary.json`).then((r) => r.json()),
     fetch(`${base}/logic_chains.json`).then((r) => r.json()),
+    fetch(`${base}/logic_graph.json`).then((r) => r.json()),
   ]);
-  return { summary, chains };
+  return { summary, chains, graph };
 }
 
 export default function App() {

@@ -169,6 +169,11 @@ export interface LogicChain {
   edges: LogicEdge[];
 }
 
+export interface LogicGraph {
+  nodes: LogicFrame[];
+  edges: LogicEdge[];
+}
+
 export interface LogicSummary {
   frames: number;
   edges: number;
@@ -182,4 +187,5 @@ export interface LogicSummary {
 export interface LogicGraphData {
   summary: LogicSummary;
   chains: LogicChain[];
+  graph?: LogicGraph;
 }

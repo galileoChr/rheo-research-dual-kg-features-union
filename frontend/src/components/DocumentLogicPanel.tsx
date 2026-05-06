@@ -10,6 +10,7 @@ import {
   useTheme,
 } from "@mui/material";
 import type { LogicChain, LogicGraphData } from "../types";
+import { DocumentLogic3D } from "./DocumentLogic3D";
 
 const ROLE_COLORS: Record<string, string> = {
   background: "#4e79a7",
@@ -202,6 +203,21 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
           </Box>
         </Box>
       </Box>
+
+      <Divider />
+
+      {data.graph && (
+        <Box>
+          <Typography variant="body2" fontWeight={700} gutterBottom>
+            3D sentence bridge graph
+          </Typography>
+          <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 2 }}>
+            Each node is a sentence-level frame. Edges show why two frames are connected: role transitions, shared
+            anchors, lexical overlap, or local text adjacency.
+          </Typography>
+          <DocumentLogic3D graph={data.graph} chains={data.chains} />
+        </Box>
+      )}
 
       <Divider />
 
