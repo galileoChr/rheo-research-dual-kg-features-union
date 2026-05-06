@@ -109,3 +109,36 @@ def test_chain_ranking_prefers_multi_step_role_chain() -> None:
     assert chains[0]["length"] >= 2
     assert chains[0]["score"] >= chains[-1]["score"]
     assert chains[0]["chain_type"] in {"method_result_chain", "implementation_gap_chain", "background_gap_chain"}
+
+
+def test_question_layer_ranks_relevant_document_chains() -> None:
+    sys.path.insert(0, str(Path("logic-from-text").resolve()))
+    from logic_from_text import chains as chains_mod
+    from logic_from_text import frames as frames_mod
+    from logic_from_text import graph as graph_mod
+    from logic_from_text import query as query_mod
+
+    passages = [
+        {
+            "passage_id": "p001",
+            "section": "Intro",
+            "text": "Atrial fibrillation is associated with increased stroke risk. We conducted a survey of GPs about stroke risk assessment tools. Respondents reported limited use of stroke risk assessment tools. This limited use indicates an implementation gap in thromboprophylaxis decision making.",
+        }
+    ]
+    frames = frames_mod.frames_to_json(frames_mod.extract_frames(passages))
+    graph = graph_mod.build_logic_graph(frames)
+    chains = chains_mod.find_logic_chains(graph, max_depth=4, max_chains=10)
+
+    result = query_mod.rank_chains_for_query(
+        "Why might GPs have limited use of AF stroke risk assessment tools?",
+        frames,
+        chains,
+        top_k_frames=5,
+        top_k_chains=3,
+    )
+
+    assert result["query_frame"]["intents"] == ["why", "risk"]
+    assert result["matched_frames"]
+    assert result["supporting_chains"]
+    assert result["answer_contract"]["status"] == "grounded_candidate"
+    assert "stroke risk assessment tools" in result["supporting_chains"][0]["shared_anchors"]

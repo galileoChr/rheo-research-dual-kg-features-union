@@ -15,7 +15,9 @@ to have "no chains" even when they contain a coherent argument.
 Extract document logic before clinical ontology logic.
 
 ```text
-Text -> frames -> bridge graph -> document logic chains -> clinical grounding
+question -> query frame
+trusted text -> frames -> bridge graph -> document logic chains
+query frame + chains -> grounded answer contract -> LLM composition
 ```
 
 The system should preserve sparsity rather than hide it. A sparse clinical graph can still
@@ -66,6 +68,42 @@ Only after document logic exists do we ground anchors into SNOMED, DrugBank, gui
 classes, risk scores, outcomes, or other ontologies. This avoids losing non-clinical but
 argument-critical frames such as "survey measured use" or "respondents reported barriers."
 
+### Layer 5: Question/Input Grounding
+
+A clinician question is converted into a `query frame` before the LLM answers. The query
+frame contains:
+
+- normalized anchors from the question
+- discovered question phrases such as `heart failure management`
+- intent hints such as `why`, `recommendation`, `evidence`, `risk`, or `how`
+- any numbers mentioned in the question
+
+The query frame is matched against document frames and document-logic chains. The output is
+an **answer contract**, not a final answer. It tells the LLM what it is allowed to use:
+
+```text
+question:
+  Why might GPs avoid using AF thromboprophylaxis guidelines and risk stratification tools?
+
+query frame:
+  anchors = [af, gps, thromboprophylaxis, risk stratification tools]
+  intents = [why, risk]
+
+matched chain:
+  method -> result -> method -> result -> gap
+
+answer contract:
+  status = grounded_candidate
+  must_cite_frames = [f0026, f0062, f0028, f0056, f0061]
+  bridge_reasons = [gps, risk stratification tools, af/risk/thromboprophylaxis/tools]
+```
+
+This separates responsibilities:
+
+- the graph layer finds the evidence path
+- the LLM writes a readable answer from that path
+- the checker rejects claims that cannot be mapped back to frame IDs and bridge reasons
+
 ## Current Non-LLM Baseline
 
 The first implementation uses rules only:
@@ -79,3 +117,20 @@ The first implementation uses rules only:
 
 LLMs can later be added as optional modules for hard cases, but the baseline should remain
 auditable and reproducible.
+
+## LLM Placement
+
+The LLM should not be trusted to invent the grounding path. Its safe role is composition:
+
+```text
+clinician question
+  -> query frame
+  -> retrieve trusted documents if needed
+  -> build/match document-logic graph
+  -> produce answer contract with frame IDs and bridge reasons
+  -> LLM drafts answer using only the contract
+  -> verifier checks every generated claim against the contract
+```
+
+If no document or trusted source is available, the system should return `unverified` or
+retrieve sources first. A grounded answer requires a grounding substrate.

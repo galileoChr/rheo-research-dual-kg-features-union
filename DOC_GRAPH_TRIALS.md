@@ -1054,3 +1054,113 @@ large chunk warning.
 - Add a richer frame taxonomy for non-clinical reasoning: citation/background,
   measurement instrument, population/sample, statistical association, limitation,
   implementation barrier, and policy recommendation.
+
+---
+
+## Trial 12 — Question-to-graph grounding layer
+
+**Date:** 2026-05-06  
+**Script:** `logic-from-text/run_query.py`  
+**Config:** non-LLM query frame extraction; document frame matching by anchors, lexical
+overlap, and intent-role hints; chain ranking over existing document-logic chains.
+
+### Goal
+Build the missing input layer between a clinician question and the document-logic graph.
+The LLM should not be responsible for deciding which evidence path grounds the answer.
+Instead, the question is converted to a query frame, matched to document frames, and used
+to rank support chains before answer generation.
+
+### What changed
+- Added `logic_from_text/query.py`.
+- Added `run_query.py`.
+- Added a tested query-frame representation:
+  - question text
+  - normalized anchors
+  - discovered question phrases
+  - intent hints (`why`, `recommendation`, `evidence`, `how`, `risk`)
+  - numbers
+- Added answer contracts: the object passed to an LLM for composition. Contracts include
+  required frame IDs and bridge reasons, so generated claims can be checked afterward.
+
+### Example 1 — Pastori AF survey
+
+```bash
+python logic-from-text/run_query.py \
+  --results-dir logic-from-text/results/pastori2022_afib \
+  --question "Why might GPs avoid using AF thromboprophylaxis guidelines and risk stratification tools?" \
+  --output logic-from-text/results/pastori2022_afib/query_grounding_af_guidelines.json
+```
+
+Raw result:
+
+```json
+{
+  "query_intents": ["why", "risk"],
+  "matched_frames": 10,
+  "answer_status": "grounded_candidate",
+  "top_chain": {
+    "chain_id": "lc000",
+    "chain_type": "method_result_chain",
+    "score": 0.8915,
+    "roles": ["method", "result", "method", "result", "gap"],
+    "shared_anchors": ["af", "gps", "risk", "risk stratification tools", "thromboprophylaxis", "tools"]
+  }
+}
+```
+
+Interpretation: the question maps to a survey-method/result/gap chain rather than relying
+on the LLM to infer that structure. The answer contract requires the answer to cite the
+survey method frame, the risk-tool use result frames, and the barrier/gap frame.
+
+### Example 2 — HFpEF management review
+
+```bash
+python logic-from-text/run_query.py \
+  --results-dir logic-from-text/results/reddy2024_hfpef \
+  --question "What evidence supports treatment recommendations for heart failure management?" \
+  --output logic-from-text/results/reddy2024_hfpef/query_grounding_hf_recommendations.json
+```
+
+Raw result:
+
+```json
+{
+  "query_intents": ["recommendation", "evidence"],
+  "matched_frames": 10,
+  "answer_status": "grounded_candidate",
+  "top_chain": {
+    "chain_id": "lc019",
+    "chain_type": "evidence_recommendation_chain",
+    "score": 0.7703,
+    "roles": ["evidence", "recommendation", "background", "recommendation", "recommendation"],
+    "shared_anchors": ["heart", "recommendations"]
+  }
+}
+```
+
+### Tests
+
+```bash
+.venv/bin/python -m pytest tests/test_logic_from_text.py -v
+.venv/bin/python -m compileall logic-from-text tests/test_logic_from_text.py
+```
+
+All 7 logic-from-text tests passed.
+
+### What broke
+- Query anchor discovery can over-generate phrases (`treatment recommendations heart`).
+  This is acceptable for matching, but the frontend/paper should show the compact shared
+  anchors rather than every query candidate.
+- The Pastori top chains remain near-duplicates. Query grounding finds the right family
+  but still needs family-level deduplication before user-facing answer generation.
+- Some source frames contain PMC text-fragment artifacts. These should be cleaned before
+  screenshots or final paper examples.
+
+### What we learned
+- We are close to explaining AI-generated clinical claims: the system can now connect a
+  question to a specific document-logic path and return an answer contract.
+- We are not yet fully explaining patient-specific clinical predictions. That requires a
+  patient-fact layer that maps symptoms, labs, diagnoses, demographics, and risk scores
+  into the same graph before matching to guideline/document chains.
+- The safe LLM placement is now clear: LLMs compose from answer contracts; they should not
+  invent the grounding path.

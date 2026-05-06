@@ -53,6 +53,19 @@ Outputs:
 - `logic_chains.json`
 - `logic_summary.json`
 
+Ground a clinician-style question against those outputs:
+
+```bash
+python logic-from-text/run_query.py \
+  --results-dir logic-from-text/results/pastori2022_afib \
+  --question "Why might GPs avoid using AF thromboprophylaxis guidelines and risk stratification tools?" \
+  --output logic-from-text/results/pastori2022_afib/query_grounding_af_guidelines.json
+```
+
+The query layer returns a `query_frame`, matched document frames, ranked supporting chains,
+and an answer contract. The contract is the object an LLM should receive for answer
+composition; it lists the source frame IDs and bridge reasons the answer is allowed to use.
+
 ## Why This Exists
 
 The older document graph pipeline produced zero chains for some real clinical articles
