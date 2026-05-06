@@ -142,3 +142,35 @@ def test_question_layer_ranks_relevant_document_chains() -> None:
     assert result["supporting_chains"]
     assert result["answer_contract"]["status"] == "grounded_candidate"
     assert "stroke risk assessment tools" in result["supporting_chains"][0]["shared_anchors"]
+
+
+def test_patient_fact_layer_builds_prediction_context() -> None:
+    sys.path.insert(0, str(Path("logic-from-text").resolve()))
+    from logic_from_text import chains as chains_mod
+    from logic_from_text import frames as frames_mod
+    from logic_from_text import graph as graph_mod
+    from logic_from_text import patient as patient_mod
+
+    passages = [
+        {
+            "passage_id": "p001",
+            "section": "Guideline",
+            "text": "Atrial fibrillation is associated with increased stroke risk. Clinical guidelines recommend thromboprophylaxis with oral anticoagulants in AF. We conducted a survey of GPs about risk stratification tools. Respondents reported limited use of risk stratification tools.",
+        }
+    ]
+    frames = frames_mod.frames_to_json(frames_mod.extract_frames(passages))
+    graph = graph_mod.build_logic_graph(frames)
+    chains = chains_mod.find_logic_chains(graph, max_depth=4, max_chains=10)
+    patient_text = "78-year-old patient with atrial fibrillation, hypertension, and prior stroke. No active bleeding."
+
+    result = patient_mod.explain_patient_prediction(patient_text, frames, chains)
+
+    fact_values = {fact["normalized"]: fact["polarity"] for fact in result["patient_facts"]}
+    assert fact_values["atrial fibrillation"] == "present"
+    assert fact_values["age 75 or older"] == "present"
+    assert fact_values["hypertension"] == "present"
+    assert fact_values["prior stroke"] == "present"
+    assert fact_values["active bleeding"] == "absent"
+    assert result["prediction_context"]["status"] == "prediction_candidate"
+    assert result["prediction_explanation_contract"]["status"] == "prediction_grounded_candidate"
+    assert result["chain_grounding"]["supporting_chains"]

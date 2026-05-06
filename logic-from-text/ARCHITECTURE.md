@@ -104,6 +104,48 @@ This separates responsibilities:
 - the LLM writes a readable answer from that path
 - the checker rejects claims that cannot be mapped back to frame IDs and bridge reasons
 
+### Layer 6: Patient-Fact Prediction Context
+
+For clinical predictions, the input is not only a question. It is a patient vignette with
+facts that must be parsed before any guideline/document chain can be relevant.
+
+```text
+patient:
+  78-year-old patient with atrial fibrillation, hypertension, and prior stroke.
+  No active bleeding.
+
+patient facts:
+  condition = atrial fibrillation
+  risk_factor = age 75 or older
+  risk_factor = hypertension
+  risk_factor = prior stroke
+  contraindication = active bleeding, polarity absent
+
+prediction context:
+  target = af_thromboprophylaxis_consideration
+  status = prediction_candidate
+```
+
+The patient layer creates a small patient graph:
+
+```text
+patient -> has_condition -> atrial fibrillation
+patient -> has_risk_factor -> age 75 or older
+patient -> has_risk_factor -> hypertension
+patient -> has_risk_factor -> prior stroke
+patient -> lacks_contraindication -> active bleeding
+```
+
+Then it asks the document layer for evidence relevant to the prediction target. The output
+is a **prediction explanation contract**. This is still not an autonomous clinical
+decision. It is a grounded explanation package:
+
+- patient facts that make the prediction target relevant
+- document chains that support the evidence side
+- required frame IDs and bridge reasons
+- warning that a final treatment decision requires guideline-level evidence and
+  contraindication review
+
 ## Current Non-LLM Baseline
 
 The first implementation uses rules only:
@@ -125,6 +167,7 @@ The LLM should not be trusted to invent the grounding path. Its safe role is com
 ```text
 clinician question
   -> query frame
+  -> patient-fact frame if a patient vignette is present
   -> retrieve trusted documents if needed
   -> build/match document-logic graph
   -> produce answer contract with frame IDs and bridge reasons

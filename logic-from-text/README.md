@@ -66,6 +66,20 @@ The query layer returns a `query_frame`, matched document frames, ranked support
 and an answer contract. The contract is the object an LLM should receive for answer
 composition; it lists the source frame IDs and bridge reasons the answer is allowed to use.
 
+Build a patient-fact prediction context:
+
+```bash
+python logic-from-text/run_patient.py \
+  --results-dir logic-from-text/results/pastori2022_afib \
+  --patient "78-year-old patient with atrial fibrillation, hypertension, and prior stroke. No active bleeding." \
+  --question "Should anticoagulation or thromboprophylaxis be considered for this AF patient?" \
+  --output logic-from-text/results/pastori2022_afib/patient_grounding_af_anticoagulation.json
+```
+
+The patient layer extracts patient facts, builds a small patient graph, identifies a
+prediction target, and asks the document-logic graph for supporting chains. Its output is a
+prediction explanation contract, not a final clinical decision.
+
 ## Why This Exists
 
 The older document graph pipeline produced zero chains for some real clinical articles

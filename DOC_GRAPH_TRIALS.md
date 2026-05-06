@@ -1164,3 +1164,99 @@ All 7 logic-from-text tests passed.
   into the same graph before matching to guideline/document chains.
 - The safe LLM placement is now clear: LLMs compose from answer contracts; they should not
   invent the grounding path.
+
+---
+
+## Trial 13 — Patient-fact layer for prediction explanations
+
+**Date:** 2026-05-06  
+**Script:** `logic-from-text/run_patient.py`  
+**Config:** non-LLM patient fact extraction; rule-based AF stroke-risk context; document
+chain grounding through the Trial 12 query layer.
+
+### Goal
+Move from document-grounded clinical claims toward patient-specific clinical prediction
+explanations. The patient vignette should become a small patient graph before the LLM
+answers.
+
+### What changed
+- Added `logic_from_text/patient.py`.
+- Added `run_patient.py`.
+- Extracts patient facts:
+  - demographics: age
+  - conditions: atrial fibrillation
+  - risk factors: age thresholds, hypertension, prior stroke, diabetes, heart failure
+  - contraindications: active bleeding, severe renal impairment, with simple negation
+- Builds a patient graph:
+  - `patient -> has_condition -> atrial fibrillation`
+  - `patient -> has_risk_factor -> prior stroke`
+  - `patient -> lacks_contraindication -> active bleeding`
+- Infers a prediction context:
+  - `af_thromboprophylaxis_consideration`
+  - `prediction_candidate` when AF and stroke-risk factors are present
+- Grounds the prediction target against document-logic chains and returns a prediction
+  explanation contract.
+
+### Example — AF patient vignette
+
+```bash
+python logic-from-text/run_patient.py \
+  --results-dir logic-from-text/results/pastori2022_afib \
+  --patient "78-year-old patient with atrial fibrillation, hypertension, and prior stroke. No active bleeding." \
+  --question "Should anticoagulation or thromboprophylaxis be considered for this AF patient?" \
+  --output logic-from-text/results/pastori2022_afib/patient_grounding_af_anticoagulation.json
+```
+
+Raw result:
+
+```json
+{
+  "patient_facts": [
+    {"kind": "demographic", "value": "age 78", "polarity": "present"},
+    {"kind": "risk_factor", "value": "age 75 or older", "polarity": "present"},
+    {"kind": "condition", "value": "atrial fibrillation", "polarity": "present"},
+    {"kind": "risk_factor", "value": "hypertension", "polarity": "present"},
+    {"kind": "risk_factor", "value": "prior stroke", "polarity": "present"},
+    {"kind": "contraindication", "value": "active bleeding", "polarity": "absent"}
+  ],
+  "prediction_context": {
+    "status": "prediction_candidate",
+    "prediction_target": "af_thromboprophylaxis_consideration",
+    "stroke_risk_factors": ["age 75 or older", "hypertension", "prior stroke"],
+    "absent_contraindications": ["active bleeding"]
+  },
+  "contract_status": "prediction_grounded_candidate",
+  "top_chain": {
+    "chain_id": "lc019",
+    "roles": ["evidence", "recommendation", "method", "result", "gap"],
+    "shared_anchors": ["af", "thromboprophylaxis"]
+  }
+}
+```
+
+### Tests
+
+```bash
+.venv/bin/python -m pytest tests/test_logic_from_text.py -v
+.venv/bin/python -m compileall logic-from-text tests/test_logic_from_text.py
+```
+
+All 8 logic-from-text tests passed.
+
+### What broke
+- The Pastori source is a survey article, not a treatment guideline. It can ground an
+  explanation about guideline use and barriers, but it is not sufficient by itself for a
+  treatment recommendation.
+- The patient-fact layer is intentionally small and AF-focused. It is not yet a general
+  clinical prediction parser.
+- Negation handling is window-based and should be replaced by a clinical assertion module
+  before real patient-note use.
+
+### What we learned
+- The clinical-prediction story now has all necessary interfaces:
+  `patient vignette -> patient graph -> prediction context -> document chains -> LLM
+  explanation contract`.
+- The paper should still distinguish **prediction explanation** from **prediction
+  correctness**. We can explain why the system would consider a target, but correctness
+  requires validated guideline sources, risk-score computation, and contraindication
+  checks.

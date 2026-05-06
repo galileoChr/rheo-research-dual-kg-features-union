@@ -168,7 +168,7 @@ def score_chain_for_query(query_frame: dict[str, Any], matched_frame_ids: set[st
     frame_score = min(1.0, frame_hit_count / 2.0)
     role_score = 0.0
     for role in chain.get("roles", []):
-      role_score = max(role_score, role_intent_score(query_frame.get("intents", []), role))
+        role_score = max(role_score, role_intent_score(query_frame.get("intents", []), role))
     base_chain_score = min(1.0, float(chain.get("score", 0.0)) / 2.5)
     score = round((0.3 * base_chain_score) + (0.25 * anchor_score) + (0.2 * lexical_score) + (0.2 * frame_score) + role_score, 4)
     return {
