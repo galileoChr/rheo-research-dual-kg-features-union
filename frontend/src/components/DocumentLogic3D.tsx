@@ -32,6 +32,9 @@ interface LogicNode3D extends LogicFrame {
   id: string;
   label: string;
   in_chain: boolean;
+  x?: number;
+  y?: number;
+  z?: number;
 }
 
 interface LogicLink3D extends Omit<LogicEdge, "source" | "target"> {
@@ -78,10 +81,12 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
   const graphRef = useRef<any>(null);
   const isDarkRef = useRef(isDark);
   const selectedLinkRef = useRef<string | null>(null);
+  const selectedNodeRef = useRef<string | null>(null);
 
   const [filter, setFilter] = useState<"all" | "chains">("all");
   const [dims, setDims] = useState({ w: 800, h: 520 });
   const [selectedLinkKey, setSelectedLinkKey] = useState<string | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
 
   useEffect(() => {
     isDarkRef.current = isDark;
@@ -139,6 +144,27 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
     return { nodes, links };
   }, [filter, nodes, links]);
 
+  const selectedNeighborhood = useMemo(() => {
+    if (!selectedNodeId) return { neighborIds: new Set<string>(), linkKeys: new Set<string>() };
+    const neighborIds = new Set<string>([selectedNodeId]);
+    const linkKeys = new Set<string>();
+    for (const link of graphData.links as LogicLink3D[]) {
+      const sourceId = nodeId(link.source);
+      const targetId = nodeId(link.target);
+      if (sourceId === selectedNodeId || targetId === selectedNodeId) {
+        neighborIds.add(sourceId);
+        neighborIds.add(targetId);
+        linkKeys.add(`${sourceId}|${targetId}|${link.type}`);
+      }
+    }
+    return { neighborIds, linkKeys };
+  }, [graphData.links, selectedNodeId]);
+
+  useEffect(() => {
+    selectedNodeRef.current = selectedNodeId;
+    graphRef.current?.refresh();
+  }, [selectedNodeId]);
+
   useEffect(() => {
     if (!mountRef.current) return;
     let cancelled = false;
@@ -152,26 +178,67 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
         .nodeLabel((node: LogicNode3D) => `${node.role}\n${node.text}`)
         .nodeColor((node: LogicNode3D) => {
           const color = ROLE_COLORS[node.role] ?? ROLE_COLORS.statement;
+          if (node.id === selectedNodeRef.current) return color;
+          if (selectedNodeRef.current) {
+            const selected = selectedNodeRef.current;
+            const isNeighbor = (graphRef.current?.graphData().links ?? []).some((link: LogicLink3D) => {
+              const sourceId = nodeId(link.source);
+              const targetId = nodeId(link.target);
+              return (sourceId === selected && targetId === node.id) || (targetId === selected && sourceId === node.id);
+            });
+            return rgba(color, isNeighbor ? 0.76 : isDarkRef.current ? 0.12 : 0.18);
+          }
           return node.in_chain ? color : rgba(color, isDarkRef.current ? 0.38 : 0.52);
         })
-        .nodeVal((node: LogicNode3D) => (node.in_chain ? 6 : 3))
+        .nodeVal((node: LogicNode3D) => {
+          if (node.id === selectedNodeRef.current) return 9;
+          return node.in_chain ? 6 : 3;
+        })
         .linkColor((link: LogicLink3D) => {
           const key = `${nodeId(link.source)}|${nodeId(link.target)}|${link.type}`;
           if (key === selectedLinkRef.current) return "#f5a623";
           const color = EDGE_COLORS[link.type] ?? "#999999";
+          if (selectedNodeRef.current) {
+            const touchesSelected = nodeId(link.source) === selectedNodeRef.current || nodeId(link.target) === selectedNodeRef.current;
+            return touchesSelected ? color : isDarkRef.current ? rgba(color, 0.07) : rgba(color, 0.05);
+          }
           if (link.in_chain) return color;
           return isDarkRef.current ? rgba(color, 0.2) : rgba(color, 0.16);
         })
         .linkWidth((link: LogicLink3D) => {
           const key = `${nodeId(link.source)}|${nodeId(link.target)}|${link.type}`;
           if (key === selectedLinkRef.current) return 4;
+          if (selectedNodeRef.current) {
+            const touchesSelected = nodeId(link.source) === selectedNodeRef.current || nodeId(link.target) === selectedNodeRef.current;
+            return touchesSelected ? Math.max(1.8, link.weight * 3.2) : 0.25;
+          }
           return link.in_chain ? Math.max(1.5, link.weight * 3) : Math.max(0.35, link.weight);
         })
         .linkLabel((link: LogicLink3D) => `${humanize(link.type)}: ${link.reason}`)
         .linkDirectionalArrowLength(4)
         .linkDirectionalArrowRelPos(1)
-        .linkDirectionalParticles((link: LogicLink3D) => (link.in_chain ? 3 : 0))
+        .linkDirectionalParticles((link: LogicLink3D) => {
+          if (selectedNodeRef.current && (nodeId(link.source) === selectedNodeRef.current || nodeId(link.target) === selectedNodeRef.current)) {
+            return 2;
+          }
+          return link.in_chain ? 3 : 0;
+        })
         .linkDirectionalParticleSpeed(0.006)
+        .onNodeClick((node: LogicNode3D) => {
+          const next = selectedNodeRef.current === node.id ? null : node.id;
+          selectedLinkRef.current = null;
+          selectedNodeRef.current = next;
+          setSelectedLinkKey(null);
+          setSelectedNodeId(next);
+          forceGraph.refresh();
+          if (next && node.x !== undefined && node.y !== undefined && node.z !== undefined) {
+            forceGraph.cameraPosition(
+              { x: node.x + 150, y: node.y + 70, z: node.z + 210 },
+              { x: node.x, y: node.y, z: node.z },
+              800
+            );
+          }
+        })
         .cooldownTicks(120)
         .d3AlphaDecay(0.025)
         .d3VelocityDecay(0.32)
@@ -224,14 +291,31 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
     const key = `${sourceId}|${targetId}|${type}`;
     const next = selectedLinkRef.current === key ? null : key;
     selectedLinkRef.current = next;
+    selectedNodeRef.current = null;
     setSelectedLinkKey(next);
+    setSelectedNodeId(null);
     graphRef.current?.refresh();
     if (next) focusLink(sourceId, targetId);
   }
 
   const nodeMap = useMemo(() => new Map(nodes.map((node) => [node.id, node])), [nodes]);
-  const visibleLinks = graphData.links as LogicLink3D[];
+  const visibleLinks = useMemo(() => {
+    const raw = graphData.links as LogicLink3D[];
+    return [...raw].sort((left, right) => {
+      const leftKey = `${nodeId(left.source)}|${nodeId(left.target)}|${left.type}`;
+      const rightKey = `${nodeId(right.source)}|${nodeId(right.target)}|${right.type}`;
+      const leftSelected = leftKey === selectedLinkKey ? 1 : 0;
+      const rightSelected = rightKey === selectedLinkKey ? 1 : 0;
+      if (leftSelected !== rightSelected) return rightSelected - leftSelected;
+      const leftRelated = selectedNeighborhood.linkKeys.has(leftKey) ? 1 : 0;
+      const rightRelated = selectedNeighborhood.linkKeys.has(rightKey) ? 1 : 0;
+      if (leftRelated !== rightRelated) return rightRelated - leftRelated;
+      if (left.in_chain !== right.in_chain) return left.in_chain ? -1 : 1;
+      return right.weight - left.weight;
+    });
+  }, [graphData.links, selectedLinkKey, selectedNeighborhood.linkKeys]);
   const chainNodeCount = nodes.filter((node) => node.in_chain).length;
+  const selectedNode = selectedNodeId ? nodeMap.get(selectedNodeId) : null;
   const selectedLink = selectedLinkKey
     ? visibleLinks.find((link) => `${nodeId(link.source)}|${nodeId(link.target)}|${link.type}` === selectedLinkKey)
     : null;
@@ -263,7 +347,7 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
           />
         ))}
         <Typography variant="caption" color="text.secondary" sx={{ ml: "auto", fontSize: 10 }}>
-          Drag to rotate · scroll to zoom · click a bridge to inspect
+          Drag to rotate · scroll to zoom · click frames or bridges to inspect
         </Typography>
       </Box>
 
@@ -289,7 +373,7 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
               Bridges
             </Typography>
             <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontSize: 9.5 }}>
-              {visibleLinks.length} visible edges
+              {selectedNode ? `${selectedNeighborhood.linkKeys.size} bridges touching selected frame` : `${visibleLinks.length} visible edges`}
             </Typography>
           </Box>
 
@@ -299,6 +383,7 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
               const targetId = nodeId(link.target);
               const key = `${sourceId}|${targetId}|${link.type}`;
               const selected = selectedLinkKey === key;
+              const related = selectedNeighborhood.linkKeys.has(key);
               const source = nodeMap.get(sourceId);
               const target = nodeMap.get(targetId);
               const color = EDGE_COLORS[link.type] ?? "#999999";
@@ -313,6 +398,8 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
                     borderLeft: selected ? "3px solid #f5a623" : "3px solid transparent",
                     bgcolor: selected
                       ? isDark ? "rgba(245,166,35,0.08)" : "rgba(245,166,35,0.06)"
+                      : related
+                        ? isDark ? "rgba(88,166,255,0.09)" : "rgba(24,95,165,0.07)"
                       : link.in_chain
                         ? isDark ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.025)"
                         : "transparent",
@@ -332,6 +419,20 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
               );
             })}
           </Box>
+
+          {selectedNode && !selectedLink && (
+            <Box sx={{ px: 1.5, py: 1.2, borderTop: `1px solid ${panelBorder}`, bgcolor: isDark ? "rgba(88,166,255,0.07)" : "rgba(24,95,165,0.06)" }}>
+              <Typography variant="caption" sx={{ display: "block", fontWeight: 800, color: palette.features.main, fontSize: 10 }}>
+                Selected frame
+              </Typography>
+              <Typography variant="caption" sx={{ display: "block", fontSize: 9.5, fontWeight: 700 }}>
+                {selectedNode.role} · {selectedNode.section}
+              </Typography>
+              <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontSize: 9, lineHeight: 1.4, mt: 0.5 }}>
+                {selectedNode.text}
+              </Typography>
+            </Box>
+          )}
 
           {selectedLink && (
             <Box sx={{ px: 1.5, py: 1.2, borderTop: `1px solid ${panelBorder}`, bgcolor: isDark ? "rgba(245,166,35,0.06)" : "rgba(245,166,35,0.05)" }}>
