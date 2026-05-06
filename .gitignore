@@ -45,3 +45,7 @@ gm-vae/models/*
 !gm-vae/models/.gitkeep
 gm-vae/results/*
 !gm-vae/results/.gitkeep
+
+# Logic-from-text generated artifacts
+logic-from-text/results/*
+!logic-from-text/results/.gitkeep

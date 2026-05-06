@@ -1,0 +1,58 @@
+# Logic From Text
+
+This branch separates the document-reasoning work from the earlier GM-VAE motif work.
+
+The goal is to turn clinical and scientific text into **layered, auditable reasoning
+graphs**. Unlike a pure clinical ontology graph, this system does not assume every useful
+chain is `symptom -> condition -> treatment`. Clinical documents also contain evidence,
+definitions, methods, statistics, recommendations, caveats, and implementation gaps.
+
+## Core Idea
+
+Knowledge graphs are useful because they make relationships explicit and interpretable.
+For clinical AI, the interesting object is not only a retrieved passage, but a traceable
+reasoning chain:
+
+```text
+evidence -> interpretation -> recommendation
+guideline -> tool -> clinician behavior -> implementation gap
+risk factor -> risk estimate -> treatment decision
+```
+
+This package starts with a non-LLM baseline:
+
+1. Split text into sentence-level frames.
+2. Assign each frame a rhetorical role.
+3. Extract lightweight anchors such as clinical terms, tools, populations, outcomes, and
+   numeric findings.
+4. Add bridge edges between frames using shared anchors, section adjacency, rhetorical
+   transitions, and lexical overlap.
+5. Search the layered graph for document-logic chains.
+
+LLMs can later be added as optional modules, but the baseline should work from first
+principles and produce auditable intermediate files.
+
+## Quick Run
+
+```bash
+python logic-from-text/run_logic_pipeline.py \
+  --input gm-vae/data/docs/pastori2022_afib_passages.json \
+  --output-dir logic-from-text/results/pastori2022_afib
+```
+
+Outputs:
+
+- `frames.json`
+- `logic_graph.json`
+- `logic_chains.json`
+- `logic_summary.json`
+
+## Why This Exists
+
+The older document graph pipeline produced zero chains for some real clinical articles
+because triples were sparse and did not share exact SNOMED-linked entity nodes. That is a
+real limitation: survey/review articles often express argument structure rather than direct
+clinical causal structure.
+
+This system adds document-level bridge edges so that sparse graphs can still expose logic
+without hallucinating biomedical relations.
