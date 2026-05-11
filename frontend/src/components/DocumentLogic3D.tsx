@@ -1,4 +1,4 @@
-import { Box, Chip, Typography, useTheme } from "@mui/material";
+import { Box, Chip, Typography, useMediaQuery, useTheme } from "@mui/material";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LogicChain, LogicEdge, LogicFrame, LogicGraph } from "../types";
 import { useRheoTheme } from "../hooks/useRheoTheme";
@@ -74,6 +74,7 @@ function rgba(hex: string, alpha: number): string {
 export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
   const palette = useRheoTheme();
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
   const isDark = theme.palette.mode === "dark";
 
   const mountRef = useRef<HTMLDivElement>(null);
@@ -263,13 +264,13 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
     if (!containerRef.current) return;
     const observer = new ResizeObserver((entries) => {
       const { width } = entries[0].contentRect;
-      const h = Math.min(560, Math.max(380, width * 0.58));
+      const h = isMobile ? Math.min(420, Math.max(300, width * 0.86)) : Math.min(560, Math.max(380, width * 0.58));
       setDims({ w: width, h });
       graphRef.current?.width(width).height(h);
     });
     observer.observe(containerRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     graphRef.current?.width(dims.w).height(dims.h);
@@ -346,25 +347,37 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
             }}
           />
         ))}
-        <Typography variant="caption" color="text.secondary" sx={{ ml: "auto", fontSize: 10 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ ml: { xs: 0, sm: "auto" }, width: { xs: "100%", sm: "auto" }, fontSize: 10 }}
+        >
           Drag to rotate · scroll to zoom · click frames or bridges to inspect
         </Typography>
       </Box>
 
-      <Box sx={{ display: "flex", border: `1px solid ${panelBorder}`, overflow: "hidden" }}>
-        <Box ref={containerRef} sx={{ flex: 1, minWidth: 0, bgcolor: bg }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexDirection: { xs: "column", md: "row" },
+          border: `1px solid ${panelBorder}`,
+          overflow: "hidden",
+        }}
+      >
+        <Box ref={containerRef} sx={{ flex: 1, minWidth: 0, width: "100%", bgcolor: bg }}>
           <div ref={mountRef} style={{ width: dims.w, height: dims.h }} />
         </Box>
 
         <Box
           sx={{
-            width: 300,
+            width: { xs: "100%", md: 300 },
             flexShrink: 0,
             bgcolor: panelBg,
-            borderLeft: `1px solid ${panelBorder}`,
+            borderLeft: { xs: 0, md: `1px solid ${panelBorder}` },
+            borderTop: { xs: `1px solid ${panelBorder}`, md: 0 },
             display: "flex",
             flexDirection: "column",
-            height: dims.h,
+            height: { xs: 300, md: dims.h },
             overflow: "hidden",
           }}
         >
@@ -378,7 +391,7 @@ export function DocumentLogic3D({ graph, chains }: DocumentLogic3DProps) {
           </Box>
 
           <Box sx={{ flex: 1, overflowY: "auto", py: 0.5 }}>
-            {visibleLinks.slice(0, 450).map((link, index) => {
+            {visibleLinks.slice(0, isMobile ? 120 : 450).map((link, index) => {
               const sourceId = nodeId(link.source);
               const targetId = nodeId(link.target);
               const key = `${sourceId}|${targetId}|${link.type}`;

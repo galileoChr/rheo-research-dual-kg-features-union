@@ -13,18 +13,24 @@ export function StatCard({ value, label, sub, accent }: StatCardProps) {
   return (
     <Box
       sx={{
-        flex: 1,
-        minWidth: 140,
-        p: 2.5,
-        borderRadius: 2,
+        minWidth: 0,
+        p: { xs: 1.5, sm: 2, md: 2.5 },
+        borderRadius: { xs: 1, sm: 2 },
         border: `1px solid ${palette.border}`,
         bgcolor: "background.paper",
+        overflow: "hidden",
       }}
     >
       <Typography
         variant="h4"
         fontWeight={700}
-        sx={{ letterSpacing: "-0.04em", color: accent ?? "text.primary", lineHeight: 1 }}
+        sx={{
+          letterSpacing: 0,
+          color: accent ?? "text.primary",
+          lineHeight: 1,
+          fontSize: { xs: 22, sm: 28, md: 34 },
+          wordBreak: "break-word",
+        }}
       >
         {value}
       </Typography>
@@ -32,7 +38,11 @@ export function StatCard({ value, label, sub, accent }: StatCardProps) {
         {label}
       </Typography>
       {sub && (
-        <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 0.25, opacity: 0.7 }}>
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block", mt: 0.25, opacity: 0.7, fontSize: { xs: 10.5, sm: 12 }, lineHeight: 1.35 }}
+        >
           {sub}
         </Typography>
       )}

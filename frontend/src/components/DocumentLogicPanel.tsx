@@ -8,6 +8,7 @@ import {
   Divider,
   LinearProgress,
   Typography,
+  useMediaQuery,
   useTheme,
 } from "@mui/material";
 import type { LogicChain, LogicGraphData } from "../types";
@@ -50,10 +51,10 @@ function MetricTile({ icon, value, label }: { icon: React.ReactNode; value: stri
   return (
     <Box
       sx={{
-        p: 1.5,
+        p: { xs: 1.25, sm: 1.5 },
         border: `1px solid ${theme.rheo.border}`,
         bgcolor: "background.paper",
-        minWidth: 150,
+        minWidth: 0,
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mb: 0.5, color: "text.secondary" }}>
@@ -62,7 +63,7 @@ function MetricTile({ icon, value, label }: { icon: React.ReactNode; value: stri
           {label}
         </Typography>
       </Box>
-      <Typography variant="h5" sx={{ fontWeight: 750, letterSpacing: 0 }}>
+      <Typography variant="h5" sx={{ fontWeight: 750, letterSpacing: 0, fontSize: { xs: 22, sm: 24 } }}>
         {value}
       </Typography>
     </Box>
@@ -94,13 +95,14 @@ function TipBox({ title, body }: { title: string; body: string }) {
 
 function ChainCard({ chain, index }: { chain: LogicChain; index: number }) {
   const theme = useTheme();
+  const compact = useMediaQuery(theme.breakpoints.down("sm"));
   const strongest = chain.edges.reduce((best, edge) => (edge.weight > best.weight ? edge : best), chain.edges[0]);
   return (
     <Box
       sx={{
         border: `1px solid ${theme.rheo.border}`,
         bgcolor: "background.paper",
-        p: 2,
+        p: { xs: 1.25, sm: 2 },
       }}
     >
       <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2, flexWrap: "wrap", mb: 1.5 }}>
@@ -127,8 +129,8 @@ function ChainCard({ chain, index }: { chain: LogicChain; index: number }) {
           <Box key={frame.frame_id} sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
             <Box
               sx={{
-                width: 280,
-                minHeight: 118,
+                width: compact ? 238 : 280,
+                minHeight: compact ? 106 : 118,
                 p: 1.25,
                 border: `1px solid ${theme.rheo.border}`,
                 bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "#fafafa",
@@ -148,7 +150,7 @@ function ChainCard({ chain, index }: { chain: LogicChain; index: number }) {
               </Typography>
             </Box>
             {frameIndex < chain.edges.length && (
-              <Box sx={{ width: 142, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.75 }}>
+              <Box sx={{ width: compact ? 112 : 142, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.75 }}>
                 <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 800, color: theme.rheo.features.main }}>
                   {humanize(chain.edges[frameIndex].type)}
                 </Typography>
@@ -190,7 +192,7 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
-      <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "repeat(3, minmax(0, 1fr))", sm: "repeat(3, minmax(0, 170px))" }, gap: { xs: 1, sm: 2 } }}>
         <MetricTile icon={<AutoGraphIcon sx={{ fontSize: 15 }} />} value={data.summary.frames} label="Frames" />
         <MetricTile icon={<HubIcon sx={{ fontSize: 15 }} />} value={data.summary.edges} label="Bridge edges" />
         <MetricTile icon={<TimelineIcon sx={{ fontSize: 15 }} />} value={data.summary.chains} label="Logic chains" />
@@ -222,7 +224,7 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
           gap: 2,
         }}
       >
-        <Box sx={{ p: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
+        <Box sx={{ p: { xs: 1.5, sm: 2 }, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
           <Typography variant="body2" fontWeight={700} gutterBottom>
             Frame roles
           </Typography>
@@ -232,7 +234,7 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
             ))}
           </Box>
         </Box>
-        <Box sx={{ p: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
+        <Box sx={{ p: { xs: 1.5, sm: 2 }, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
           <Typography variant="body2" fontWeight={700} gutterBottom>
             Bridge types
           </Typography>

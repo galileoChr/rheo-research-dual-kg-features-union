@@ -149,7 +149,7 @@ function WorkflowCard({
 }) {
   const theme = useTheme();
   return (
-    <Box sx={{ p: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper", minHeight: 142 }}>
+    <Box sx={{ p: { xs: 1.5, sm: 2 }, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper", minHeight: { xs: "auto", md: 142 } }}>
       <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
         <Box sx={{ color: theme.rheo.features.main, display: "flex" }}>{icon}</Box>
         <Typography variant="caption" sx={{ fontWeight: 900, color: "text.secondary", textTransform: "uppercase" }}>
@@ -201,19 +201,23 @@ export default function App() {
           borderBottom: `1px solid ${theme.rheo.border}`,
           bgcolor: "background.paper",
           px: { xs: 2, sm: 3, md: 5 },
-          py: { xs: 2, md: 2.5 },
+          py: { xs: 1.75, md: 2.5 },
         }}
       >
-        <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2 }}>
-          <Box>
+        <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: { xs: 1.5, sm: 2 } }}>
+          <Box sx={{ minWidth: 0 }}>
             <Typography
               variant={isMobile ? "h6" : "h5"}
               fontWeight={800}
-              sx={{ letterSpacing: 0, lineHeight: 1.15 }}
+              sx={{ letterSpacing: 0, lineHeight: 1.15, pr: { xs: 0.5, sm: 0 } }}
             >
               Document-Logic Graphs for Explainable Medical AI
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, maxWidth: 940, lineHeight: 1.6 }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 0.75, maxWidth: 940, lineHeight: 1.6, fontSize: { xs: 12.5, sm: 14 } }}
+            >
               A research demo for turning retrieved clinical text into auditable reasoning paths: sentence frames,
               bridge edges, document-logic chains, and provenance that can support LLM-generated clinical claims.
             </Typography>
@@ -226,16 +230,20 @@ export default function App() {
         sx={{
           bgcolor: "background.paper",
           borderBottom: `1px solid ${theme.rheo.border}`,
-          px: { xs: 2, sm: 3, md: 5 },
-          py: 1.25,
+          px: { xs: 0, sm: 3, md: 5 },
+          py: { xs: 1, sm: 1.25 },
           display: "flex",
           alignItems: "center",
           gap: 1.25,
-          flexWrap: "wrap",
+          flexWrap: { xs: "nowrap", sm: "wrap" },
+          overflowX: { xs: "auto", sm: "visible" },
+          WebkitOverflowScrolling: "touch",
+          scrollbarWidth: "none",
+          "&::-webkit-scrollbar": { display: "none" },
         }}
       >
-        <ArticleIcon sx={{ fontSize: 15, color: "text.secondary" }} />
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 800, fontSize: 11 }}>
+        <ArticleIcon sx={{ fontSize: 15, color: "text.secondary", ml: { xs: 2, sm: 0 }, flex: "0 0 auto" }} />
+        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 800, fontSize: 11, flex: "0 0 auto" }}>
           Source document:
         </Typography>
         {DATASETS.map(({ id, label, badge, domain }) => {
@@ -269,6 +277,7 @@ export default function App() {
                 sx={{
                   fontSize: 11,
                   height: 27,
+                  flex: "0 0 auto",
                   bgcolor: active ? theme.rheo.grounded.main : "transparent",
                   color: active ? "#fff" : "text.secondary",
                   border: `1px solid ${active ? theme.rheo.grounded.main : theme.rheo.border}`,
@@ -287,14 +296,22 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
             variant="caption"
-            sx={{ ml: "auto", fontSize: 10, color: theme.rheo.features.main, textDecoration: "none" }}
+            sx={{
+              ml: { xs: 0.5, sm: "auto" },
+              mr: { xs: 2, sm: 0 },
+              flex: "0 0 auto",
+              fontSize: 10,
+              color: theme.rheo.features.main,
+              textDecoration: "none",
+              fontWeight: 700,
+            }}
           >
             Open {selectedDataset.pmcid ?? "source article"}
           </Typography>
         )}
       </Box>
 
-      <Container maxWidth="xl" sx={{ py: 4, px: { xs: 2, md: 4 } }}>
+      <Container maxWidth="xl" sx={{ py: { xs: 2.5, md: 4 }, px: { xs: 1.5, sm: 2, md: 4 } }}>
         {!logicData && !error && (
           <Box sx={{ display: "flex", justifyContent: "center", pt: 8 }}>
             <CircularProgress size={32} />
@@ -310,8 +327,14 @@ export default function App() {
         )}
 
         {logicData && (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: { xs: 2.5, md: 4 } }}>
+            <Box
+              sx={{
+                display: "grid",
+                gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" },
+                gap: { xs: 1, sm: 1.5, md: 2 },
+              }}
+            >
               <StatCard
                 value={logicData.summary.frames}
                 label="Sentence frames"
@@ -339,19 +362,19 @@ export default function App() {
                 bgcolor: "background.paper",
               }}
             >
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr auto" }, gap: 2 }}>
-                <SchemaIcon sx={{ fontSize: 24, color: theme.rheo.grounded.main, mt: 0.25 }} />
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr auto" }, gap: { xs: 1.5, md: 2 } }}>
+                <SchemaIcon sx={{ display: { xs: "none", md: "block" }, fontSize: 24, color: theme.rheo.grounded.main, mt: 0.25 }} />
                 <Box>
                   <Typography variant="body1" sx={{ fontWeight: 800, mb: 0.5 }}>
                     What this demo shows
                   </Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65, fontSize: { xs: 12.5, sm: 14 } }}>
                     RAG retrieves relevant passages. This prototype compiles those passages into a graph of
                     sentence-level frames and bridge reasons, so an AI-generated claim can be inspected as a path
                     through source text rather than a citation alone.
                   </Typography>
                 </Box>
-                <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", alignContent: "flex-start" }}>
+                <Box sx={{ display: "flex", gap: 0.75, flexWrap: "wrap", alignContent: "flex-start" }}>
                   <Chip icon={<PsychologyAltIcon />} label="answer contracts" size="small" sx={{ fontSize: 10 }} />
                   <Chip icon={<HubIcon />} label="source provenance" size="small" sx={{ fontSize: 10 }} />
                   <Chip icon={<TimelineIcon />} label="reasoning paths" size="small" sx={{ fontSize: 10 }} />
@@ -365,7 +388,7 @@ export default function App() {
                 label="How To Read This Demo"
                 description="Start wide, then drill down. The numbers are map coordinates, not final clinical claims."
               />
-              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(4, 1fr)" }, gap: 1.5 }}>
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(4, 1fr)" }, gap: 1.5 }}>
                 <WorkflowCard
                   step="1 · choose"
                   title="Pick a source"
@@ -403,7 +426,7 @@ export default function App() {
               <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.75 }}>
                 What the system is allowed to claim
               </Typography>
-              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65, fontSize: { xs: 12.5, sm: 14 } }}>
                 The graph is a grounding layer, not a clinician. It can say: this document contains a path from a
                 method sentence to a result sentence to a gap sentence, with these bridge reasons. It cannot yet say:
                 this treatment is clinically correct for this patient. That final step requires guideline-grade
