@@ -1,6 +1,8 @@
-# Logic From Text
+# Document-Logic Graphs for Explainable Medical AI
 
-This branch separates the document-reasoning work from the earlier GM-VAE motif work.
+This is the active research track for the repository and KG4Health submission. Earlier
+GM-VAE and OC-LRT folders remain as provenance, but the current project surface is the
+document-logic graph pipeline and frontend demo.
 
 The goal is to turn clinical and scientific text into **layered, auditable reasoning
 graphs**. Unlike a pure clinical ontology graph, this system does not assume every useful

@@ -36,6 +36,27 @@ Public deployment:
 https://frontend-psi-five-63.vercel.app
 ```
 
+## Repository Layout
+
+The active research surface is:
+
+- `logic-from-text/` — document-logic extraction, frame/bridge/chain generation, query
+  grounding, and patient-fact grounding.
+- `frontend/` — public Vercel demo for inspecting document frames, bridge edges,
+  candidate chains, and the 3D sentence graph.
+- `DOC_GRAPH_TRIALS.md` — running experiment log for the document-logic work.
+- `logic-from-text/results/` — generated local outputs; ignored by git except placeholders.
+
+Earlier research tracks remain in the repository for provenance, but they are no longer
+the main demo surface:
+
+- `oc-lrt/` — earlier ontology/LLM residual-stream alignment experiments.
+- `gm-vae/` — earlier SNOMED motif extraction and GM-VAE scaffolding.
+- `backend/` and `modal_app/` — older demo and compute scaffolding.
+
+For KG4Health and the current paper, read the repo as a **document-logic graph project**.
+The old folders are context, not the front door.
+
 Run locally:
 
 ```bash
