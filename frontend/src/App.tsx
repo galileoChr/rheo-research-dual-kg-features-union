@@ -1,50 +1,115 @@
-import AccountTreeIcon from "@mui/icons-material/AccountTree";
-import VerifiedIcon from "@mui/icons-material/Verified";
-import TableChartIcon from "@mui/icons-material/TableChart";
-import BarChartIcon from "@mui/icons-material/BarChart";
-import ScatterPlotIcon from "@mui/icons-material/ScatterPlot";
 import ArticleIcon from "@mui/icons-material/Article";
+import AutoGraphIcon from "@mui/icons-material/AutoGraph";
+import FactCheckIcon from "@mui/icons-material/FactCheck";
+import HubIcon from "@mui/icons-material/Hub";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import SchemaIcon from "@mui/icons-material/Schema";
+import SearchIcon from "@mui/icons-material/Search";
+import TimelineIcon from "@mui/icons-material/Timeline";
 import {
   Box,
+  Chip,
   CircularProgress,
   Container,
   Divider,
-  Tab,
-  Tabs,
+  Tooltip,
   Typography,
   useMediaQuery,
   useTheme,
-  Chip,
-  Tooltip,
 } from "@mui/material";
-import { useEffect, useState, lazy, Suspense } from "react";
-import type { PipelineData, DatasetId, DatasetMeta } from "./types";
-import type { LogicGraphData } from "./types";
-import ThemeSwitcher from "./components/ThemeSwitcher";
-import { StatCard } from "./components/StatCard";
-import { ChainFlow } from "./components/ChainFlow";
-import { TripleTable } from "./components/TripleTable";
-import { ConstraintPanel } from "./components/ConstraintPanel";
-import { PredicateChart } from "./components/PredicateChart";
+import { useEffect, useMemo, useState } from "react";
+import type { DatasetId, LogicGraphData } from "./types";
 import { DocumentLogicPanel } from "./components/DocumentLogicPanel";
+import { StatCard } from "./components/StatCard";
+import ThemeSwitcher from "./components/ThemeSwitcher";
 
-const KnowledgeGraph3D = lazy(() =>
-  import("./components/KnowledgeGraph3D").then((m) => ({ default: m.KnowledgeGraph3D }))
-);
-
-type TabId = "chains" | "logic" | "triples" | "constraints" | "coverage" | "graph3d";
-
-const DATASETS: { id: DatasetId; label: string; badge?: string; domain?: string }[] = [
-  { id: "synthetic",                  label: "Synthetic Guideline" },
-  { id: "hatton",                     label: "Hatton 2026",          badge: "PMC", domain: "Pneumonia" },
-  { id: "antoon",                     label: "Antoon 2025",          badge: "PMC", domain: "Pneumonia" },
-  { id: "levy2008_sepsis_guidelines", label: "Sepsis Guidelines",    badge: "PMC", domain: "Sepsis" },
-  { id: "weiss2020_pediatric_sepsis", label: "Pediatric Sepsis",     badge: "PMC", domain: "Sepsis" },
-  { id: "reddy2024_hfpef",            label: "HFpEF Management",     badge: "PMC", domain: "Heart Failure" },
-  { id: "kalantar2023_ckd",           label: "CKD Guidelines",       badge: "PMC", domain: "Kidney" },
-  { id: "pastori2022_afib",           label: "AF Thromboprophylaxis",badge: "PMC", domain: "Cardiology" },
-  { id: "saha2025_cardiovascular",    label: "Cardiovascular 2025",  badge: "PMC", domain: "Cardiology" },
+const DATASETS: {
+  id: DatasetId;
+  label: string;
+  badge?: string;
+  domain?: string;
+  subtitle: string;
+  pmcid?: string;
+  source_url?: string;
+}[] = [
+  {
+    id: "synthetic",
+    label: "Synthetic Guideline",
+    subtitle: "Synthetic pneumonia guideline baseline",
+  },
+  {
+    id: "hatton",
+    label: "Hatton 2026",
+    badge: "PMC",
+    domain: "Pneumonia",
+    subtitle: "Community-acquired pneumonia decision-support article",
+    pmcid: "PMC13084861",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13084861/",
+  },
+  {
+    id: "antoon",
+    label: "Antoon 2025",
+    badge: "PMC",
+    domain: "Pneumonia",
+    subtitle: "Pediatric community-acquired pneumonia antibiotic-use article",
+    pmcid: "PMC11957931",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11957931/",
+  },
+  {
+    id: "levy2008_sepsis_guidelines",
+    label: "Sepsis Guidelines",
+    badge: "PMC",
+    domain: "Sepsis",
+    subtitle: "Surviving Sepsis Campaign guideline text",
+    pmcid: "PMC2249616",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2249616/",
+  },
+  {
+    id: "weiss2020_pediatric_sepsis",
+    label: "Pediatric Sepsis",
+    badge: "PMC",
+    domain: "Sepsis",
+    subtitle: "Sparse abstract-only pediatric sepsis document",
+    pmcid: "PMC7597755",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7597755/",
+  },
+  {
+    id: "reddy2024_hfpef",
+    label: "HFpEF Management",
+    badge: "PMC",
+    domain: "Heart Failure",
+    subtitle: "Heart failure management guideline review",
+    pmcid: "PMC11537231",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11537231/",
+  },
+  {
+    id: "kalantar2023_ckd",
+    label: "CKD Guidelines",
+    badge: "PMC",
+    domain: "Kidney",
+    subtitle: "Chronic kidney disease guideline review",
+    pmcid: "PMC10256423",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10256423/",
+  },
+  {
+    id: "pastori2022_afib",
+    label: "AF Thromboprophylaxis",
+    badge: "PMC",
+    domain: "Cardiology",
+    subtitle: "Survey of guideline and risk-tool use in atrial fibrillation",
+    pmcid: "PMC9324914",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324914/",
+  },
+  {
+    id: "saha2025_cardiovascular",
+    label: "Cardiovascular 2025",
+    badge: "PMC",
+    domain: "Cardiology",
+    subtitle: "Cardiovascular guideline document",
+    pmcid: "PMC12971116",
+    source_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12971116/",
+  },
 ];
 
 function SectionHeader({ label, description }: { label: string; description?: string }) {
@@ -52,12 +117,18 @@ function SectionHeader({ label, description }: { label: string; description?: st
     <Box sx={{ mb: 2.5 }}>
       <Typography
         variant="overline"
-        sx={{ fontSize: 10.5, letterSpacing: "0.1em", fontWeight: 700, color: "text.secondary", lineHeight: 1 }}
+        sx={{
+          fontSize: 10.5,
+          letterSpacing: "0.1em",
+          fontWeight: 800,
+          color: "text.secondary",
+          lineHeight: 1,
+        }}
       >
         {label}
       </Typography>
       {description && (
-        <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.25 }}>
+        <Typography variant="body2" color="text.secondary" display="block" sx={{ mt: 0.5, maxWidth: 980 }}>
           {description}
         </Typography>
       )}
@@ -65,60 +136,34 @@ function SectionHeader({ label, description }: { label: string; description?: st
   );
 }
 
-async function loadSynthetic(): Promise<PipelineData> {
-  const base = "/gm-vae";
-  const [triples, chains, extraction, linking, chainStats, docGraph] = await Promise.all([
-    fetch(`${base}/linked_triples.json`).then((r) => r.json()),
-    fetch(`${base}/reasoning_chains.json`).then((r) => r.json()),
-    fetch(`${base}/extraction_stats.json`).then((r) => r.json()),
-    fetch(`${base}/linking_stats.json`).then((r) => r.json()),
-    fetch(`${base}/chain_stats.json`).then((r) => r.json()),
-    fetch(`${base}/doc_graph_stats.json`).then((r) => r.json()),
-  ]);
-  return { triples, chains, extraction, linking, chainStats, docGraph };
-}
-
-async function loadRealDataset(id: Exclude<DatasetId, "synthetic">): Promise<PipelineData> {
-  const base = `/gm-vae/${id}`;
-  const safeJson = (r: Response) => r.ok ? r.json() : null;
-  const [triples, chains, chainStats, chainDetails, meta] = await Promise.all([
-    fetch(`${base}/linked_triples.json`).then((r) => r.json()),
-    fetch(`${base}/reasoning_chains.json`).then((r) => r.json()),
-    fetch(`${base}/chain_stats.json`).then((r) => r.json()),
-    fetch(`${base}/chain_details.json`).then(safeJson),
-    fetch(`${base}/meta.json`).then((r) => r.json() as Promise<DatasetMeta>),
-  ]);
-
-  const extraction = {
-    total_passages: meta.passages,
-    total_entities: meta.entities_extracted,
-    total_triples: meta.triples,
-    triples_per_passage_mean: parseFloat((meta.triples / meta.passages).toFixed(1)),
-    predicate_distribution: meta.predicate_distribution,
-    entity_type_distribution: {},
-  };
-
-  const linking = {
-    link_rate: meta.link_rate,
-    linked_to_snomed: meta.entities_linked,
-    mean_match_score: 0,
-    total_entities: meta.entities_extracted,
-    total_linked_triples: 0,
-    triples_with_both_linked: 0,
-    unlinked_entities: [],
-  };
-
-  const docGraph = {
-    doc_graph: { nodes: meta.graph_nodes, edges: meta.graph_edges, document_edges: meta.graph_edges, weakly_connected_components: 0 },
-    merged_graph: { nodes: meta.graph_nodes, edges: meta.graph_edges + meta.snomed_edges, document_edges: meta.graph_edges, snomed_edges: meta.snomed_edges },
-  };
-
-  return { triples, chains, chainDetails, chainStats, extraction, linking, docGraph, meta };
-}
-
-async function loadPipelineData(id: DatasetId): Promise<PipelineData> {
-  if (id === "synthetic") return loadSynthetic();
-  return loadRealDataset(id as Exclude<DatasetId, "synthetic">);
+function WorkflowCard({
+  step,
+  title,
+  body,
+  icon,
+}: {
+  step: string;
+  title: string;
+  body: string;
+  icon: React.ReactNode;
+}) {
+  const theme = useTheme();
+  return (
+    <Box sx={{ p: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper", minHeight: 142 }}>
+      <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
+        <Box sx={{ color: theme.rheo.features.main, display: "flex" }}>{icon}</Box>
+        <Typography variant="caption" sx={{ fontWeight: 900, color: "text.secondary", textTransform: "uppercase" }}>
+          {step}
+        </Typography>
+      </Box>
+      <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.75 }}>
+        {title}
+      </Typography>
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", lineHeight: 1.55 }}>
+        {body}
+      </Typography>
+    </Box>
+  );
 }
 
 async function loadLogicData(id: DatasetId): Promise<LogicGraphData> {
@@ -132,360 +177,249 @@ async function loadLogicData(id: DatasetId): Promise<LogicGraphData> {
 }
 
 export default function App() {
-  const [dataset, setDataset] = useState<DatasetId>("synthetic");
-  const [data, setData] = useState<PipelineData | null>(null);
+  const [dataset, setDataset] = useState<DatasetId>("pastori2022_afib");
   const [logicData, setLogicData] = useState<LogicGraphData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<TabId>("chains");
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
+  const selectedDataset = useMemo(() => DATASETS.find((item) => item.id === dataset) ?? DATASETS[0], [dataset]);
+  const dominantChainType = logicData
+    ? Object.entries(logicData.summary.chain_types).sort((a, b) => b[1] - a[1])[0]?.[0]?.replace(/_/g, " ") ?? "none"
+    : "loading";
+
   useEffect(() => {
-    setData(null);
     setLogicData(null);
     setError(null);
-    loadPipelineData(dataset).then(setData).catch((e) => setError(e.message));
-    loadLogicData(dataset).then(setLogicData).catch(() => setLogicData(null));
+    loadLogicData(dataset).then(setLogicData).catch((err) => setError(err.message));
   }, [dataset]);
 
   return (
     <Box sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
-      {/* ── Header ──────────────────────────────────────────────────── */}
       <Box
         sx={{
           borderBottom: `1px solid ${theme.rheo.border}`,
           bgcolor: "background.paper",
           px: { xs: 2, sm: 3, md: 5 },
+          py: { xs: 2, md: 2.5 },
         }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            pt: { xs: 1.5, sm: 2 },
-            pb: { xs: 0.5, sm: 0 },
-          }}
-        >
+        <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2 }}>
           <Box>
             <Typography
-              variant={isMobile ? "subtitle1" : "h6"}
-              fontWeight={700}
-              sx={{ letterSpacing: "-0.02em", lineHeight: 1.2 }}
+              variant={isMobile ? "h6" : "h5"}
+              fontWeight={800}
+              sx={{ letterSpacing: 0, lineHeight: 1.15 }}
             >
-              Rheo Research
+              Document-Logic Graphs for Explainable Medical AI
             </Typography>
-            {!isMobile && (
-              <Typography variant="caption" color="text.secondary" sx={{ letterSpacing: "0.04em" }}>
-                GM-VAE · Document Knowledge Graph · Constrained Reasoning Chains
-              </Typography>
-            )}
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75, maxWidth: 940, lineHeight: 1.6 }}>
+              A research demo for turning retrieved clinical text into auditable reasoning paths: sentence frames,
+              bridge edges, document-logic chains, and provenance that can support LLM-generated clinical claims.
+            </Typography>
           </Box>
           <ThemeSwitcher />
         </Box>
-
-        <Tabs
-          value={activeTab}
-          onChange={(_, v: TabId) => setActiveTab(v)}
-          sx={{
-            minHeight: 0,
-            "& .MuiTab-root": {
-              minHeight: { xs: 44, sm: 52 },
-              fontSize: { xs: 11, sm: 13 },
-              fontWeight: 500,
-              textTransform: "none",
-              letterSpacing: 0,
-              px: { xs: 1.5, sm: 2 },
-            },
-          }}
-        >
-          <Tab value="chains"      label="Reasoning Chains" icon={<AccountTreeIcon sx={{ fontSize: 15 }} />} iconPosition="start" />
-          <Tab value="logic"       label="Document Logic"   icon={<SchemaIcon sx={{ fontSize: 15 }} />}      iconPosition="start" />
-          <Tab value="triples"     label="Triples"          icon={<TableChartIcon sx={{ fontSize: 15 }} />}  iconPosition="start" />
-          <Tab value="constraints" label="Constraints"      icon={<VerifiedIcon sx={{ fontSize: 15 }} />}    iconPosition="start" />
-          <Tab value="coverage"    label="Coverage Gap"     icon={<BarChartIcon sx={{ fontSize: 15 }} />}    iconPosition="start" />
-          <Tab value="graph3d"     label="3D Graph"         icon={<ScatterPlotIcon sx={{ fontSize: 15 }} />} iconPosition="start" />
-        </Tabs>
       </Box>
 
-      {/* ── Dataset selector ────────────────────────────────────────── */}
       <Box
         sx={{
           bgcolor: "background.paper",
           borderBottom: `1px solid ${theme.rheo.border}`,
           px: { xs: 2, sm: 3, md: 5 },
-          py: 1,
+          py: 1.25,
           display: "flex",
           alignItems: "center",
-          gap: 1.5,
+          gap: 1.25,
           flexWrap: "wrap",
         }}
       >
-        <ArticleIcon sx={{ fontSize: 14, color: "text.secondary" }} />
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, fontSize: 11 }}>
-          Document source:
+        <ArticleIcon sx={{ fontSize: 15, color: "text.secondary" }} />
+        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 800, fontSize: 11 }}>
+          Source document:
         </Typography>
         {DATASETS.map(({ id, label, badge, domain }) => {
           const active = dataset === id;
           return (
             <Tooltip key={id} title={domain ?? ""} placement="bottom" arrow disableHoverListener={!domain}>
-            <Chip
-              label={
-                <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
-                  <span>{label}</span>
-                  {badge && (
-                    <Box
-                      component="span"
-                      sx={{
-                        fontSize: 8,
-                        fontWeight: 700,
-                        px: 0.5,
-                        py: 0.1,
-                        borderRadius: 0.5,
-                        bgcolor: active ? "rgba(255,255,255,0.25)" : theme.rheo.features.light,
-                        color: active ? "inherit" : theme.rheo.features.main,
-                        lineHeight: 1.4,
-                      }}
-                    >
-                      {badge}
-                    </Box>
-                  )}
-                </Box>
-              }
-              size="small"
-              onClick={() => setDataset(id)}
-              sx={{
-                fontSize: 11,
-                height: 26,
-                bgcolor: active ? theme.rheo.grounded.main : "transparent",
-                color: active ? "#fff" : "text.secondary",
-                border: `1px solid ${active ? theme.rheo.grounded.main : theme.rheo.border}`,
-                cursor: "pointer",
-                fontWeight: active ? 600 : 400,
-                "& .MuiChip-label": { px: 1 },
-              }}
-            />
+              <Chip
+                label={
+                  <Box sx={{ display: "flex", alignItems: "center", gap: 0.5 }}>
+                    <span>{label}</span>
+                    {badge && (
+                      <Box
+                        component="span"
+                        sx={{
+                          fontSize: 8,
+                          fontWeight: 800,
+                          px: 0.5,
+                          py: 0.1,
+                          bgcolor: active ? "rgba(255,255,255,0.25)" : theme.rheo.features.light,
+                          color: active ? "inherit" : theme.rheo.features.main,
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        {badge}
+                      </Box>
+                    )}
+                  </Box>
+                }
+                size="small"
+                onClick={() => setDataset(id)}
+                sx={{
+                  fontSize: 11,
+                  height: 27,
+                  bgcolor: active ? theme.rheo.grounded.main : "transparent",
+                  color: active ? "#fff" : "text.secondary",
+                  border: `1px solid ${active ? theme.rheo.grounded.main : theme.rheo.border}`,
+                  cursor: "pointer",
+                  fontWeight: active ? 700 : 500,
+                  "& .MuiChip-label": { px: 1 },
+                }}
+              />
             </Tooltip>
           );
         })}
-
-        {/* Article citation + source link */}
-        {data?.meta && (
-          <Box sx={{ ml: "auto", display: "flex", alignItems: "center", gap: 1 }}>
-            <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10, fontStyle: "italic" }}>
-              {data.meta.pmcid} · {data.meta.license}
-            </Typography>
-            {data.meta.source_url && (
-              <Typography
-                component="a"
-                href={data.meta.source_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="caption"
-                sx={{ fontSize: 10, color: theme.rheo.features.main, textDecoration: "none", "&:hover": { textDecoration: "underline" } }}
-              >
-                View article ↗
-              </Typography>
-            )}
-          </Box>
+        {selectedDataset.source_url && (
+          <Typography
+            component="a"
+            href={selectedDataset.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="caption"
+            sx={{ ml: "auto", fontSize: 10, color: theme.rheo.features.main, textDecoration: "none" }}
+          >
+            Open {selectedDataset.pmcid ?? "source article"}
+          </Typography>
         )}
       </Box>
 
-      {/* ── Content ─────────────────────────────────────────────────── */}
       <Container maxWidth="xl" sx={{ py: 4, px: { xs: 2, md: 4 } }}>
-        {!data && !error && (
+        {!logicData && !error && (
           <Box sx={{ display: "flex", justifyContent: "center", pt: 8 }}>
             <CircularProgress size={32} />
           </Box>
         )}
 
         {error && (
-          <Box sx={{ p: 2, borderRadius: 2, border: `1px solid ${theme.rheo.ungrounded.main}40`, bgcolor: theme.rheo.ungrounded.light }}>
-            <Typography variant="body2" color="error">{error}</Typography>
+          <Box sx={{ p: 2, border: `1px solid ${theme.rheo.ungrounded.main}40`, bgcolor: theme.rheo.ungrounded.light }}>
+            <Typography variant="body2" color="error">
+              {error}
+            </Typography>
           </Box>
         )}
 
-        {data && (
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 5 }}>
-
-            {/* ── Stats row ──────────────────────────────────────────── */}
+        {logicData && (
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
               <StatCard
-                value={data.extraction.total_passages}
-                label="Source passages"
-                sub={data.meta?.subtitle ?? "Synthetic pneumonia guideline"}
+                value={logicData.summary.frames}
+                label="Sentence frames"
+                sub={selectedDataset.subtitle}
                 accent={theme.rheo.features.main}
               />
               <StatCard
-                value={data.extraction.total_entities}
-                label="Entities extracted"
-                sub={`${(data.linking.link_rate * 100).toFixed(0)}% linked to SNOMED`}
+                value={logicData.summary.edges}
+                label="Bridge edges"
+                sub="Role, anchor, adjacency, and lexical links"
               />
               <StatCard
-                value={data.extraction.total_triples}
-                label="Triples"
-                sub={`${data.extraction.triples_per_passage_mean} per passage`}
-              />
-              <StatCard
-                value={data.docGraph.merged_graph.nodes}
-                label="Graph nodes"
-                sub={`${data.docGraph.merged_graph.edges} edges · ${data.docGraph.merged_graph.snomed_edges} SNOMED bridges`}
-              />
-              <StatCard
-                value={data.chainStats.total_chains}
-                label="Reasoning chains"
-                sub={`${(data.chainStats.mean_motif_coverage * 100).toFixed(0)}% mean motif coverage`}
+                value={logicData.summary.chains}
+                label="Candidate chains"
+                sub={logicData.summary.chains === 100 ? "Top-100 cap reached" : "Uncapped count below top-100 cap"}
                 accent={theme.rheo.grounded.main}
               />
+              <StatCard value={dominantChainType} label="Dominant chain family" sub="Highest-frequency chain type" />
             </Box>
 
-            <Divider sx={{ borderColor: "rgba(0,0,0,0.06)" }} />
-
-            {/* ── CHAINS TAB ─────────────────────────────────────────── */}
-            {activeTab === "chains" && (
-              <Box>
-                <SectionHeader
-                  label="Reasoning Chains"
-                  description={
-                    data.chainDetails
-                      ? "Chains from a real PMC article, evaluated by Gemini for factual accuracy and clinical coherence. Quality badges show step-level FA and chain-level coherence."
-                      : "Causal paths from findings to diagnoses/treatments, decomposed into SNOMED motif patterns. Green = motif-matched, red = unmatched gap."
-                  }
-                />
-                {data.chains.length === 0 ? (
-                  <Box sx={{ p: 3, borderRadius: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper", textAlign: "center" }}>
-                    <Typography variant="body2" color="text.secondary" gutterBottom>
-                      No reasoning chains extracted from this document.
-                    </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      The document graph is too sparse for connected paths — try the Triples or 3D Graph tabs to explore the raw extracted knowledge.
-                    </Typography>
-                  </Box>
-                ) : (
-                <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                  {data.chains.map((chain, i) => (
-                    <ChainFlow
-                      key={i}
-                      chain={chain}
-                      index={i}
-                      evalDetail={data.chainDetails?.[i]}
-                    />
-                  ))}
-                </Box>
-                )}
-
-                {/* Legend */}
-                <Box sx={{ mt: 3, display: "flex", gap: 2.5, flexWrap: "wrap" }}>
-                  {[
-                    { color: "#e15759", label: "disorder" },
-                    { color: "#4e79a7", label: "finding" },
-                    { color: "#59a14f", label: "body_structure" },
-                    { color: "#f28e2b", label: "organism" },
-                    { color: "#17becf", label: "substance" },
-                    { color: "#9c755f", label: "procedure" },
-                    { color: "#edc948", label: "morphologic_abnormality" },
-                    { color: "#bab0ac", label: "qualifier_value" },
-                  ].map(({ color, label }) => (
-                    <Box key={label} sx={{ display: "flex", alignItems: "center", gap: 0.75 }}>
-                      <Box sx={{ width: 10, height: 10, borderRadius: 2, bgcolor: color, opacity: 0.8 }} />
-                      <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>
-                        {label}
-                      </Typography>
-                    </Box>
-                  ))}
-                </Box>
-              </Box>
-            )}
-
-            {/* ── DOCUMENT LOGIC TAB ────────────────────────────────── */}
-            {activeTab === "logic" && (
-              <Box>
-                <SectionHeader
-                  label="Document Logic Graph"
-                  description="A non-LLM layered reasoning view for the selected document. It connects sparse article sentences through rhetorical roles, shared anchors, adjacency, and attention-like bridge edges."
-                />
-                {logicData ? (
-                  <DocumentLogicPanel data={logicData} />
-                ) : (
-                  <Box sx={{ p: 3, borderRadius: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
-                    <Typography variant="body2" color="text.secondary">
-                      Document logic data is not available.
-                    </Typography>
-                  </Box>
-                )}
-              </Box>
-            )}
-
-            {/* ── TRIPLES TAB ────────────────────────────────────────── */}
-            {activeTab === "triples" && (
-              <Box>
-                <SectionHeader
-                  label="Document Triples"
-                  description="All (subject, predicate, object) triples extracted via Gemini Flash. Colored dots show SNOMED link quality: green = high confidence (≥80), orange = borderline, grey = unlinked."
-                />
-                <TripleTable triples={data.triples} />
-              </Box>
-            )}
-
-            {/* ── CONSTRAINTS TAB ────────────────────────────────────── */}
-            {activeTab === "constraints" && (
-              <Box>
-                <SectionHeader
-                  label="Constraint Validation"
-                  description="Structural assumptions about the knowledge graph, evaluated against the real pipeline output. Each constraint is a falsifiable claim — a failure is a diagnostic signal, not a crash."
-                />
-                <ConstraintPanel triples={data.triples} chains={data.chains} />
-                <Box sx={{ mt: 4 }}>
-                  <SectionHeader label="What this means" description="These constraints are the type-system for the reasoning layer. When you connect an LLM to this graph, the LLM's token generation is validated against these rules at each forward pass — it can only follow derivation paths that the graph says are structurally sound. A violated constraint surfaces as a missing grounding path, not a silent hallucination." />
-                </Box>
-              </Box>
-            )}
-
-            {/* ── COVERAGE GAP TAB ───────────────────────────────────── */}
-            {activeTab === "coverage" && (
-              <Box>
-                <SectionHeader
-                  label="Predicate Coverage Gap"
-                  description="Predicates in our extraction vocabulary vs. predicates covered by at least one SNOMED motif. Green = we have inference rules for this predicate type. Orange = gap."
-                />
-                <PredicateChart predicateDist={data.extraction.predicate_distribution} />
-
-                <Box sx={{ mt: 4, p: 2.5, borderRadius: 2, border: `1px solid ${theme.rheo.border}`, bgcolor: "background.paper" }}>
-                  <Typography variant="body2" fontWeight={600} gutterBottom>Why coverage matters</Typography>
-                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                    Each predicate gap means there is no motif-grounded inference rule for that edge type. When the LLM tries to reason through a TREATS or INDICATES edge, the graph layer has no proof template to validate against — it either blocks the derivation or lets it pass without a grounded justification. Closing these gaps by adding knowledge sources (DrugBank, ICD, clinical literature) directly increases the fraction of LLM reasoning steps that can be formally verified.
+            <Box
+              sx={{
+                p: { xs: 2, md: 2.5 },
+                border: `1px solid ${theme.rheo.border}`,
+                bgcolor: "background.paper",
+              }}
+            >
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr auto" }, gap: 2 }}>
+                <SchemaIcon sx={{ fontSize: 24, color: theme.rheo.grounded.main, mt: 0.25 }} />
+                <Box>
+                  <Typography variant="body1" sx={{ fontWeight: 800, mb: 0.5 }}>
+                    What this demo shows
                   </Typography>
-                  <Box sx={{ mt: 2, display: "flex", gap: 2, flexWrap: "wrap" }}>
-                    {[
-                      { source: "DrugBank", closes: ["TREATS", "CONTRAINDICATES", "HAS_ACTIVE_INGREDIENT"] },
-                      { source: "ICD-10 / NLP", closes: ["INDICATES", "DIAGNOSED_BY"] },
-                      { source: "Clinical corpus", closes: ["RISK_FACTOR_FOR", "OCCURS_IN", "SEVERITY"] },
-                    ].map(({ source, closes }) => (
-                      <Box key={source} sx={{ p: 1.5, borderRadius: 1.5, border: `1px solid ${theme.rheo.border}`, minWidth: 180 }}>
-                        <Typography variant="caption" fontWeight={700} display="block">{source}</Typography>
-                        {closes.map((p) => (
-                          <Typography key={p} variant="caption" sx={{ color: "#e8943a", fontFamily: "monospace", display: "block", fontSize: 10 }}>{p}</Typography>
-                        ))}
-                      </Box>
-                    ))}
-                  </Box>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                    RAG retrieves relevant passages. This prototype compiles those passages into a graph of
+                    sentence-level frames and bridge reasons, so an AI-generated claim can be inspected as a path
+                    through source text rather than a citation alone.
+                  </Typography>
+                </Box>
+                <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap", alignContent: "flex-start" }}>
+                  <Chip icon={<PsychologyAltIcon />} label="answer contracts" size="small" sx={{ fontSize: 10 }} />
+                  <Chip icon={<HubIcon />} label="source provenance" size="small" sx={{ fontSize: 10 }} />
+                  <Chip icon={<TimelineIcon />} label="reasoning paths" size="small" sx={{ fontSize: 10 }} />
+                  <Chip icon={<AutoGraphIcon />} label="3D inspection" size="small" sx={{ fontSize: 10 }} />
                 </Box>
               </Box>
-            )}
+            </Box>
 
-            {/* ── 3D GRAPH TAB ───────────────────────────────────────── */}
-            {activeTab === "graph3d" && (
-              <Box>
-                <SectionHeader
-                  label="3D Knowledge Graph"
-                  description="Force-directed 3D layout of all extracted entities and relationships. Bright nodes and animated edges mark the reasoning chains. Click connections in the side panel to focus the camera on them."
+            <Box>
+              <SectionHeader
+                label="How To Read This Demo"
+                description="Start wide, then drill down. The numbers are map coordinates, not final clinical claims."
+              />
+              <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(4, 1fr)" }, gap: 1.5 }}>
+                <WorkflowCard
+                  step="1 · choose"
+                  title="Pick a source"
+                  icon={<ArticleIcon sx={{ fontSize: 18 }} />}
+                  body="Each article is compiled into sentence frames and bridge edges. Different article types produce different chain families."
                 />
-                <Suspense fallback={<Box sx={{ display: "flex", justifyContent: "center", pt: 6 }}><CircularProgress size={28} /></Box>}>
-                  <KnowledgeGraph3D triples={data.triples} chains={data.chains} />
-                </Suspense>
+                <WorkflowCard
+                  step="2 · orient"
+                  title="Read the counters"
+                  icon={<InfoOutlinedIcon sx={{ fontSize: 18 }} />}
+                  body="100 chains means the top-100 candidate cap was reached. It does not mean 100 unique clinical conclusions."
+                />
+                <WorkflowCard
+                  step="3 · inspect"
+                  title="Use the 3D graph"
+                  icon={<SearchIcon sx={{ fontSize: 18 }} />}
+                  body="Click a sentence node or bridge. The graph dims unrelated context and surfaces nearby reasoning structure."
+                />
+                <WorkflowCard
+                  step="4 · verify"
+                  title="Trace the why"
+                  icon={<FactCheckIcon sx={{ fontSize: 18 }} />}
+                  body="A good answer should cite patient/query facts and document frames. Unsupported claims stay outside the contract."
+                />
               </Box>
-            )}
+            </Box>
 
+            <Box
+              sx={{
+                p: 2,
+                border: `1px solid ${theme.rheo.border}`,
+                bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.025)" : "#f8fafc",
+              }}
+            >
+              <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.75 }}>
+                What the system is allowed to claim
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                The graph is a grounding layer, not a clinician. It can say: this document contains a path from a
+                method sentence to a result sentence to a gap sentence, with these bridge reasons. It cannot yet say:
+                this treatment is clinically correct for this patient. That final step requires guideline-grade
+                sources, patient-specific risk scoring, and contraindication review.
+              </Typography>
+            </Box>
+
+            <Divider />
+
+            <Box>
+              <SectionHeader
+                label="Document Logic Graph"
+                description="Select an article above, inspect its sentence-frame graph, and click nodes or bridges to see how the document's local argument structure connects."
+              />
+              <DocumentLogicPanel data={logicData} />
+            </Box>
           </Box>
         )}
       </Container>

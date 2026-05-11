@@ -1,5 +1,6 @@
 import AutoGraphIcon from "@mui/icons-material/AutoGraph";
 import HubIcon from "@mui/icons-material/Hub";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import TimelineIcon from "@mui/icons-material/Timeline";
 import {
   Box,
@@ -63,6 +64,29 @@ function MetricTile({ icon, value, label }: { icon: React.ReactNode; value: stri
       </Box>
       <Typography variant="h5" sx={{ fontWeight: 750, letterSpacing: 0 }}>
         {value}
+      </Typography>
+    </Box>
+  );
+}
+
+function TipBox({ title, body }: { title: string; body: string }) {
+  const theme = useTheme();
+  return (
+    <Box
+      sx={{
+        p: 1.5,
+        border: `1px solid ${theme.rheo.border}`,
+        bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.025)" : "#f8fafc",
+      }}
+    >
+      <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, mb: 0.5 }}>
+        <InfoOutlinedIcon sx={{ fontSize: 14, color: theme.rheo.features.main }} />
+        <Typography variant="caption" sx={{ fontWeight: 900, textTransform: "uppercase", color: "text.secondary" }}>
+          {title}
+        </Typography>
+      </Box>
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", lineHeight: 1.55 }}>
+        {body}
       </Typography>
     </Box>
   );
@@ -159,6 +183,10 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
   const roleRows = Object.entries(data.summary.roles).sort((a, b) => b[1] - a[1]);
   const edgeRows = Object.entries(data.summary.edge_types).sort((a, b) => b[1] - a[1]).slice(0, 8);
   const chains = data.chains.slice(0, 16);
+  const topChainType =
+    Object.entries(data.summary.chain_types)
+      .sort((a, b) => b[1] - a[1])[0]?.[0]
+      ?.replace(/_/g, " ") ?? "none";
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
@@ -166,6 +194,25 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
         <MetricTile icon={<AutoGraphIcon sx={{ fontSize: 15 }} />} value={data.summary.frames} label="Frames" />
         <MetricTile icon={<HubIcon sx={{ fontSize: 15 }} />} value={data.summary.edges} label="Bridge edges" />
         <MetricTile icon={<TimelineIcon sx={{ fontSize: 15 }} />} value={data.summary.chains} label="Logic chains" />
+      </Box>
+
+      <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "repeat(3, 1fr)" }, gap: 1.5 }}>
+        <TipBox
+          title="Frame"
+          body="A frame is one sentence-level unit: its source text, section, role, anchors, and numbers. Frames are the graph nodes."
+        />
+        <TipBox
+          title="Bridge"
+          body="A bridge is a candidate connection between frames. It explains why composition may be reasonable, but it is not proof by itself."
+        />
+        <TipBox
+          title="Chain count"
+          body={
+            data.summary.chains === 100
+              ? `The top-100 cap was reached. Read this as at least 100 candidate paths, dominated by ${topChainType}.`
+              : `${data.summary.chains} candidate paths passed the current filters.`
+          }
+        />
       </Box>
 
       <Box
@@ -212,8 +259,8 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
             3D sentence bridge graph
           </Typography>
           <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 2 }}>
-            Each node is a sentence-level frame. Edges show why two frames are connected: role transitions, shared
-            anchors, lexical overlap, or local text adjacency.
+            Each node is a sentence-level frame. Edges show why two frames are connected. Click a node to bring its
+            local neighborhood into focus; click a bridge to inspect the exact source and target sentences.
           </Typography>
           <DocumentLogic3D graph={data.graph} chains={data.chains} />
         </Box>
@@ -226,8 +273,9 @@ export function DocumentLogicPanel({ data }: { data: LogicGraphData }) {
           Candidate document-logic chains
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ display: "block", mb: 2 }}>
-          These are not clinical causal chains yet. They are document-level bridges that explain how sparse article
-          sentences can still connect through anchors, roles, and local argument structure.
+          These are ranked candidate paths, not final clinical claims. The first 16 are shown for inspection. Many
+          may belong to the same reasoning family, so read them as examples of document structure rather than a count
+          of unique medical conclusions.
         </Typography>
         <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
           {chains.map((chain, index) => (
