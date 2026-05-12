@@ -365,7 +365,50 @@ export default function App() {
               <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "auto 1fr auto" }, gap: { xs: 1.5, md: 2 } }}>
                 <SchemaIcon sx={{ display: { xs: "none", md: "block" }, fontSize: 24, color: theme.rheo.grounded.main, mt: 0.25 }} />
                 <Box>
-                  <Typography variant="body1" sx={{ fontWeight: 800, mb: 0.5 }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: { xs: "flex-start", sm: "center" },
+                      justifyContent: "space-between",
+                      gap: 1,
+                      flexDirection: { xs: "column", sm: "row" },
+                      mb: 0.75,
+                    }}
+                  >
+                    <Box>
+                      <Typography variant="body1" sx={{ fontWeight: 800, mb: 0.25 }}>
+                        {selectedDataset.label}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: "block", lineHeight: 1.4 }}>
+                        {selectedDataset.subtitle}
+                      </Typography>
+                    </Box>
+                    {selectedDataset.source_url && (
+                      <Typography
+                        component="a"
+                        href={selectedDataset.source_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="caption"
+                        sx={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          minHeight: 30,
+                          px: 1.2,
+                          border: `1px solid ${theme.rheo.features.main}55`,
+                          color: theme.rheo.features.main,
+                          bgcolor: theme.rheo.features.light,
+                          textDecoration: "none",
+                          fontWeight: 800,
+                          flexShrink: 0,
+                        }}
+                      >
+                        Source article: {selectedDataset.pmcid ?? "open"}
+                      </Typography>
+                    )}
+                  </Box>
+                  <Typography variant="body2" sx={{ fontWeight: 800, mb: 0.5 }}>
                     What this demo shows
                   </Typography>
                   <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65, fontSize: { xs: 12.5, sm: 14 } }}>
