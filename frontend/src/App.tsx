@@ -7,6 +7,7 @@ import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import SchemaIcon from "@mui/icons-material/Schema";
 import SearchIcon from "@mui/icons-material/Search";
 import TimelineIcon from "@mui/icons-material/Timeline";
+import { Analytics } from "@vercel/analytics/react";
 import {
   Box,
   Chip,
@@ -195,6 +196,7 @@ export default function App() {
   }, [dataset]);
 
   return (
+    <>
     <Box sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
       <Box
         sx={{
@@ -205,7 +207,20 @@ export default function App() {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: { xs: 1.5, sm: 2 } }}>
-          <Box sx={{ minWidth: 0 }}>
+          <Box sx={{ display: "flex", alignItems: "flex-start", gap: { xs: 1.25, sm: 1.75 }, minWidth: 0 }}>
+            <Box
+              component="img"
+              src="/doc-logic-logo.svg"
+              alt="Document Logic Graphs"
+              sx={{
+                width: { xs: 36, sm: 44 },
+                height: { xs: 36, sm: 44 },
+                flex: "0 0 auto",
+                border: `1px solid ${theme.rheo.border}`,
+                bgcolor: "background.default",
+              }}
+            />
+            <Box sx={{ minWidth: 0 }}>
             <Typography
               variant={isMobile ? "h6" : "h5"}
               fontWeight={800}
@@ -221,6 +236,7 @@ export default function App() {
               A research demo for turning retrieved clinical text into auditable reasoning paths: sentence frames,
               bridge edges, document-logic chains, and provenance that can support LLM-generated clinical claims.
             </Typography>
+            </Box>
           </Box>
           <ThemeSwitcher />
         </Box>
@@ -490,5 +506,7 @@ export default function App() {
         )}
       </Container>
     </Box>
+    <Analytics />
+    </>
   );
 }
