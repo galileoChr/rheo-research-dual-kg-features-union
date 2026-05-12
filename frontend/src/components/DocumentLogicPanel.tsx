@@ -97,6 +97,54 @@ function ChainCard({ chain, index }: { chain: LogicChain; index: number }) {
   const theme = useTheme();
   const compact = useMediaQuery(theme.breakpoints.down("sm"));
   const strongest = chain.edges.reduce((best, edge) => (edge.weight > best.weight ? edge : best), chain.edges[0]);
+
+  const frameCard = (frame: LogicChain["frames"][number]) => (
+    <Box
+      sx={{
+        p: 1.25,
+        border: `1px solid ${theme.rheo.border}`,
+        bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "#fafafa",
+        display: "flex",
+        flexDirection: "column",
+        gap: 1,
+      }}
+    >
+      <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1, alignItems: "flex-start" }}>
+        <RoleChip role={frame.role} />
+        <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10, textAlign: "right" }}>
+          {frame.section}
+        </Typography>
+      </Box>
+      <Typography variant="body2" sx={{ fontSize: 12.5, lineHeight: 1.45 }}>
+        {frame.text}
+      </Typography>
+    </Box>
+  );
+
+  const bridgeCard = (edge: LogicChain["edges"][number]) => (
+    <Box
+      sx={{
+        ml: 1.25,
+        pl: 1.5,
+        py: 1,
+        borderLeft: `2px solid ${theme.rheo.features.main}`,
+        bgcolor: theme.palette.mode === "dark" ? "rgba(88,166,255,0.05)" : "rgba(24,95,165,0.045)",
+      }}
+    >
+      <Typography variant="caption" sx={{ display: "block", fontSize: 10, fontWeight: 900, color: theme.rheo.features.main }}>
+        {humanize(edge.type)}
+      </Typography>
+      <LinearProgress
+        variant="determinate"
+        value={Math.min(100, edge.weight * 100)}
+        sx={{ height: 4, borderRadius: 0, my: 0.75, maxWidth: 180 }}
+      />
+      <Typography variant="caption" color="text.secondary" sx={{ display: "block", fontSize: 10.5, lineHeight: 1.45 }}>
+        {edge.reason} · weight {edge.weight.toFixed(2)}
+      </Typography>
+    </Box>
+  );
+
   return (
     <Box
       sx={{
@@ -124,49 +172,46 @@ function ChainCard({ chain, index }: { chain: LogicChain; index: number }) {
         </Box>
       </Box>
 
-      <Box sx={{ display: "flex", alignItems: "stretch", gap: 1, overflowX: "auto", pb: 1 }}>
-        {chain.frames.map((frame, frameIndex) => (
-          <Box key={frame.frame_id} sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
-            <Box
-              sx={{
-                width: compact ? 238 : 280,
-                minHeight: compact ? 106 : 118,
-                p: 1.25,
-                border: `1px solid ${theme.rheo.border}`,
-                bgcolor: theme.palette.mode === "dark" ? "rgba(255,255,255,0.03)" : "#fafafa",
-                display: "flex",
-                flexDirection: "column",
-                gap: 1,
-              }}
-            >
-              <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}>
-                <RoleChip role={frame.role} />
-                <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>
-                  {frame.section}
-                </Typography>
-              </Box>
-              <Typography variant="body2" sx={{ fontSize: 12.5, lineHeight: 1.45 }}>
-                {frame.text}
-              </Typography>
+      {compact ? (
+        <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+          {chain.frames.map((frame, frameIndex) => (
+            <Box key={frame.frame_id}>
+              {frameCard(frame)}
+              {frameIndex < chain.edges.length && bridgeCard(chain.edges[frameIndex])}
             </Box>
-            {frameIndex < chain.edges.length && (
-              <Box sx={{ width: compact ? 112 : 142, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.75 }}>
-                <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 800, color: theme.rheo.features.main }}>
-                  {humanize(chain.edges[frameIndex].type)}
-                </Typography>
-                <LinearProgress
-                  variant="determinate"
-                  value={Math.min(100, chain.edges[frameIndex].weight * 100)}
-                  sx={{ height: 4, borderRadius: 0 }}
-                />
-                <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>
-                  {chain.edges[frameIndex].reason}
-                </Typography>
+          ))}
+        </Box>
+      ) : (
+        <Box sx={{ display: "flex", alignItems: "stretch", gap: 1, overflowX: "auto", pb: 1 }}>
+          {chain.frames.map((frame, frameIndex) => (
+            <Box key={frame.frame_id} sx={{ display: "flex", alignItems: "center", gap: 1, minWidth: 0 }}>
+              <Box
+                sx={{
+                  width: 280,
+                  minHeight: 118,
+                }}
+              >
+                {frameCard(frame)}
               </Box>
-            )}
-          </Box>
-        ))}
-      </Box>
+              {frameIndex < chain.edges.length && (
+                <Box sx={{ width: 142, display: "flex", flexDirection: "column", justifyContent: "center", gap: 0.75 }}>
+                  <Typography variant="caption" sx={{ fontSize: 10, fontWeight: 800, color: theme.rheo.features.main }}>
+                    {humanize(chain.edges[frameIndex].type)}
+                  </Typography>
+                  <LinearProgress
+                    variant="determinate"
+                    value={Math.min(100, chain.edges[frameIndex].weight * 100)}
+                    sx={{ height: 4, borderRadius: 0 }}
+                  />
+                  <Typography variant="caption" color="text.secondary" sx={{ fontSize: 10 }}>
+                    {chain.edges[frameIndex].reason}
+                  </Typography>
+                </Box>
+              )}
+            </Box>
+          ))}
+        </Box>
+      )}
 
       {strongest && (
         <Box sx={{ mt: 1, pt: 1, borderTop: `1px solid ${theme.rheo.border}` }}>
